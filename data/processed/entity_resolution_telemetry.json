@@ -1,0 +1,284 @@
+{
+  "generated_at_utc": "2026-12-22T21:26:15.886174+00:00",
+  "reference_season": 2024,
+  "snapshot_date": "2025-06-30",
+  "rapidfuzz_primary_threshold": 90.0,
+  "cohort_900min": {
+    "sofifa_fc25_full": {
+      "source": "sofifa_fc25_full",
+      "eligible_tm_players": 1848,
+      "matched_count": 1727,
+      "unmatched_count": 121,
+      "match_rate_pct": 93.45,
+      "primary_90plus_count": 1628,
+      "min_primary_name_score": 90.91,
+      "mean_name_score": 99.97,
+      "mean_composite_score": 99.89,
+      "tier_counts": {
+        "exact_norm": 1619,
+        "token_set_92plus_club_age_nation_verified": 99,
+        "rapidfuzz_90plus_club_verified": 9
+      },
+      "match_rate_by_league": {
+        "ES1": {
+          "eligible": 338,
+          "matched": 320,
+          "match_rate_pct": 94.67
+        },
+        "FR1": {
+          "eligible": 279,
+          "matched": 263,
+          "match_rate_pct": 94.27
+        },
+        "GB1": {
+          "eligible": 318,
+          "matched": 314,
+          "match_rate_pct": 98.74
+        },
+        "IT1": {
+          "eligible": 339,
+          "matched": 321,
+          "match_rate_pct": 94.69
+        },
+        "L1": {
+          "eligible": 274,
+          "matched": 268,
+          "match_rate_pct": 97.81
+        },
+        "TR1": {
+          "eligible": 300,
+          "matched": 241,
+          "match_rate_pct": 80.33
+        }
+      },
+      "match_rate_by_position": {
+        "DEF": {
+          "eligible": 686,
+          "matched": 643,
+          "match_rate_pct": 93.73
+        },
+        "FWD": {
+          "eligible": 468,
+          "matched": 429,
+          "match_rate_pct": 91.67
+        },
+        "GK": {
+          "eligible": 142,
+          "matched": 139,
+          "match_rate_pct": 97.89
+        },
+        "MID": {
+          "eligible": 552,
+          "matched": 516,
+          "match_rate_pct": 93.48
+        }
+      }
+    },
+    "fbref_big5_2024_2025": {
+      "source": "fbref_big5_2024_2025",
+      "eligible_tm_players": 1548,
+      "matched_count": 1517,
+      "unmatched_count": 31,
+      "match_rate_pct": 98.0,
+      "primary_90plus_count": 1471,
+      "min_primary_name_score": 90.91,
+      "mean_name_score": 99.91,
+      "mean_composite_score": 99.97,
+      "tier_counts": {
+        "exact_norm": 1449,
+        "token_set_92plus_club_age_nation_verified": 46,
+        "rapidfuzz_90plus_club_verified": 22
+      },
+      "match_rate_by_league": {
+        "ES1": {
+          "eligible": 338,
+          "matched": 331,
+          "match_rate_pct": 97.93
+        },
+        "FR1": {
+          "eligible": 279,
+          "matched": 275,
+          "match_rate_pct": 98.57
+        },
+        "GB1": {
+          "eligible": 318,
+          "matched": 313,
+          "match_rate_pct": 98.43
+        },
+        "IT1": {
+          "eligible": 339,
+          "matched": 328,
+          "match_rate_pct": 96.76
+        },
+        "L1": {
+          "eligible": 274,
+          "matched": 270,
+          "match_rate_pct": 98.54
+        }
+      },
+      "match_rate_by_position": {
+        "DEF": {
+          "eligible": 590,
+          "matched": 577,
+          "match_rate_pct": 97.8
+        },
+        "FWD": {
+          "eligible": 386,
+          "matched": 373,
+          "match_rate_pct": 96.63
+        },
+        "GK": {
+          "eligible": 116,
+          "matched": 115,
+          "match_rate_pct": 99.14
+        },
+        "MID": {
+          "eligible": 456,
+          "matched": 452,
+          "match_rate_pct": 99.12
+        }
+      }
+    }
+  },
+  "cohort_500min": {
+    "sofifa_fc25_full": {
+      "source": "sofifa_fc25_full",
+      "eligible_tm_players": 2229,
+      "matched_count": 2058,
+      "unmatched_count": 171,
+      "match_rate_pct": 92.33,
+      "primary_90plus_count": 1941,
+      "min_primary_name_score": 90.91,
+      "mean_name_score": 99.97,
+      "mean_composite_score": 99.89,
+      "ambiguous_resolved_count": 0,
+      "tier_counts": {
+        "exact_norm": 1932,
+        "token_set_92plus_club_age_nation_verified": 117,
+        "rapidfuzz_90plus_club_verified": 9
+      },
+      "match_rate_by_league": {
+        "ES1": {
+          "eligible": 411,
+          "matched": 383,
+          "match_rate_pct": 93.19
+        },
+        "FR1": {
+          "eligible": 342,
+          "matched": 312,
+          "match_rate_pct": 91.23
+        },
+        "GB1": {
+          "eligible": 376,
+          "matched": 369,
+          "match_rate_pct": 98.14
+        },
+        "IT1": {
+          "eligible": 404,
+          "matched": 379,
+          "match_rate_pct": 93.81
+        },
+        "L1": {
+          "eligible": 337,
+          "matched": 325,
+          "match_rate_pct": 96.44
+        },
+        "TR1": {
+          "eligible": 359,
+          "matched": 290,
+          "match_rate_pct": 80.78
+        }
+      },
+      "match_rate_by_position": {
+        "DEF": {
+          "eligible": 818,
+          "matched": 757,
+          "match_rate_pct": 92.54
+        },
+        "FWD": {
+          "eligible": 590,
+          "matched": 533,
+          "match_rate_pct": 90.34
+        },
+        "GK": {
+          "eligible": 167,
+          "matched": 163,
+          "match_rate_pct": 97.6
+        },
+        "MID": {
+          "eligible": 654,
+          "matched": 605,
+          "match_rate_pct": 92.51
+        }
+      }
+    },
+    "fbref_big5_2024_2025": {
+      "source": "fbref_big5_2024_2025",
+      "eligible_tm_players": 1870,
+      "matched_count": 1822,
+      "unmatched_count": 48,
+      "match_rate_pct": 97.43,
+      "primary_90plus_count": 1765,
+      "min_primary_name_score": 90.32,
+      "mean_name_score": 99.9,
+      "mean_composite_score": 99.97,
+      "ambiguous_resolved_count": 0,
+      "tier_counts": {
+        "exact_norm": 1736,
+        "token_set_92plus_club_age_nation_verified": 57,
+        "rapidfuzz_90plus_club_verified": 29
+      },
+      "match_rate_by_league": {
+        "ES1": {
+          "eligible": 411,
+          "matched": 400,
+          "match_rate_pct": 97.32
+        },
+        "FR1": {
+          "eligible": 342,
+          "matched": 331,
+          "match_rate_pct": 96.78
+        },
+        "GB1": {
+          "eligible": 376,
+          "matched": 367,
+          "match_rate_pct": 97.61
+        },
+        "IT1": {
+          "eligible": 404,
+          "matched": 391,
+          "match_rate_pct": 96.78
+        },
+        "L1": {
+          "eligible": 337,
+          "matched": 333,
+          "match_rate_pct": 98.81
+        }
+      },
+      "match_rate_by_position": {
+        "DEF": {
+          "eligible": 699,
+          "matched": 680,
+          "match_rate_pct": 97.28
+        },
+        "FWD": {
+          "eligible": 485,
+          "matched": 465,
+          "match_rate_pct": 95.88
+        },
+        "GK": {
+          "eligible": 139,
+          "matched": 138,
+          "match_rate_pct": 99.28
+        },
+        "MID": {
+          "eligible": 547,
+          "matched": 539,
+          "match_rate_pct": 98.54
+        }
+      }
+    }
+  },
+  "audit_sample_file": "data\\processed\\entity_resolution_audit.csv",
+  "audit_sample_rows": 100
+}

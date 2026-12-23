@@ -1,0 +1,4116 @@
+{
+  "canva_slide12_cases": {
+    "youssef_en_nesyri": {
+      "player_id": 433049,
+      "player_name": "Youssef En-Nesyri",
+      "cohort": "900min_2024_25",
+      "club_name": "Fenerbahce",
+      "league_id": "TR1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "ST",
+      "age_at_snapshot": 28.079397201538086,
+      "minutes_played": 2002,
+      "goals": 20,
+      "assists": 6,
+      "ovr": 83.0,
+      "perf_score_0_100": 85.66999816894531,
+      "market_value_eur": 24000000.0,
+      "fair_value_eur": 34403839.51707985,
+      "fair_value_ci90_low": 18743960.43557441,
+      "fair_value_ci90_high": 53570656.942908205,
+      "fark_log": 0.2778827014041063,
+      "delta_v_eur": 10403839.517079853,
+      "pct_mispricing": 43.34933132116605,
+      "anomaly_z_score": 0.9773432705134754,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 17000000.0,
+      "realized_12m_pct_return": -29.166666666666668,
+      "shap_base_eur": 6863234.538693417,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 5381592.5
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 4650078.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 3364289.0
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 3077811.75
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": 1817053.75
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 1794721.625
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -1967494.25
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -974747.125
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -846298.625
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": -671676.75
+        },
+        {
+          "feature": "avg_min_per_app",
+          "eur_impact": -574567.8125
+        },
+        {
+          "feature": "is_big5",
+          "eur_impact": -460958.375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 2676601.5,
+        "league_club_context": 6057058.0,
+        "attacking_production": 8453176.0,
+        "progression_defense": -1137695.625,
+        "scouting_fc25": 8818548.0,
+        "contract_playing_time": 2672916.75
+      },
+      "longitudinal_2023_2025": [
+        {
+          "player_id": 433049,
+          "player_name": "Youssef En-Nesyri",
+          "is_canva_slide12_case": 1,
+          "season": 2023,
+          "season_label": "2023-24",
+          "club_name": "Sevilla FC",
+          "league_id": "ES1",
+          "position_group": "FWD",
+          "sub_position": "Centre-Forward",
+          "age_at_season_end": 27.08,
+          "domestic_matches": 33,
+          "domestic_minutes": 2576,
+          "domestic_goals": 16,
+          "domestic_assists": 2,
+          "domestic_ga_per90": 0.629,
+          "euro_cup_minutes": 514,
+          "euro_cup_goals": 2,
+          "euro_cup_assists": 1,
+          "market_value_eur": 20000000.0,
+          "valuation_date": "2024-06-07",
+          "career_peak_value_eur": 40000000.0,
+          "in_primary_900min_2024": 1,
+          "in_sensitivity_500min_2024": 1,
+          "fc25_ovr": 83.0,
+          "fc25_pac": 82.0,
+          "fc25_sho": 82.0,
+          "fc25_pas": 63.0,
+          "fc25_dri": 77.0,
+          "fc25_def": 36.0,
+          "fc25_phy": 80.0,
+          "fbref_2024_xg_per90": NaN,
+          "fbref_2024_xa_per90": NaN,
+          "fbref_2024_prgp_per90": NaN,
+          "fbref_2024_prgc_per90": NaN
+        },
+        {
+          "player_id": 433049,
+          "player_name": "Youssef En-Nesyri",
+          "is_canva_slide12_case": 1,
+          "season": 2024,
+          "season_label": "2024-25",
+          "club_name": "Fenerbahce",
+          "league_id": "TR1",
+          "position_group": "FWD",
+          "sub_position": "Centre-Forward",
+          "age_at_season_end": 28.08,
+          "domestic_matches": 34,
+          "domestic_minutes": 2002,
+          "domestic_goals": 20,
+          "domestic_assists": 6,
+          "domestic_ga_per90": 1.169,
+          "euro_cup_minutes": 867,
+          "euro_cup_goals": 6,
+          "euro_cup_assists": 0,
+          "market_value_eur": 24000000.0,
+          "valuation_date": "2025-06-18",
+          "career_peak_value_eur": 40000000.0,
+          "in_primary_900min_2024": 1,
+          "in_sensitivity_500min_2024": 1,
+          "fc25_ovr": 83.0,
+          "fc25_pac": 82.0,
+          "fc25_sho": 82.0,
+          "fc25_pas": 63.0,
+          "fc25_dri": 77.0,
+          "fc25_def": 36.0,
+          "fc25_phy": 80.0,
+          "fbref_2024_xg_per90": NaN,
+          "fbref_2024_xa_per90": NaN,
+          "fbref_2024_prgp_per90": NaN,
+          "fbref_2024_prgc_per90": NaN
+        },
+        {
+          "player_id": 433049,
+          "player_name": "Youssef En-Nesyri",
+          "is_canva_slide12_case": 1,
+          "season": 2025,
+          "season_label": "2025-26",
+          "club_name": "Fenerbahce",
+          "league_id": "TR1",
+          "position_group": "FWD",
+          "sub_position": "Centre-Forward",
+          "age_at_season_end": 29.08,
+          "domestic_matches": 16,
+          "domestic_minutes": 1008,
+          "domestic_goals": 7,
+          "domestic_assists": 0,
+          "domestic_ga_per90": 0.625,
+          "euro_cup_minutes": 567,
+          "euro_cup_goals": 0,
+          "euro_cup_assists": 0,
+          "market_value_eur": 17000000.0,
+          "valuation_date": "2026-06-04",
+          "career_peak_value_eur": 40000000.0,
+          "in_primary_900min_2024": 1,
+          "in_sensitivity_500min_2024": 1,
+          "fc25_ovr": 83.0,
+          "fc25_pac": 82.0,
+          "fc25_sho": 82.0,
+          "fc25_pas": 63.0,
+          "fc25_dri": 77.0,
+          "fc25_def": 36.0,
+          "fc25_phy": 80.0,
+          "fbref_2024_xg_per90": NaN,
+          "fbref_2024_xa_per90": NaN,
+          "fbref_2024_prgp_per90": NaN,
+          "fbref_2024_prgc_per90": NaN
+        }
+      ],
+      "historical_causal_oof_scores": [
+        {
+          "season_t": 2021,
+          "club_name": "Sevilla FC",
+          "minutes_played": 1279,
+          "goals": 5,
+          "assists": 2,
+          "market_value_t": 25000000.0,
+          "fair_value_oof_causal_median": 23770011.54302081,
+          "fark_log_t": -0.050451057883226014,
+          "market_value_t1": 20000000.0,
+          "realized_12m_pct_return": -20.0
+        },
+        {
+          "season_t": 2022,
+          "club_name": "Sevilla FC",
+          "minutes_played": 1658,
+          "goals": 8,
+          "assists": 1,
+          "market_value_t": 20000000.0,
+          "fair_value_oof_causal_median": 12889944.888936132,
+          "fark_log_t": -0.4392847321018607,
+          "market_value_t1": 20000000.0,
+          "realized_12m_pct_return": 0.0
+        },
+        {
+          "season_t": 2023,
+          "club_name": "Sevilla FC",
+          "minutes_played": 2576,
+          "goals": 16,
+          "assists": 2,
+          "market_value_t": 20000000.0,
+          "fair_value_oof_causal_median": 29400747.33786772,
+          "fark_log_t": 0.3852878201229366,
+          "market_value_t1": 24000000.0,
+          "realized_12m_pct_return": 20.0
+        }
+      ]
+    },
+    "jack_grealish": {
+      "player_id": 203460,
+      "player_name": "Jack Grealish",
+      "cohort": "500min_2024_25",
+      "club_name": "Manchester City",
+      "league_id": "GB1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "LW",
+      "age_at_snapshot": 29.804243087768555,
+      "minutes_played": 715,
+      "goals": 1,
+      "assists": 1,
+      "ovr": 84.0,
+      "perf_score_0_100": 54.150001525878906,
+      "market_value_eur": 28000000.0,
+      "fair_value_eur": 19559622.325620394,
+      "fair_value_ci90_low": 10496522.211519646,
+      "fair_value_ci90_high": 30502650.25086154,
+      "fark_log": -0.4477757313465034,
+      "delta_v_eur": -8440377.674379606,
+      "pct_mispricing": -30.144205979927165,
+      "anomaly_z_score": -1.5571797348364076,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 20000000.0,
+      "realized_12m_pct_return": -28.571428571428573,
+      "shap_base_eur": 6090579.376828853,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 4988335.5
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 4426069.5
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": 1257286.875
+        },
+        {
+          "feature": "stat_translation_mult",
+          "eur_impact": 1187461.25
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": 1139867.875
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": 749853.3125
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": -2680117.0
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": -1148410.25
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": -1128783.625
+        },
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": -1077544.5
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": -659313.0
+        },
+        {
+          "feature": "log_minutes_played",
+          "eur_impact": -590839.5
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": -4015029.0,
+        "league_club_context": 10992392.0,
+        "attacking_production": 1222868.75,
+        "progression_defense": 550575.5,
+        "scouting_fc25": 7370748.5,
+        "contract_playing_time": -2652512.75
+      },
+      "longitudinal_2023_2025": [
+        {
+          "player_id": 203460,
+          "player_name": "Jack Grealish",
+          "is_canva_slide12_case": 1,
+          "season": 2023,
+          "season_label": "2023-24",
+          "club_name": "Manchester City",
+          "league_id": "GB1",
+          "position_group": "FWD",
+          "sub_position": "Left Winger",
+          "age_at_season_end": 28.8,
+          "domestic_matches": 20,
+          "domestic_minutes": 1001,
+          "domestic_goals": 3,
+          "domestic_assists": 1,
+          "domestic_ga_per90": 0.36,
+          "euro_cup_minutes": 534,
+          "euro_cup_goals": 0,
+          "euro_cup_assists": 2,
+          "market_value_eur": 60000000.0,
+          "valuation_date": "2024-05-27",
+          "career_peak_value_eur": 100000000.0,
+          "in_primary_900min_2024": 0,
+          "in_sensitivity_500min_2024": 1,
+          "fc25_ovr": 84.0,
+          "fc25_pac": 76.0,
+          "fc25_sho": 76.0,
+          "fc25_pas": 82.0,
+          "fc25_dri": 88.0,
+          "fc25_def": 53.0,
+          "fc25_phy": 73.0,
+          "fbref_2024_xg_per90": NaN,
+          "fbref_2024_xa_per90": NaN,
+          "fbref_2024_prgp_per90": NaN,
+          "fbref_2024_prgc_per90": NaN
+        },
+        {
+          "player_id": 203460,
+          "player_name": "Jack Grealish",
+          "is_canva_slide12_case": 1,
+          "season": 2024,
+          "season_label": "2024-25",
+          "club_name": "Manchester City",
+          "league_id": "GB1",
+          "position_group": "FWD",
+          "sub_position": "Left Winger",
+          "age_at_season_end": 29.8,
+          "domestic_matches": 20,
+          "domestic_minutes": 715,
+          "domestic_goals": 1,
+          "domestic_assists": 1,
+          "domestic_ga_per90": 0.252,
+          "euro_cup_minutes": 354,
+          "euro_cup_goals": 1,
+          "euro_cup_assists": 0,
+          "market_value_eur": 28000000.0,
+          "valuation_date": "2025-05-30",
+          "career_peak_value_eur": 100000000.0,
+          "in_primary_900min_2024": 0,
+          "in_sensitivity_500min_2024": 1,
+          "fc25_ovr": 84.0,
+          "fc25_pac": 76.0,
+          "fc25_sho": 76.0,
+          "fc25_pas": 82.0,
+          "fc25_dri": 88.0,
+          "fc25_def": 53.0,
+          "fc25_phy": 73.0,
+          "fbref_2024_xg_per90": 0.13730929791927338,
+          "fbref_2024_xa_per90": 0.22468793392181396,
+          "fbref_2024_prgp_per90": 6.490984916687012,
+          "fbref_2024_prgc_per90": 8.613037109375
+        },
+        {
+          "player_id": 203460,
+          "player_name": "Jack Grealish",
+          "is_canva_slide12_case": 1,
+          "season": 2025,
+          "season_label": "2025-26",
+          "club_name": "Everton FC",
+          "league_id": "GB1",
+          "position_group": "FWD",
+          "sub_position": "Left Winger",
+          "age_at_season_end": 30.8,
+          "domestic_matches": 20,
+          "domestic_minutes": 1632,
+          "domestic_goals": 2,
+          "domestic_assists": 6,
+          "domestic_ga_per90": 0.441,
+          "euro_cup_minutes": 0,
+          "euro_cup_goals": 0,
+          "euro_cup_assists": 0,
+          "market_value_eur": 20000000.0,
+          "valuation_date": "2026-06-03",
+          "career_peak_value_eur": 100000000.0,
+          "in_primary_900min_2024": 0,
+          "in_sensitivity_500min_2024": 1,
+          "fc25_ovr": 84.0,
+          "fc25_pac": 76.0,
+          "fc25_sho": 76.0,
+          "fc25_pas": 82.0,
+          "fc25_dri": 88.0,
+          "fc25_def": 53.0,
+          "fc25_phy": 73.0,
+          "fbref_2024_xg_per90": NaN,
+          "fbref_2024_xa_per90": NaN,
+          "fbref_2024_prgp_per90": NaN,
+          "fbref_2024_prgc_per90": NaN
+        }
+      ],
+      "historical_causal_oof_scores": [
+        {
+          "season_t": 2021,
+          "club_name": "Manchester City",
+          "minutes_played": 1916,
+          "goals": 3,
+          "assists": 3,
+          "market_value_t": 70000000.0,
+          "fair_value_oof_causal_median": 48965553.36508564,
+          "fark_log_t": -0.35737818370313335,
+          "market_value_t1": 75000000.0,
+          "realized_12m_pct_return": 7.142857142857143
+        },
+        {
+          "season_t": 2022,
+          "club_name": "Manchester City",
+          "minutes_played": 2063,
+          "goals": 5,
+          "assists": 7,
+          "market_value_t": 75000000.0,
+          "fair_value_oof_causal_median": 71613370.38861097,
+          "fark_log_t": -0.04620631973184075,
+          "market_value_t1": 60000000.0,
+          "realized_12m_pct_return": -20.0
+        },
+        {
+          "season_t": 2023,
+          "club_name": "Manchester City",
+          "minutes_played": 1001,
+          "goals": 3,
+          "assists": 1,
+          "market_value_t": 60000000.0,
+          "fair_value_oof_causal_median": 34014838.60059846,
+          "fark_log_t": -0.5675477033841965,
+          "market_value_t1": 28000000.0,
+          "realized_12m_pct_return": -53.333333333333336
+        }
+      ]
+    },
+    "cengiz_under": {
+      "player_id": 341647,
+      "player_name": "Cengiz Ünder",
+      "cohort": "excluded_2024_25_30min_scored_historically_2023_24",
+      "note": "Played only 30 domestic minutes in 2024-25 (excluded from >=900m and >=500m pools per protocol); scored strictly out-of-sample in 2023-24 (1,029 mins, 9G+3A, €14M) via causal temporal panel and tracked longitudinally through €14M (2024) -> €7.5M (2025) -> €4.0M (2026) collapse.",
+      "longitudinal_2023_2025": [
+        {
+          "player_id": 341647,
+          "player_name": "Cengiz Ünder",
+          "is_canva_slide12_case": 1,
+          "season": 2023,
+          "season_label": "2023-24",
+          "club_name": "Fenerbahce",
+          "league_id": "TR1",
+          "position_group": "FWD",
+          "sub_position": "Right Winger",
+          "age_at_season_end": 26.96,
+          "domestic_matches": 24,
+          "domestic_minutes": 1029,
+          "domestic_goals": 9,
+          "domestic_assists": 3,
+          "domestic_ga_per90": 1.05,
+          "euro_cup_minutes": 0,
+          "euro_cup_goals": 0,
+          "euro_cup_assists": 0,
+          "market_value_eur": 14000000.0,
+          "valuation_date": "2024-05-31",
+          "career_peak_value_eur": 35000000.0,
+          "in_primary_900min_2024": 0,
+          "in_sensitivity_500min_2024": 0,
+          "fc25_ovr": 76.0,
+          "fc25_pac": 77.0,
+          "fc25_sho": 75.0,
+          "fc25_pas": 76.0,
+          "fc25_dri": 78.0,
+          "fc25_def": 38.0,
+          "fc25_phy": 58.0,
+          "fbref_2024_xg_per90": NaN,
+          "fbref_2024_xa_per90": NaN,
+          "fbref_2024_prgp_per90": NaN,
+          "fbref_2024_prgc_per90": NaN
+        },
+        {
+          "player_id": 341647,
+          "player_name": "Cengiz Ünder",
+          "is_canva_slide12_case": 1,
+          "season": 2024,
+          "season_label": "2024-25",
+          "club_name": "Fenerbahce",
+          "league_id": "TR1",
+          "position_group": "FWD",
+          "sub_position": "Right Winger",
+          "age_at_season_end": 27.96,
+          "domestic_matches": 3,
+          "domestic_minutes": 30,
+          "domestic_goals": 0,
+          "domestic_assists": 0,
+          "domestic_ga_per90": NaN,
+          "euro_cup_minutes": 104,
+          "euro_cup_goals": 0,
+          "euro_cup_assists": 0,
+          "market_value_eur": 7500000.0,
+          "valuation_date": "2025-06-05",
+          "career_peak_value_eur": 35000000.0,
+          "in_primary_900min_2024": 0,
+          "in_sensitivity_500min_2024": 0,
+          "fc25_ovr": 76.0,
+          "fc25_pac": 77.0,
+          "fc25_sho": 75.0,
+          "fc25_pas": 76.0,
+          "fc25_dri": 78.0,
+          "fc25_def": 38.0,
+          "fc25_phy": 58.0,
+          "fbref_2024_xg_per90": NaN,
+          "fbref_2024_xa_per90": NaN,
+          "fbref_2024_prgp_per90": NaN,
+          "fbref_2024_prgc_per90": NaN
+        },
+        {
+          "player_id": 341647,
+          "player_name": "Cengiz Ünder",
+          "is_canva_slide12_case": 1,
+          "season": 2025,
+          "season_label": "2025-26",
+          "club_name": "Beşiktaş Jimnastik Kulübü",
+          "league_id": "TR1",
+          "position_group": "FWD",
+          "sub_position": "Right Winger",
+          "age_at_season_end": 28.96,
+          "domestic_matches": 27,
+          "domestic_minutes": 1173,
+          "domestic_goals": 5,
+          "domestic_assists": 3,
+          "domestic_ga_per90": 0.614,
+          "euro_cup_minutes": 0,
+          "euro_cup_goals": 0,
+          "euro_cup_assists": 0,
+          "market_value_eur": 4000000.0,
+          "valuation_date": "2026-05-21",
+          "career_peak_value_eur": 35000000.0,
+          "in_primary_900min_2024": 0,
+          "in_sensitivity_500min_2024": 0,
+          "fc25_ovr": 76.0,
+          "fc25_pac": 77.0,
+          "fc25_sho": 75.0,
+          "fc25_pas": 76.0,
+          "fc25_dri": 78.0,
+          "fc25_def": 38.0,
+          "fc25_phy": 58.0,
+          "fbref_2024_xg_per90": NaN,
+          "fbref_2024_xa_per90": NaN,
+          "fbref_2024_prgp_per90": NaN,
+          "fbref_2024_prgc_per90": NaN
+        }
+      ],
+      "historical_causal_oof_scores": [
+        {
+          "season_t": 2021,
+          "club_name": "Olympique Marseille",
+          "minutes_played": 2208,
+          "goals": 10,
+          "assists": 3,
+          "market_value_t": 22000000.0,
+          "fair_value_oof_causal_median": 23996243.1945556,
+          "fark_log_t": 0.08685483117679027,
+          "market_value_t1": 20000000.0,
+          "realized_12m_pct_return": -9.090909090909092
+        },
+        {
+          "season_t": 2022,
+          "club_name": "Olympique Marseille",
+          "minutes_played": 2495,
+          "goals": 5,
+          "assists": 4,
+          "market_value_t": 20000000.0,
+          "fair_value_oof_causal_median": 19311714.152921278,
+          "fark_log_t": -0.035020410834803783,
+          "market_value_t1": 14000000.0,
+          "realized_12m_pct_return": -30.0
+        },
+        {
+          "season_t": 2023,
+          "club_name": "Fenerbahce",
+          "minutes_played": 1029,
+          "goals": 9,
+          "assists": 3,
+          "market_value_t": 14000000.0,
+          "fair_value_oof_causal_median": 9413802.034004055,
+          "fark_log_t": -0.39688041575012534,
+          "market_value_t1": 7500000.0,
+          "realized_12m_pct_return": -46.42857142857143
+        }
+      ]
+    }
+  },
+  "top_undervalued_super_lig_by_eur_gap": [
+    {
+      "player_id": 541537,
+      "player_name": "Barış Alper Yılmaz",
+      "cohort": "900min_2024_25",
+      "club_name": "Galatasaray",
+      "league_id": "TR1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "LW",
+      "age_at_snapshot": 25.10335350036621,
+      "minutes_played": 2616,
+      "goals": 12,
+      "assists": 3,
+      "ovr": 80.0,
+      "perf_score_0_100": 67.63999938964844,
+      "market_value_eur": 21000000.0,
+      "fair_value_eur": 34825282.99279924,
+      "fair_value_ci90_low": 19509412.440283354,
+      "fair_value_ci90_high": 52321727.58145746,
+      "fark_log": 0.41963194451912855,
+      "delta_v_eur": 13825282.992799237,
+      "pct_mispricing": 65.8346809180916,
+      "anomaly_z_score": 1.5061646983792183,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 30000000.0,
+      "realized_12m_pct_return": 42.857142857142854,
+      "shap_base_eur": 6870371.424003205,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 6194476.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 4756126.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 3290671.5
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 2894435.0
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 1741514.75
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": 1441875.625
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -1657988.5
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -1205693.875
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -1192704.5
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -1038434.8125
+        },
+        {
+          "feature": "is_big5",
+          "eur_impact": -830394.9375
+        },
+        {
+          "feature": "stat_translation_mult",
+          "eur_impact": -681355.9375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 5556600.5,
+        "league_club_context": 6488598.0,
+        "attacking_production": 4710807.5,
+        "progression_defense": -1479503.0,
+        "scouting_fc25": 6121190.5,
+        "contract_playing_time": 6557218.5
+      }
+    },
+    {
+      "player_id": 318077,
+      "player_name": "Lucas Torreira",
+      "cohort": "900min_2024_25",
+      "club_name": "Galatasaray",
+      "league_id": "TR1",
+      "position_group": "MID",
+      "canonical_sub_pos": "DM",
+      "age_at_snapshot": 29.382614135742188,
+      "minutes_played": 2768,
+      "goals": 5,
+      "assists": 5,
+      "ovr": 83.0,
+      "perf_score_0_100": 91.25,
+      "market_value_eur": 13000000.0,
+      "fair_value_eur": 26203376.687647436,
+      "fair_value_ci90_low": 14746501.221018016,
+      "fair_value_ci90_high": 39500267.24231609,
+      "fark_log": 0.6187072859414258,
+      "delta_v_eur": 13203376.687647436,
+      "pct_mispricing": 101.56443605882643,
+      "anomaly_z_score": 2.319234588285983,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 10000000.0,
+      "realized_12m_pct_return": -23.076923076923077,
+      "shap_base_eur": 6863234.538693417,
+      "top_positive_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": 4000913.5
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 3873449.25
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 1554705.625
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 1271013.375
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": 997091.0625
+        },
+        {
+          "feature": "reactions",
+          "eur_impact": 952657.0
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -1722479.75
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -869711.375
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -769684.125
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": -754346.25
+        },
+        {
+          "feature": "prgp_per90",
+          "eur_impact": -417642.59375
+        },
+        {
+          "feature": "is_big5",
+          "eur_impact": -373598.375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 1048665.75,
+        "league_club_context": 5362590.0,
+        "attacking_production": -73430.2109375,
+        "progression_defense": -1084251.75,
+        "scouting_fc25": 8485899.0,
+        "contract_playing_time": 5600669.0
+      }
+    },
+    {
+      "player_id": 433049,
+      "player_name": "Youssef En-Nesyri",
+      "cohort": "900min_2024_25",
+      "club_name": "Fenerbahce",
+      "league_id": "TR1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "ST",
+      "age_at_snapshot": 28.079397201538086,
+      "minutes_played": 2002,
+      "goals": 20,
+      "assists": 6,
+      "ovr": 83.0,
+      "perf_score_0_100": 85.66999816894531,
+      "market_value_eur": 24000000.0,
+      "fair_value_eur": 34403839.51707985,
+      "fair_value_ci90_low": 18743960.43557441,
+      "fair_value_ci90_high": 53570656.942908205,
+      "fark_log": 0.2778827014041063,
+      "delta_v_eur": 10403839.517079853,
+      "pct_mispricing": 43.34933132116605,
+      "anomaly_z_score": 0.9773432705134754,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 17000000.0,
+      "realized_12m_pct_return": -29.166666666666668,
+      "shap_base_eur": 6863234.538693417,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 5381592.5
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 4650078.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 3364289.0
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 3077811.75
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": 1817053.75
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 1794721.625
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -1967494.25
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -974747.125
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -846298.625
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": -671676.75
+        },
+        {
+          "feature": "avg_min_per_app",
+          "eur_impact": -574567.8125
+        },
+        {
+          "feature": "is_big5",
+          "eur_impact": -460958.375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 2676601.5,
+        "league_club_context": 6057058.0,
+        "attacking_production": 8453176.0,
+        "progression_defense": -1137695.625,
+        "scouting_fc25": 8818548.0,
+        "contract_playing_time": 2672916.75
+      }
+    },
+    {
+      "player_id": 320748,
+      "player_name": "Sebastian Szymanski",
+      "cohort": "900min_2024_25",
+      "club_name": "Fenerbahce",
+      "league_id": "TR1",
+      "position_group": "MID",
+      "canonical_sub_pos": "AM",
+      "age_at_snapshot": 26.14099884033203,
+      "minutes_played": 2303,
+      "goals": 3,
+      "assists": 5,
+      "ovr": 80.0,
+      "perf_score_0_100": 66.87000274658203,
+      "market_value_eur": 15000000.0,
+      "fair_value_eur": 25011373.92520997,
+      "fair_value_ci90_low": 14559996.57594636,
+      "fair_value_ci90_high": 36737031.868773155,
+      "fark_log": 0.43298134723026394,
+      "delta_v_eur": 10011373.92520997,
+      "pct_mispricing": 66.74249283473313,
+      "anomaly_z_score": 1.7380721562003212,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 12000000.0,
+      "realized_12m_pct_return": -20.0,
+      "shap_base_eur": 6823889.834186554,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 4939933.5
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 2999709.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 2654303.5
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 1736223.125
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 923485.0
+        },
+        {
+          "feature": "club_league_rank_pct",
+          "eur_impact": 910032.875
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "league_id",
+          "eur_impact": -1268522.125
+        },
+        {
+          "feature": "is_big5",
+          "eur_impact": -1233901.125
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -1109468.625
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -989187.6875
+        },
+        {
+          "feature": "kp_per90",
+          "eur_impact": -372781.28125
+        },
+        {
+          "feature": "prgp_per90",
+          "eur_impact": -256025.015625
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 5443305.0,
+        "league_club_context": 4389522.5,
+        "attacking_production": -367617.0,
+        "progression_defense": -68390.9296875,
+        "scouting_fc25": 4915645.0,
+        "contract_playing_time": 3875019.75
+      }
+    },
+    {
+      "player_id": 358948,
+      "player_name": "Bright Osayi-Samuel",
+      "cohort": "900min_2024_25",
+      "club_name": "Fenerbahce",
+      "league_id": "TR1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "RB",
+      "age_at_snapshot": 27.496234893798828,
+      "minutes_played": 1368,
+      "goals": 0,
+      "assists": 2,
+      "ovr": 76.0,
+      "perf_score_0_100": 39.529998779296875,
+      "market_value_eur": 6500000.0,
+      "fair_value_eur": 10257177.908178845,
+      "fair_value_ci90_low": 4472706.16573163,
+      "fair_value_ci90_high": 20067058.61170571,
+      "fark_log": 0.37673443672127505,
+      "delta_v_eur": 3757177.9081788454,
+      "pct_mispricing": 57.802737048905314,
+      "anomaly_z_score": 0.8868990611562225,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 4000000.0,
+      "realized_12m_pct_return": -38.46153846153846,
+      "shap_base_eur": 6845572.897682163,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 3826626.5
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 787617.1875
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 723574.625
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 687617.4375
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": 527439.4375
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": 469652.40625
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -757799.9375
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -723964.5625
+        },
+        {
+          "feature": "starts_proxy_count",
+          "eur_impact": -444423.28125
+        },
+        {
+          "feature": "stat_translation_mult",
+          "eur_impact": -443180.84375
+        },
+        {
+          "feature": "composure",
+          "eur_impact": -381565.15625
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": -379602.34375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 987060.625,
+        "league_club_context": 4118261.0,
+        "attacking_production": -1509720.5,
+        "progression_defense": -398415.90625,
+        "scouting_fc25": 1067940.0,
+        "contract_playing_time": -853520.1875
+      }
+    },
+    {
+      "player_id": 353922,
+      "player_name": "Mert Müldür",
+      "cohort": "900min_2024_25",
+      "club_name": "Fenerbahce",
+      "league_id": "TR1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "RB",
+      "age_at_snapshot": 26.242300033569336,
+      "minutes_played": 1873,
+      "goals": 3,
+      "assists": 4,
+      "ovr": 74.0,
+      "perf_score_0_100": 53.65999984741211,
+      "market_value_eur": 6000000.0,
+      "fair_value_eur": 9189804.610170582,
+      "fair_value_ci90_low": 4043568.657333193,
+      "fair_value_ci90_high": 17831939.259919733,
+      "fark_log": 0.34729994223502203,
+      "delta_v_eur": 3189804.6101705823,
+      "pct_mispricing": 53.1634101695097,
+      "anomaly_z_score": 0.8378317590823062,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 7000000.0,
+      "realized_12m_pct_return": 16.666666666666668,
+      "shap_base_eur": 6844795.68493849,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 3580636.5
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 1004241.0
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 758133.6875
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 560485.0
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": 474277.90625
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": 425065.78125
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": -926876.9375
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -885724.5
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -784954.0625
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -602006.5625
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -470123.15625
+        },
+        {
+          "feature": "stat_translation_mult",
+          "eur_impact": -340859.78125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 932070.3125,
+        "league_club_context": 3159513.5,
+        "attacking_production": -474001.59375,
+        "progression_defense": -420781.28125,
+        "scouting_fc25": -966395.875,
+        "contract_playing_time": 114603.921875
+      }
+    },
+    {
+      "player_id": 278343,
+      "player_name": "Felix Uduokhai",
+      "cohort": "900min_2024_25",
+      "club_name": "Beşiktaş Jimnastik Kulübü",
+      "league_id": "TR1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "CB",
+      "age_at_snapshot": 27.805612564086914,
+      "minutes_played": 2173,
+      "goals": 0,
+      "assists": 0,
+      "ovr": 75.0,
+      "perf_score_0_100": 62.400001525878906,
+      "market_value_eur": 7000000.0,
+      "fair_value_eur": 9758864.340872245,
+      "fair_value_ci90_low": 4215061.12457484,
+      "fair_value_ci90_high": 19058619.351819918,
+      "fark_log": 0.24718162678673572,
+      "delta_v_eur": 2758864.340872245,
+      "pct_mispricing": 39.412347726746354,
+      "anomaly_z_score": 0.5825386559652775,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 3500000.0,
+      "realized_12m_pct_return": -50.0,
+      "shap_base_eur": 6873902.196254311,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 885540.8125
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 761845.25
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 664467.0625
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": 619758.3125
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": 606215.6875
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 559882.1875
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -1296889.625
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -581999.4375
+        },
+        {
+          "feature": "goals",
+          "eur_impact": -386066.3125
+        },
+        {
+          "feature": "stat_translation_mult",
+          "eur_impact": -343550.875
+        },
+        {
+          "feature": "tkl_int_per90",
+          "eur_impact": -287832.375
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": -281063.03125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 2035818.125,
+        "league_club_context": 426870.5,
+        "attacking_production": -1876282.375,
+        "progression_defense": -393519.8125,
+        "scouting_fc25": 435032.15625,
+        "contract_playing_time": 2257043.5
+      }
+    },
+    {
+      "player_id": 818252,
+      "player_name": "Pedro Malheiro",
+      "cohort": "900min_2024_25",
+      "club_name": "Trabzonspor",
+      "league_id": "TR1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "RB",
+      "age_at_snapshot": 24.43805694580078,
+      "minutes_played": 2922,
+      "goals": 6,
+      "assists": 5,
+      "ovr": 73.0,
+      "perf_score_0_100": 58.7400016784668,
+      "market_value_eur": 6000000.0,
+      "fair_value_eur": 8536005.041174386,
+      "fair_value_ci90_low": 3694202.0768492003,
+      "fair_value_ci90_high": 16637515.519989183,
+      "fark_log": 0.26745288122564226,
+      "delta_v_eur": 2536005.0411743857,
+      "pct_mispricing": 42.26675068623976,
+      "anomaly_z_score": 0.6303123900776402,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": null,
+      "realized_12m_pct_return": null,
+      "shap_base_eur": 6922651.402717513,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 2359888.25
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 948453.5625
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 947897.0625
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": 524123.84375
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 460346.96875
+        },
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": 435477.90625
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": -1237202.5
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -973836.3125
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": -867865.0
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -516637.25
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -507736.0625
+        },
+        {
+          "feature": "npxg_per90",
+          "eur_impact": -333666.6875
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 3760272.25,
+        "league_club_context": -2339523.0,
+        "attacking_production": 403392.15625,
+        "progression_defense": -1035507.875,
+        "scouting_fc25": -1315037.875,
+        "contract_playing_time": 2139758.0
+      }
+    },
+    {
+      "player_id": 312678,
+      "player_name": "Léo Duarte",
+      "cohort": "900min_2024_25",
+      "club_name": "Basaksehir FK",
+      "league_id": "TR1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "CB",
+      "age_at_snapshot": 28.95277214050293,
+      "minutes_played": 2469,
+      "goals": 2,
+      "assists": 0,
+      "ovr": 75.0,
+      "perf_score_0_100": 53.90999984741211,
+      "market_value_eur": 3000000.0,
+      "fair_value_eur": 4980300.159388111,
+      "fair_value_ci90_low": 2171690.832458653,
+      "fair_value_ci90_high": 9743418.325876808,
+      "fark_log": 0.4274367429195287,
+      "delta_v_eur": 1980300.159388111,
+      "pct_mispricing": 66.01000531293704,
+      "anomaly_z_score": 1.006261198998046,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 2500000.0,
+      "realized_12m_pct_return": -16.666666666666668,
+      "shap_base_eur": 6845572.897682163,
+      "top_positive_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": 573390.5
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": 382989.15625
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": 378815.5
+        },
+        {
+          "feature": "starts_proxy_count",
+          "eur_impact": 314445.40625
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": 283020.875
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 274315.84375
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": -1610975.5
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -710119.625
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -650330.1875
+        },
+        {
+          "feature": "stat_translation_mult",
+          "eur_impact": -328188.15625
+        },
+        {
+          "feature": "aer_won_pct",
+          "eur_impact": -243913.25
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -237301.5
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 470956.5,
+        "league_club_context": -2677556.75,
+        "attacking_production": -1369209.875,
+        "progression_defense": -598661.5625,
+        "scouting_fc25": 747124.6875,
+        "contract_playing_time": 1562074.25
+      }
+    },
+    {
+      "player_id": 320141,
+      "player_name": "Çağlar Söyüncü",
+      "cohort": "900min_2024_25",
+      "club_name": "Fenerbahce",
+      "league_id": "TR1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "CB",
+      "age_at_snapshot": 29.10335350036621,
+      "minutes_played": 1600,
+      "goals": 1,
+      "assists": 1,
+      "ovr": 78.0,
+      "perf_score_0_100": 64.19000244140625,
+      "market_value_eur": 7000000.0,
+      "fair_value_eur": 8790958.938423932,
+      "fair_value_ci90_low": 3815512.579991824,
+      "fair_value_ci90_high": 17256296.590978894,
+      "fark_log": 0.14771590667390377,
+      "delta_v_eur": 1790958.9384239316,
+      "pct_mispricing": 25.585127691770452,
+      "anomaly_z_score": 0.3461249711616768,
+      "anomaly_class": "Fairly Valued",
+      "future_market_value_eur": 3500000.0,
+      "realized_12m_pct_return": -50.0,
+      "shap_base_eur": 6873195.136315207,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 3637516.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 1382726.375
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 787478.8125
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": 536235.625
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": 405490.96875
+        },
+        {
+          "feature": "club_season_points_per_game",
+          "eur_impact": 395659.6875
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -797837.9375
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -732882.625
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -558619.875
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -554062.125
+        },
+        {
+          "feature": "is_big5",
+          "eur_impact": -529061.3125
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": -433316.0
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": -98229.3125,
+        "league_club_context": 3532475.75,
+        "attacking_production": -1699878.5,
+        "progression_defense": -315844.0625,
+        "scouting_fc25": 1787703.875,
+        "contract_playing_time": -1288463.875
+      }
+    }
+  ],
+  "top_undervalued_big5_by_eur_gap": [
+    {
+      "player_id": 708265,
+      "player_name": "Bradley Barcola",
+      "cohort": "900min_2024_25",
+      "club_name": "Paris Saint-Germain",
+      "league_id": "FR1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "LW",
+      "age_at_snapshot": 22.825462341308594,
+      "minutes_played": 2193,
+      "goals": 14,
+      "assists": 11,
+      "ovr": 80.0,
+      "perf_score_0_100": 97.55000305175781,
+      "market_value_eur": 70000000.0,
+      "fair_value_eur": 114826046.09850231,
+      "fair_value_ci90_low": 63928031.33754942,
+      "fair_value_ci90_high": 176351732.4648169,
+      "fark_log": 0.4166239684107609,
+      "delta_v_eur": 44826046.09850231,
+      "pct_mispricing": 64.03720871214615,
+      "anomaly_z_score": 1.5253710242723746,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 70000000.0,
+      "realized_12m_pct_return": 0.0,
+      "shap_base_eur": 6823889.834186554,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 17009988.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 12888709.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 7784813.5
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 5572898.5
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 4828043.0
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 4661870.0
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "avg_min_per_app",
+          "eur_impact": -609059.6875
+        },
+        {
+          "feature": "interceptions",
+          "eur_impact": -525678.125
+        },
+        {
+          "feature": "stat_translation_mult",
+          "eur_impact": -401519.84375
+        },
+        {
+          "feature": "phy",
+          "eur_impact": -380968.59375
+        },
+        {
+          "feature": "int_per90",
+          "eur_impact": -313409.53125
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -312842.53125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 22801366.0,
+        "league_club_context": 30126018.0,
+        "attacking_production": 29953992.0,
+        "progression_defense": 2730603.5,
+        "scouting_fc25": 9539952.0,
+        "contract_playing_time": 12850225.0
+      }
+    },
+    {
+      "player_id": 655488,
+      "player_name": "Gabriel Martinelli",
+      "cohort": "900min_2024_25",
+      "club_name": "Arsenal FC",
+      "league_id": "GB1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "LW",
+      "age_at_snapshot": 24.032854080200195,
+      "minutes_played": 2299,
+      "goals": 8,
+      "assists": 4,
+      "ovr": 83.0,
+      "perf_score_0_100": 74.80999755859375,
+      "market_value_eur": 55000000.0,
+      "fair_value_eur": 94277657.24614052,
+      "fair_value_ci90_low": 52487960.97787629,
+      "fair_value_ci90_high": 144793178.49034545,
+      "fark_log": 0.46061191354874254,
+      "delta_v_eur": 39277657.246140525,
+      "pct_mispricing": 71.41392226571006,
+      "anomaly_z_score": 1.6864225767951675,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 45000000.0,
+      "realized_12m_pct_return": -18.181818181818183,
+      "shap_base_eur": 6823889.834186554,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 15357596.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 10424900.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 8132945.5
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 4053416.25
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": 3262161.0
+        },
+        {
+          "feature": "club_league_rank_pct",
+          "eur_impact": 2917428.0
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "interceptions",
+          "eur_impact": -310426.65625
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": -302405.15625
+        },
+        {
+          "feature": "weight_kg",
+          "eur_impact": -255636.25
+        },
+        {
+          "feature": "recov_per90",
+          "eur_impact": -186271.359375
+        },
+        {
+          "feature": "long_passing",
+          "eur_impact": -177654.484375
+        },
+        {
+          "feature": "aer_won_pct",
+          "eur_impact": -130891.796875
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 16040083.0,
+        "league_club_context": 34924416.0,
+        "attacking_production": 11575212.0,
+        "progression_defense": 2130875.0,
+        "scouting_fc25": 14137613.0,
+        "contract_playing_time": 8645570.0
+      }
+    },
+    {
+      "player_id": 532826,
+      "player_name": "Mason Greenwood",
+      "cohort": "900min_2024_25",
+      "club_name": "Olympique Marseille",
+      "league_id": "FR1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "RW",
+      "age_at_snapshot": 23.745380401611328,
+      "minutes_played": 2818,
+      "goals": 21,
+      "assists": 6,
+      "ovr": 79.0,
+      "perf_score_0_100": 80.62999725341797,
+      "market_value_eur": 40000000.0,
+      "fair_value_eur": 70344880.52575542,
+      "fair_value_ci90_low": 39407785.645939626,
+      "fair_value_ci90_high": 105686597.76231456,
+      "fark_log": 0.4783412917800334,
+      "delta_v_eur": 30344880.52575542,
+      "pct_mispricing": 75.86220131438856,
+      "anomaly_z_score": 1.7168873267782359,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 55000000.0,
+      "realized_12m_pct_return": 37.5,
+      "shap_base_eur": 6870371.424003205,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 9029475.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 6433159.0
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 6104885.5
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 4664790.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 4054625.5
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 3967645.75
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": -679062.1875
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -456928.34375
+        },
+        {
+          "feature": "reactions",
+          "eur_impact": -433212.8125
+        },
+        {
+          "feature": "stat_translation_mult",
+          "eur_impact": -321773.46875
+        },
+        {
+          "feature": "strength",
+          "eur_impact": -279062.40625
+        },
+        {
+          "feature": "ucl_minutes",
+          "eur_impact": -275571.8125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 15368429.0,
+        "league_club_context": 13596505.0,
+        "attacking_production": 17875830.0,
+        "progression_defense": 1954210.375,
+        "scouting_fc25": 6905233.0,
+        "contract_playing_time": 7774302.5
+      }
+    },
+    {
+      "player_id": 475959,
+      "player_name": "Josko Gvardiol",
+      "cohort": "900min_2024_25",
+      "club_name": "Manchester City",
+      "league_id": "GB1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "CB",
+      "age_at_snapshot": 23.433265686035156,
+      "minutes_played": 3280,
+      "goals": 5,
+      "assists": 0,
+      "ovr": 83.0,
+      "perf_score_0_100": 98.0,
+      "market_value_eur": 75000000.0,
+      "fair_value_eur": 104269860.5357296,
+      "fair_value_ci90_low": 59874403.737316184,
+      "fair_value_ci90_high": 154848907.3336446,
+      "fark_log": 0.24986136012799065,
+      "delta_v_eur": 29269860.535729602,
+      "pct_mispricing": 39.02648071430614,
+      "anomaly_z_score": 0.9511440676548801,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 70000000.0,
+      "realized_12m_pct_return": -6.666666666666667,
+      "shap_base_eur": 6845258.368340035,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 15455419.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 12952911.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 9588451.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 9495621.0
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": 3311587.0
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": 3091109.25
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": -816829.25
+        },
+        {
+          "feature": "clr_per90",
+          "eur_impact": -437227.84375
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -420375.46875
+        },
+        {
+          "feature": "team_goals_for_per90",
+          "eur_impact": -368955.03125
+        },
+        {
+          "feature": "assists",
+          "eur_impact": -320987.625
+        },
+        {
+          "feature": "sub_position",
+          "eur_impact": -315958.125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 23455822.0,
+        "league_club_context": 36514592.0,
+        "attacking_production": 639372.875,
+        "progression_defense": 2835895.75,
+        "scouting_fc25": 18022954.0,
+        "contract_playing_time": 15955963.0
+      }
+    },
+    {
+      "player_id": 557149,
+      "player_name": "Kang-in Lee",
+      "cohort": "900min_2024_25",
+      "club_name": "Paris Saint-Germain",
+      "league_id": "FR1",
+      "position_group": "MID",
+      "canonical_sub_pos": "AM",
+      "age_at_snapshot": 24.358657836914062,
+      "minutes_played": 1667,
+      "goals": 6,
+      "assists": 6,
+      "ovr": 79.0,
+      "perf_score_0_100": 84.91000366210938,
+      "market_value_eur": 25000000.0,
+      "fair_value_eur": 54111105.48139166,
+      "fair_value_ci90_low": 31547461.398214206,
+      "fair_value_ci90_high": 79074486.23224524,
+      "fark_log": 0.6920658725744673,
+      "delta_v_eur": 29111105.48139166,
+      "pct_mispricing": 116.44442192556663,
+      "anomaly_z_score": 2.6632063391065377,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 28000000.0,
+      "realized_12m_pct_return": 12.0,
+      "shap_base_eur": 6873195.136315207,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 10713947.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 6373770.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 2999214.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 2775419.75
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 2295868.25
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 2193061.5
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "avg_min_per_app",
+          "eur_impact": -1127279.5
+        },
+        {
+          "feature": "log_minutes_played",
+          "eur_impact": -445955.84375
+        },
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": -429161.9375
+        },
+        {
+          "feature": "sub_position",
+          "eur_impact": -333105.15625
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -272132.9375
+        },
+        {
+          "feature": "starts_proxy_count",
+          "eur_impact": -267328.15625
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 12000467.0,
+        "league_club_context": 18205884.0,
+        "attacking_production": 10893361.0,
+        "progression_defense": 1926428.375,
+        "scouting_fc25": 6062177.0,
+        "contract_playing_time": -1850407.875
+      }
+    },
+    {
+      "player_id": 316264,
+      "player_name": "Martin Ødegaard",
+      "cohort": "900min_2024_25",
+      "club_name": "Arsenal FC",
+      "league_id": "GB1",
+      "position_group": "MID",
+      "canonical_sub_pos": "AM",
+      "age_at_snapshot": 26.535249710083008,
+      "minutes_played": 2332,
+      "goals": 3,
+      "assists": 8,
+      "ovr": 89.0,
+      "perf_score_0_100": 91.18000030517578,
+      "market_value_eur": 85000000.0,
+      "fair_value_eur": 108874531.27527028,
+      "fair_value_ci90_low": 62036616.778994955,
+      "fair_value_ci90_high": 160820514.92982933,
+      "fark_log": 0.16135560997954101,
+      "delta_v_eur": 23874531.275270283,
+      "pct_mispricing": 28.087683853259154,
+      "anomaly_z_score": 0.5997873841698639,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 65000000.0,
+      "realized_12m_pct_return": -23.529411764705884,
+      "shap_base_eur": 6870371.424003205,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 17274590.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 14762178.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 6957420.0
+        },
+        {
+          "feature": "reactions",
+          "eur_impact": 5769335.0
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": 4818731.0
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 3277626.0
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "goals",
+          "eur_impact": -445302.53125
+        },
+        {
+          "feature": "weak_foot",
+          "eur_impact": -438330.09375
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -429836.8125
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": -339559.625
+        },
+        {
+          "feature": "sub_position",
+          "eur_impact": -339361.09375
+        },
+        {
+          "feature": "strength",
+          "eur_impact": -318769.8125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 11339840.0,
+        "league_club_context": 40135136.0,
+        "attacking_production": 8083017.0,
+        "progression_defense": 3579774.25,
+        "scouting_fc25": 26746852.0,
+        "contract_playing_time": 12119540.0
+      }
+    },
+    {
+      "player_id": 503743,
+      "player_name": "Morgan Rogers",
+      "cohort": "900min_2024_25",
+      "club_name": "Aston Villa",
+      "league_id": "GB1",
+      "position_group": "MID",
+      "canonical_sub_pos": "AM",
+      "age_at_snapshot": 22.929500579833984,
+      "minutes_played": 3131,
+      "goals": 8,
+      "assists": 11,
+      "ovr": 75.0,
+      "perf_score_0_100": 70.41999816894531,
+      "market_value_eur": 55000000.0,
+      "fair_value_eur": 78771157.78534764,
+      "fair_value_ci90_low": 44717868.80492319,
+      "fair_value_ci90_high": 118327345.40513554,
+      "fark_log": 0.2795808490718592,
+      "delta_v_eur": 23771157.78534764,
+      "pct_mispricing": 43.22028688245025,
+      "anomaly_z_score": 1.0392515398135955,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 90000000.0,
+      "realized_12m_pct_return": 63.63636363636363,
+      "shap_base_eur": 6845258.368340035,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 11858159.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 11585946.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 4941561.5
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 3716651.25
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": 2605912.0
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": 2565887.75
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "sub_position",
+          "eur_impact": -692750.0625
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": -689334.75
+        },
+        {
+          "feature": "reactions",
+          "eur_impact": -569815.4375
+        },
+        {
+          "feature": "interceptions",
+          "eur_impact": -333174.1875
+        },
+        {
+          "feature": "crossing",
+          "eur_impact": -258436.84375
+        },
+        {
+          "feature": "matches_played",
+          "eur_impact": -237426.265625
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 19576404.0,
+        "league_club_context": 27557650.0,
+        "attacking_production": 11497064.0,
+        "progression_defense": 1652621.75,
+        "scouting_fc25": 52232.19140625,
+        "contract_playing_time": 11589926.0
+      }
+    },
+    {
+      "player_id": 576024,
+      "player_name": "Julián Alvarez",
+      "cohort": "900min_2024_25",
+      "club_name": "Atlético de Madrid",
+      "league_id": "ES1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "ST",
+      "age_at_snapshot": 25.412731170654297,
+      "minutes_played": 2519,
+      "goals": 17,
+      "assists": 4,
+      "ovr": 84.0,
+      "perf_score_0_100": 83.3499984741211,
+      "market_value_eur": 100000000.0,
+      "fair_value_eur": 122823513.76131922,
+      "fair_value_ci90_low": 68488342.30279987,
+      "fair_value_ci90_high": 185798897.21577358,
+      "fark_log": 0.12049403224041555,
+      "delta_v_eur": 22823513.76131922,
+      "pct_mispricing": 22.82351376131922,
+      "anomaly_z_score": 0.4293293570166112,
+      "anomaly_class": "Fairly Valued",
+      "future_market_value_eur": 100000000.0,
+      "realized_12m_pct_return": 0.0,
+      "shap_base_eur": 6873902.196254311,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 17505426.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 11810484.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 11264612.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 9711464.0
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 4456907.0
+        },
+        {
+          "feature": "ucl_minutes",
+          "eur_impact": 4323372.5
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "free_kick_accuracy",
+          "eur_impact": -906171.8125
+        },
+        {
+          "feature": "balance",
+          "eur_impact": -495014.09375
+        },
+        {
+          "feature": "interceptions",
+          "eur_impact": -453647.875
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": -426358.3125
+        },
+        {
+          "feature": "finishing",
+          "eur_impact": -374985.28125
+        },
+        {
+          "feature": "recov_per90",
+          "eur_impact": -367936.90625
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 18642458.0,
+        "league_club_context": 30623696.0,
+        "attacking_production": 28266392.0,
+        "progression_defense": 2707529.0,
+        "scouting_fc25": 21534560.0,
+        "contract_playing_time": 14174978.0
+      }
+    },
+    {
+      "player_id": 872171,
+      "player_name": "Lucas Beraldo",
+      "cohort": "900min_2024_25",
+      "club_name": "Paris Saint-Germain",
+      "league_id": "FR1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "CB",
+      "age_at_snapshot": 21.598905563354492,
+      "minutes_played": 2011,
+      "goals": 1,
+      "assists": 0,
+      "ovr": 77.0,
+      "perf_score_0_100": 61.130001068115234,
+      "market_value_eur": 25000000.0,
+      "fair_value_eur": 47268859.56468467,
+      "fair_value_ci90_low": 27168400.525353186,
+      "fair_value_ci90_high": 69714053.04360688,
+      "fark_log": 0.5543524110639275,
+      "delta_v_eur": 22268859.564684667,
+      "pct_mispricing": 89.07543825873867,
+      "anomaly_z_score": 2.099439224226826,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 22000000.0,
+      "realized_12m_pct_return": -12.0,
+      "shap_base_eur": 6835976.959019302,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 10249448.0
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 9258579.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 7525112.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 1964581.25
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": 1695992.125
+        },
+        {
+          "feature": "club_season_points_per_game",
+          "eur_impact": 1643781.5
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "goals",
+          "eur_impact": -1109715.375
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": -654519.3125
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": -523468.78125
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -441217.8125
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": -391485.5
+        },
+        {
+          "feature": "prgc_per90",
+          "eur_impact": -311490.28125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 20269032.0,
+        "league_club_context": 17305292.0,
+        "attacking_production": -2886622.0,
+        "progression_defense": 1429848.625,
+        "scouting_fc25": 2574895.25,
+        "contract_playing_time": 1740436.625
+      }
+    },
+    {
+      "player_id": 566723,
+      "player_name": "Michael Olise",
+      "cohort": "900min_2024_25",
+      "club_name": "Bayern Munich",
+      "league_id": "L1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "RW",
+      "age_at_snapshot": 23.548254013061523,
+      "minutes_played": 2347,
+      "goals": 12,
+      "assists": 18,
+      "ovr": 82.0,
+      "perf_score_0_100": 95.87000274658203,
+      "market_value_eur": 100000000.0,
+      "fair_value_eur": 121684053.05061941,
+      "fair_value_ci90_low": 68189167.59933993,
+      "fair_value_ci90_high": 183168901.34639353,
+      "fark_log": 0.11117701637906663,
+      "delta_v_eur": 21684053.05061941,
+      "pct_mispricing": 21.684053050619408,
+      "anomaly_z_score": 0.3990423024947882,
+      "anomaly_class": "Fairly Valued",
+      "future_market_value_eur": 150000000.0,
+      "realized_12m_pct_return": 50.0,
+      "shap_base_eur": 6922651.402717513,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 17279152.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 13314481.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 9508081.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 7803668.5
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 5352289.5
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 5037702.0
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": -976372.8125
+        },
+        {
+          "feature": "yoy_minutes_ratio",
+          "eur_impact": -555304.25
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": -429124.3125
+        },
+        {
+          "feature": "weak_foot",
+          "eur_impact": -403417.5
+        },
+        {
+          "feature": "weight_kg",
+          "eur_impact": -342144.6875
+        },
+        {
+          "feature": "matches_played",
+          "eur_impact": -290408.4375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 20749776.0,
+        "league_club_context": 33719004.0,
+        "attacking_production": 31621854.0,
+        "progression_defense": 3712694.5,
+        "scouting_fc25": 14595993.0,
+        "contract_playing_time": 10362082.0
+      }
+    }
+  ],
+  "top_undervalued_overall_by_zscore": [
+    {
+      "player_id": 566574,
+      "player_name": "Kirian Rodríguez",
+      "cohort": "900min_2024_25",
+      "club_name": "UD Las Palmas",
+      "league_id": "ES1",
+      "position_group": "MID",
+      "canonical_sub_pos": "AM",
+      "age_at_snapshot": 29.319644927978516,
+      "minutes_played": 1770,
+      "goals": 0,
+      "assists": 3,
+      "ovr": 78.0,
+      "perf_score_0_100": 51.029998779296875,
+      "market_value_eur": 1000000.0,
+      "fair_value_eur": 4959328.98927085,
+      "fair_value_ci90_low": 2363520.9071064796,
+      "fair_value_ci90_high": 8777810.202185148,
+      "fark_log": 1.5161896930402268,
+      "delta_v_eur": 3959328.98927085,
+      "pct_mispricing": 395.932898927085,
+      "anomaly_z_score": 4.098358486925888,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": null,
+      "realized_12m_pct_return": null,
+      "shap_base_eur": 6922651.402717513,
+      "top_positive_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": 958096.6875
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": 362975.5
+        },
+        {
+          "feature": "yoy_minutes_ratio",
+          "eur_impact": 242845.40625
+        },
+        {
+          "feature": "avg_min_per_app",
+          "eur_impact": 242198.203125
+        },
+        {
+          "feature": "recov_per90",
+          "eur_impact": 223023.078125
+        },
+        {
+          "feature": "npxg_per90",
+          "eur_impact": 158185.1875
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": -736671.125
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": -607604.25
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -434115.59375
+        },
+        {
+          "feature": "club_league_rank_pct",
+          "eur_impact": -381303.0625
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": -339993.375
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -336270.9375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": -1972570.75,
+        "league_club_context": -2125279.5,
+        "attacking_production": -294497.75,
+        "progression_defense": 420905.78125,
+        "scouting_fc25": 1222961.625,
+        "contract_playing_time": 785158.25
+      }
+    },
+    {
+      "player_id": 1146029,
+      "player_name": "Juanma Herzog",
+      "cohort": "900min_2024_25",
+      "club_name": "UD Las Palmas",
+      "league_id": "ES1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "CB",
+      "age_at_snapshot": 21.1307315826416,
+      "minutes_played": 1314,
+      "goals": 0,
+      "assists": 0,
+      "ovr": 69.0,
+      "perf_score_0_100": 23.469999313354492,
+      "market_value_eur": 1000000.0,
+      "fair_value_eur": 5204437.2390005225,
+      "fair_value_ci90_low": 2289983.3229739997,
+      "fair_value_ci90_high": 10098714.027631415,
+      "fark_log": 1.5704763133697313,
+      "delta_v_eur": 4204437.2390005225,
+      "pct_mispricing": 420.4437239000523,
+      "anomaly_z_score": 3.788641379436922,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": null,
+      "realized_12m_pct_return": null,
+      "shap_base_eur": 6844795.68493849,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 3164990.75
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 2104245.75
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": 554867.625
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": 302266.84375
+        },
+        {
+          "feature": "win_rate_played",
+          "eur_impact": 134850.0625
+        },
+        {
+          "feature": "club_stadium_seats",
+          "eur_impact": 103361.4921875
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": -1070420.5
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": -509330.0
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -499763.875
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -418788.625
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": -418062.5625
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": -392172.59375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 5470695.0,
+        "league_club_context": -2138038.0,
+        "attacking_production": -1051844.75,
+        "progression_defense": -314814.0,
+        "scouting_fc25": -1580337.875,
+        "contract_playing_time": -2026019.0
+      }
+    },
+    {
+      "player_id": 948273,
+      "player_name": "Mario Martín",
+      "cohort": "900min_2024_25",
+      "club_name": "Real Valladolid CF",
+      "league_id": "ES1",
+      "position_group": "MID",
+      "canonical_sub_pos": "DM",
+      "age_at_snapshot": 21.319644927978516,
+      "minutes_played": 1750,
+      "goals": 0,
+      "assists": 1,
+      "ovr": 68.0,
+      "perf_score_0_100": 35.029998779296875,
+      "market_value_eur": 1500000.0,
+      "fair_value_eur": 5140481.695118832,
+      "fair_value_ci90_low": 2505991.7455661152,
+      "fair_value_ci90_high": 8983715.315887151,
+      "fark_log": 1.1515839377078905,
+      "delta_v_eur": 3640481.6951188324,
+      "pct_mispricing": 242.69877967458885,
+      "anomaly_z_score": 3.1894894740582496,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 10000000.0,
+      "realized_12m_pct_return": 566.6666666666666,
+      "shap_base_eur": 6873195.136315207,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 2866509.5
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 2379278.5
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": 547306.8125
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": 321536.40625
+        },
+        {
+          "feature": "composure",
+          "eur_impact": 217637.265625
+        },
+        {
+          "feature": "npxg_per90",
+          "eur_impact": 183600.21875
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": -1402928.5
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": -999512.0625
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": -642963.5625
+        },
+        {
+          "feature": "team_ppm_with_player",
+          "eur_impact": -481178.90625
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": -434628.03125
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -426054.40625
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 5805276.0,
+        "league_club_context": -4612357.5,
+        "attacking_production": -401931.53125,
+        "progression_defense": -248437.9375,
+        "scouting_fc25": -1037943.5625,
+        "contract_playing_time": -1237318.875
+      }
+    },
+    {
+      "player_id": 197929,
+      "player_name": "Ivan Provedel",
+      "cohort": "900min_2024_25",
+      "club_name": "Società Sportiva Lazio S.p.A.",
+      "league_id": "IT1",
+      "position_group": "GK",
+      "canonical_sub_pos": "GK",
+      "age_at_snapshot": 31.288158416748047,
+      "minutes_played": 2610,
+      "goals": 0,
+      "assists": 0,
+      "ovr": 83.0,
+      "perf_score_0_100": 34.380001068115234,
+      "market_value_eur": 3000000.0,
+      "fair_value_eur": 11691386.017356522,
+      "fair_value_ci90_low": 5231480.0380657995,
+      "fair_value_ci90_high": 22289777.74562236,
+      "fark_log": 1.2807989135445723,
+      "delta_v_eur": 8691386.017356522,
+      "pct_mispricing": 289.7128672452174,
+      "anomaly_z_score": 3.1226762524626532,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 3000000.0,
+      "realized_12m_pct_return": 0.0,
+      "shap_base_eur": 6845572.897682163,
+      "top_positive_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": 2867138.0
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 2537567.25
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": 626089.0
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": 561452.5
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": 492684.5
+        },
+        {
+          "feature": "starts_proxy_count",
+          "eur_impact": 468600.46875
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": -2254415.25
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": -434392.1875
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": -396963.25
+        },
+        {
+          "feature": "goals",
+          "eur_impact": -390106.375
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -383552.8125
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": -353920.28125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": -2763153.75,
+        "league_club_context": 4121873.5,
+        "attacking_production": -2252868.25,
+        "progression_defense": -337702.9375,
+        "scouting_fc25": 3304262.25,
+        "contract_playing_time": 2773402.25
+      }
+    },
+    {
+      "player_id": 1068110,
+      "player_name": "Rabby Nzingoula",
+      "cohort": "900min_2024_25",
+      "club_name": "Montpellier HSC",
+      "league_id": "FR1",
+      "position_group": "MID",
+      "canonical_sub_pos": "DM",
+      "age_at_snapshot": 19.594797134399414,
+      "minutes_played": 1695,
+      "goals": 1,
+      "assists": 0,
+      "ovr": null,
+      "perf_score_0_100": 35.189998626708984,
+      "market_value_eur": 2500000.0,
+      "fair_value_eur": 7531629.135804434,
+      "fair_value_ci90_low": 3671679.341434724,
+      "fair_value_ci90_high": 13162582.036846293,
+      "fark_log": 1.0227228949695437,
+      "delta_v_eur": 5031629.135804434,
+      "pct_mispricing": 201.26516543217735,
+      "anomaly_z_score": 2.832588925194931,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": null,
+      "realized_12m_pct_return": null,
+      "shap_base_eur": 6873195.136315207,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 4728942.5
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 2951926.25
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": 676228.1875
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": 405043.0625
+        },
+        {
+          "feature": "recov_per90",
+          "eur_impact": 217075.984375
+        },
+        {
+          "feature": "tkl_int_per90",
+          "eur_impact": 174730.296875
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": -1176872.75
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": -1082453.5
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": -968071.125
+        },
+        {
+          "feature": "team_goals_against_per90",
+          "eur_impact": -564993.625
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": -510430.125
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": -489235.5
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 9121776.0,
+        "league_club_context": -4727829.0,
+        "attacking_production": -787401.0625,
+        "progression_defense": -23849.185546875,
+        "scouting_fc25": -1841449.5,
+        "contract_playing_time": -1082813.375
+      }
+    },
+    {
+      "player_id": 44058,
+      "player_name": "Wojciech Szczesny",
+      "cohort": "900min_2024_25",
+      "club_name": "FC Barcelona",
+      "league_id": "ES1",
+      "position_group": "GK",
+      "canonical_sub_pos": "GK",
+      "age_at_snapshot": 35.20054626464844,
+      "minutes_played": 1350,
+      "goals": 0,
+      "assists": 0,
+      "ovr": null,
+      "perf_score_0_100": 64.66999816894531,
+      "market_value_eur": 1000000.0,
+      "fair_value_eur": 3905897.815494652,
+      "fair_value_ci90_low": 1554326.4025806247,
+      "fair_value_ci90_high": 8279350.751409573,
+      "fark_log": 1.277403411909031,
+      "delta_v_eur": 2905897.815494652,
+      "pct_mispricing": 290.58978154946516,
+      "anomaly_z_score": 2.7155662610702023,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 800000.0,
+      "realized_12m_pct_return": -20.0,
+      "shap_base_eur": 6873902.196254311,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 2422127.5
+        },
+        {
+          "feature": "ucl_minutes",
+          "eur_impact": 549853.875
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 546898.0625
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": 501234.625
+        },
+        {
+          "feature": "club_league_rank_pct",
+          "eur_impact": 423441.78125
+        },
+        {
+          "feature": "yoy_minutes_ratio",
+          "eur_impact": 416241.0625
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": -5536243.5
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": -1280233.0
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": -809607.6875
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": -587944.1875
+        },
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": -297294.65625
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": -272266.3125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": -7367555.5,
+        "league_club_context": 4217307.0,
+        "attacking_production": -1854640.875,
+        "progression_defense": 228195.046875,
+        "scouting_fc25": 235106.296875,
+        "contract_playing_time": 1573583.625
+      }
+    },
+    {
+      "player_id": 463613,
+      "player_name": "Yann Gboho",
+      "cohort": "900min_2024_25",
+      "club_name": "FC Toulouse",
+      "league_id": "FR1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "LW",
+      "age_at_snapshot": 24.45722198486328,
+      "minutes_played": 2342,
+      "goals": 5,
+      "assists": 4,
+      "ovr": 75.0,
+      "perf_score_0_100": 46.41999816894531,
+      "market_value_eur": 8000000.0,
+      "fair_value_eur": 18543068.387542225,
+      "fair_value_ci90_low": 10282458.684167055,
+      "fair_value_ci90_high": 28516616.045528624,
+      "fark_log": 0.7610216281041442,
+      "delta_v_eur": 10543068.387542225,
+      "pct_mispricing": 131.78835484427782,
+      "anomaly_z_score": 2.6986040229788553,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 18000000.0,
+      "realized_12m_pct_return": 125.0,
+      "shap_base_eur": 6845258.368340035,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 3694369.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 738639.3125
+        },
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": 725852.875
+        },
+        {
+          "feature": "starts_proxy_count",
+          "eur_impact": 557760.6875
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": 544024.3125
+        },
+        {
+          "feature": "prgc_per90",
+          "eur_impact": 505505.53125
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "club_season_points_per_game",
+          "eur_impact": -394216.90625
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": -319134.0625
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -226806.4375
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -212481.328125
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": -211465.609375
+        },
+        {
+          "feature": "weak_foot",
+          "eur_impact": -201079.890625
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 5698024.0,
+        "league_club_context": -605305.125,
+        "attacking_production": 2150713.5,
+        "progression_defense": 791449.6875,
+        "scouting_fc25": 870094.0,
+        "contract_playing_time": 2792834.0
+      }
+    },
+    {
+      "player_id": 557149,
+      "player_name": "Kang-in Lee",
+      "cohort": "900min_2024_25",
+      "club_name": "Paris Saint-Germain",
+      "league_id": "FR1",
+      "position_group": "MID",
+      "canonical_sub_pos": "AM",
+      "age_at_snapshot": 24.358657836914062,
+      "minutes_played": 1667,
+      "goals": 6,
+      "assists": 6,
+      "ovr": 79.0,
+      "perf_score_0_100": 84.91000366210938,
+      "market_value_eur": 25000000.0,
+      "fair_value_eur": 54111105.48139166,
+      "fair_value_ci90_low": 31547461.398214206,
+      "fair_value_ci90_high": 79074486.23224524,
+      "fark_log": 0.6920658725744673,
+      "delta_v_eur": 29111105.48139166,
+      "pct_mispricing": 116.44442192556663,
+      "anomaly_z_score": 2.6632063391065377,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 28000000.0,
+      "realized_12m_pct_return": 12.0,
+      "shap_base_eur": 6873195.136315207,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 10713947.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 6373770.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 2999214.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 2775419.75
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 2295868.25
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 2193061.5
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "avg_min_per_app",
+          "eur_impact": -1127279.5
+        },
+        {
+          "feature": "log_minutes_played",
+          "eur_impact": -445955.84375
+        },
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": -429161.9375
+        },
+        {
+          "feature": "sub_position",
+          "eur_impact": -333105.15625
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -272132.9375
+        },
+        {
+          "feature": "starts_proxy_count",
+          "eur_impact": -267328.15625
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 12000467.0,
+        "league_club_context": 18205884.0,
+        "attacking_production": 10893361.0,
+        "progression_defense": 1926428.375,
+        "scouting_fc25": 6062177.0,
+        "contract_playing_time": -1850407.875
+      }
+    },
+    {
+      "player_id": 834752,
+      "player_name": "Unai Gómez",
+      "cohort": "900min_2024_25",
+      "club_name": "Athletic Bilbao",
+      "league_id": "ES1",
+      "position_group": "MID",
+      "canonical_sub_pos": "AM",
+      "age_at_snapshot": 22.099931716918945,
+      "minutes_played": 1278,
+      "goals": 1,
+      "assists": 3,
+      "ovr": 72.0,
+      "perf_score_0_100": 19.459999084472656,
+      "market_value_eur": 6000000.0,
+      "fair_value_eur": 12956390.496569168,
+      "fair_value_ci90_low": 7382540.458819333,
+      "fair_value_ci90_high": 19138115.837413307,
+      "fark_log": 0.6836404083079213,
+      "delta_v_eur": 6956390.496569168,
+      "pct_mispricing": 115.93984160948614,
+      "anomaly_z_score": 2.5412124949595274,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 5000000.0,
+      "realized_12m_pct_return": -16.666666666666668,
+      "shap_base_eur": 6870371.424003205,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 3592109.5
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 3417954.75
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 2457486.75
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": 866036.9375
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": 716978.1875
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 368417.5625
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": -1265234.375
+        },
+        {
+          "feature": "avg_min_per_app",
+          "eur_impact": -856227.75
+        },
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": -740068.8125
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": -667931.0
+        },
+        {
+          "feature": "starts_proxy_count",
+          "eur_impact": -638411.3125
+        },
+        {
+          "feature": "goals",
+          "eur_impact": -485592.78125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 6553473.5,
+        "league_club_context": 4608853.0,
+        "attacking_production": -168215.1875,
+        "progression_defense": 140833.9375,
+        "scouting_fc25": -1753890.375,
+        "contract_playing_time": -3295036.0
+      }
+    },
+    {
+      "player_id": 327251,
+      "player_name": "Ridle Baku",
+      "cohort": "900min_2024_25",
+      "club_name": "RB Leipzig",
+      "league_id": "L1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "RB",
+      "age_at_snapshot": 27.22792625427246,
+      "minutes_played": 2453,
+      "goals": 4,
+      "assists": 5,
+      "ovr": 77.0,
+      "perf_score_0_100": 48.79999923706055,
+      "market_value_eur": 9000000.0,
+      "fair_value_eur": 18303861.04926477,
+      "fair_value_ci90_low": 10510542.171866406,
+      "fair_value_ci90_high": 27182666.86943809,
+      "fark_log": 0.6302545689491588,
+      "delta_v_eur": 9303861.04926477,
+      "pct_mispricing": 103.37623388071965,
+      "anomaly_z_score": 2.399182066652095,
+      "anomaly_class": "Undervalued",
+      "future_market_value_eur": 12000000.0,
+      "realized_12m_pct_return": 33.333333333333336,
+      "shap_base_eur": 6845258.368340035,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 3960999.5
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 1536764.375
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 1372647.875
+        },
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": 685568.1875
+        },
+        {
+          "feature": "club_season_goal_diff_per_game",
+          "eur_impact": 644375.6875
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": 610367.875
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": -782630.625
+        },
+        {
+          "feature": "team_goals_against_per90",
+          "eur_impact": -349710.375
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -197914.34375
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": -169330.15625
+        },
+        {
+          "feature": "stat_translation_mult",
+          "eur_impact": -161396.546875
+        },
+        {
+          "feature": "aer_won_pct",
+          "eur_impact": -153830.765625
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 902951.0,
+        "league_club_context": 5398627.0,
+        "attacking_production": 283968.6875,
+        "progression_defense": -289076.71875,
+        "scouting_fc25": 2925246.25,
+        "contract_playing_time": 2236886.25
+      }
+    }
+  ],
+  "top_overvalued_overall_by_eur_gap": [
+    {
+      "player_id": 371998,
+      "player_name": "Vinicius Junior",
+      "cohort": "900min_2024_25",
+      "club_name": "Real Madrid",
+      "league_id": "ES1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "LW",
+      "age_at_snapshot": 24.966461181640625,
+      "minutes_played": 2258,
+      "goals": 11,
+      "assists": 10,
+      "ovr": null,
+      "perf_score_0_100": 86.0,
+      "market_value_eur": 170000000.0,
+      "fair_value_eur": 66271202.41306795,
+      "fair_value_ci90_low": 36597427.77247332,
+      "fair_value_ci90_high": 102458968.85627638,
+      "fark_log": -1.021078250504626,
+      "delta_v_eur": -103728797.58693205,
+      "pct_mispricing": -61.016939757018854,
+      "anomaly_z_score": -3.5504655939889567,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 140000000.0,
+      "realized_12m_pct_return": -17.647058823529413,
+      "shap_base_eur": 6844795.68493849,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 13383828.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 6588592.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 6145645.5
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 2930690.25
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": 2910690.25
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 2541190.0
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": -4071240.25
+        },
+        {
+          "feature": "yellow_cards_per90",
+          "eur_impact": -848059.25
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -801199.25
+        },
+        {
+          "feature": "aer_won_pct",
+          "eur_impact": -646049.3125
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": -438024.53125
+        },
+        {
+          "feature": "composure",
+          "eur_impact": -334734.84375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 9980606.0,
+        "league_club_context": 23246794.0,
+        "attacking_production": 20057784.0,
+        "progression_defense": -421627.4375,
+        "scouting_fc25": -2779259.25,
+        "contract_playing_time": 9342110.0
+      }
+    },
+    {
+      "player_id": 937958,
+      "player_name": "Lamine Yamal",
+      "cohort": "900min_2024_25",
+      "club_name": "FC Barcelona",
+      "league_id": "ES1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "RW",
+      "age_at_snapshot": 17.965776443481445,
+      "minutes_played": 2864,
+      "goals": 9,
+      "assists": 15,
+      "ovr": 81.0,
+      "perf_score_0_100": 88.87000274658203,
+      "market_value_eur": 200000000.0,
+      "fair_value_eur": 157581163.7154276,
+      "fair_value_ci90_low": 89115901.669017,
+      "fair_value_ci90_high": 236204167.54881704,
+      "fark_log": -0.3210001984363373,
+      "delta_v_eur": -42418836.28457239,
+      "pct_mispricing": -21.209418142286196,
+      "anomaly_z_score": -1.1752669999958276,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 200000000.0,
+      "realized_12m_pct_return": 0.0,
+      "shap_base_eur": 6835976.959019302,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 27465328.0
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 18889442.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 15631322.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 9286355.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 8570898.0
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 5429234.5
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "nationality",
+          "eur_impact": -1862933.5
+        },
+        {
+          "feature": "composure",
+          "eur_impact": -1424692.875
+        },
+        {
+          "feature": "age_from_pos_peak_sq",
+          "eur_impact": -845059.6875
+        },
+        {
+          "feature": "aer_won_pct",
+          "eur_impact": -648286.9375
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -586518.375
+        },
+        {
+          "feature": "uefa_5yr_normalized",
+          "eur_impact": -561351.5625
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 46894784.0,
+        "league_club_context": 36732496.0,
+        "attacking_production": 32215950.0,
+        "progression_defense": 3545276.0,
+        "scouting_fc25": 11024129.0,
+        "contract_playing_time": 20332552.0
+      }
+    },
+    {
+      "player_id": 433177,
+      "player_name": "Bukayo Saka",
+      "cohort": "900min_2024_25",
+      "club_name": "Arsenal FC",
+      "league_id": "GB1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "RW",
+      "age_at_snapshot": 23.816564559936523,
+      "minutes_played": 1736,
+      "goals": 6,
+      "assists": 11,
+      "ovr": 87.0,
+      "perf_score_0_100": 88.5999984741211,
+      "market_value_eur": 150000000.0,
+      "fair_value_eur": 107880441.66436583,
+      "fair_value_ci90_low": 60641299.98509309,
+      "fair_value_ci90_high": 163725090.6107419,
+      "fark_log": -0.4090528324013931,
+      "delta_v_eur": -42119558.33563417,
+      "pct_mispricing": -28.079705557089447,
+      "anomaly_z_score": -1.4553975442638378,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 110000000.0,
+      "realized_12m_pct_return": -26.666666666666668,
+      "shap_base_eur": 6845572.897682163,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 16080092.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 13778505.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 10748545.0
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 4859015.5
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 4458527.5
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": 3652064.25
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": -1255591.0
+        },
+        {
+          "feature": "starts_proxy_count",
+          "eur_impact": -1111775.0
+        },
+        {
+          "feature": "free_kick_accuracy",
+          "eur_impact": -421741.78125
+        },
+        {
+          "feature": "int_per90",
+          "eur_impact": -368124.40625
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": -361855.90625
+        },
+        {
+          "feature": "final_third_passes_per90",
+          "eur_impact": -348804.5
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 19600184.0,
+        "league_club_context": 34428116.0,
+        "attacking_production": 20783582.0,
+        "progression_defense": 1874028.25,
+        "scouting_fc25": 21062466.0,
+        "contract_playing_time": 3286493.0
+      }
+    },
+    {
+      "player_id": 423440,
+      "player_name": "Martín Zubimendi",
+      "cohort": "900min_2024_25",
+      "club_name": "Real Sociedad",
+      "league_id": "ES1",
+      "position_group": "MID",
+      "canonical_sub_pos": "DM",
+      "age_at_snapshot": 26.406570434570312,
+      "minutes_played": 2962,
+      "goals": 2,
+      "assists": 2,
+      "ovr": 81.0,
+      "perf_score_0_100": 60.59000015258789,
+      "market_value_eur": 60000000.0,
+      "fair_value_eur": 21447290.272023585,
+      "fair_value_ci90_low": 12382164.507287977,
+      "fair_value_ci90_high": 31717513.396437414,
+      "fark_log": -1.1077815160163027,
+      "delta_v_eur": -38552709.72797641,
+      "pct_mispricing": -64.25451621329402,
+      "anomaly_z_score": -4.215894334236976,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 75000000.0,
+      "realized_12m_pct_return": 25.0,
+      "shap_base_eur": 6844795.68493849,
+      "top_positive_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": 3342021.25
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 2151368.75
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 2010295.875
+        },
+        {
+          "feature": "reactions",
+          "eur_impact": 1085350.0
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": 1005279.5625
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 924622.125
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": -840084.25
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -792572.9375
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": -684581.5625
+        },
+        {
+          "feature": "goals",
+          "eur_impact": -402080.4375
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -380353.375
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": -325044.4375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 4239601.0,
+        "league_club_context": 36188.328125,
+        "attacking_production": -929467.5,
+        "progression_defense": 465602.0625,
+        "scouting_fc25": 5140865.0,
+        "contract_playing_time": 5649705.5
+      }
+    },
+    {
+      "player_id": 418560,
+      "player_name": "Erling Haaland",
+      "cohort": "900min_2024_25",
+      "club_name": "Manchester City",
+      "league_id": "GB1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "ST",
+      "age_at_snapshot": 24.94182014465332,
+      "minutes_played": 2743,
+      "goals": 22,
+      "assists": 3,
+      "ovr": 91.0,
+      "perf_score_0_100": 80.08000183105469,
+      "market_value_eur": 180000000.0,
+      "fair_value_eur": 142341715.8986633,
+      "fair_value_ci90_low": 77550864.33918983,
+      "fair_value_ci90_high": 221642099.78036258,
+      "fark_log": -0.3169578744297965,
+      "delta_v_eur": -37658284.10133669,
+      "pct_mispricing": -20.921268945187048,
+      "anomaly_z_score": -1.1147748458070774,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 200000000.0,
+      "realized_12m_pct_return": 11.11111111111111,
+      "shap_base_eur": 6863234.538693417,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 20497112.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 15123602.0
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 10664760.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 7619216.0
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 7613990.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 6507983.5
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "nationality",
+          "eur_impact": -1365540.75
+        },
+        {
+          "feature": "prgp_per90",
+          "eur_impact": -498268.0
+        },
+        {
+          "feature": "sca_per90",
+          "eur_impact": -481133.53125
+        },
+        {
+          "feature": "recov_per90",
+          "eur_impact": -454121.84375
+        },
+        {
+          "feature": "prgc_per90",
+          "eur_impact": -356132.59375
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": -324766.8125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 18875142.0,
+        "league_club_context": 41226876.0,
+        "attacking_production": 26223484.0,
+        "progression_defense": -10278.6201171875,
+        "scouting_fc25": 30031940.0,
+        "contract_playing_time": 19131316.0
+      }
+    },
+    {
+      "player_id": 445939,
+      "player_name": "Omar Marmoush",
+      "cohort": "900min_2024_25",
+      "club_name": "Eintracht Frankfurt",
+      "league_id": "L1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "ST",
+      "age_at_snapshot": 26.392881393432617,
+      "minutes_played": 2639,
+      "goals": 22,
+      "assists": 12,
+      "ovr": 79.0,
+      "perf_score_0_100": 98.0,
+      "market_value_eur": 75000000.0,
+      "fair_value_eur": 41278247.47850061,
+      "fair_value_ci90_low": 23124416.67844216,
+      "fair_value_ci90_high": 62016702.63689343,
+      "fark_log": -0.6833417112874542,
+      "delta_v_eur": -33721752.52149939,
+      "pct_mispricing": -44.96233669533252,
+      "anomaly_z_score": -2.452685444742854,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 50000000.0,
+      "realized_12m_pct_return": -33.333333333333336,
+      "shap_base_eur": 6870371.424003205,
+      "top_positive_shap_eur": [
+        {
+          "feature": "goals",
+          "eur_impact": 4535366.5
+        },
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 3466884.25
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 3362870.5
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 3216481.5
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": 1718360.375
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": 1688235.375
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": -2479587.75
+        },
+        {
+          "feature": "strength",
+          "eur_impact": -231325.265625
+        },
+        {
+          "feature": "weight_kg",
+          "eur_impact": -201756.5625
+        },
+        {
+          "feature": "composite_league_strength",
+          "eur_impact": -200908.828125
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": -172093.046875
+        },
+        {
+          "feature": "ucl_minutes",
+          "eur_impact": -166924.609375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 5572563.5,
+        "league_club_context": 2425415.0,
+        "attacking_production": 14131841.0,
+        "progression_defense": 977844.875,
+        "scouting_fc25": 4767791.0,
+        "contract_playing_time": 6532420.0
+      }
+    },
+    {
+      "player_id": 962110,
+      "player_name": "Pau Cubarsí",
+      "cohort": "900min_2024_25",
+      "club_name": "FC Barcelona",
+      "league_id": "ES1",
+      "position_group": "DEF",
+      "canonical_sub_pos": "CB",
+      "age_at_snapshot": 18.436687469482422,
+      "minutes_played": 2621,
+      "goals": 0,
+      "assists": 3,
+      "ovr": 72.0,
+      "perf_score_0_100": 62.7400016784668,
+      "market_value_eur": 80000000.0,
+      "fair_value_eur": 48960702.02120837,
+      "fair_value_ci90_low": 28140809.293153763,
+      "fair_value_ci90_high": 72209251.69747156,
+      "fark_log": -0.5736321405010223,
+      "delta_v_eur": -31039297.97879163,
+      "pct_mispricing": -38.79912247348954,
+      "anomaly_z_score": -2.1724552685424507,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 80000000.0,
+      "realized_12m_pct_return": 0.0,
+      "shap_base_eur": 6835976.959019302,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 14236177.0
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 8903590.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 8788643.0
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": 2188810.25
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 1751187.25
+        },
+        {
+          "feature": "club_season_points_per_game",
+          "eur_impact": 1724412.375
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": -2901502.5
+        },
+        {
+          "feature": "age_from_pos_peak_sq",
+          "eur_impact": -1320490.875
+        },
+        {
+          "feature": "goals",
+          "eur_impact": -1123560.5
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": -844674.25
+        },
+        {
+          "feature": "league_id",
+          "eur_impact": -825181.8125
+        },
+        {
+          "feature": "nationality",
+          "eur_impact": -787815.4375
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 23828986.0,
+        "league_club_context": 16171737.0,
+        "attacking_production": -3016610.75,
+        "progression_defense": 1047227.875,
+        "scouting_fc25": -4072013.0,
+        "contract_playing_time": 8165398.0
+      }
+    },
+    {
+      "player_id": 709726,
+      "player_name": "Hugo Ekitiké",
+      "cohort": "900min_2024_25",
+      "club_name": "Eintracht Frankfurt",
+      "league_id": "L1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "ST",
+      "age_at_snapshot": 23.02806282043457,
+      "minutes_played": 2582,
+      "goals": 15,
+      "assists": 8,
+      "ovr": 76.0,
+      "perf_score_0_100": 88.86000061035156,
+      "market_value_eur": 75000000.0,
+      "fair_value_eur": 44404185.19469708,
+      "fair_value_ci90_low": 24875592.919580653,
+      "fair_value_ci90_high": 66713131.42563444,
+      "fark_log": -0.6103436509281543,
+      "delta_v_eur": -30595814.805302918,
+      "pct_mispricing": -40.79441974040389,
+      "anomaly_z_score": -2.1906770276064385,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 80000000.0,
+      "realized_12m_pct_return": 6.666666666666667,
+      "shap_base_eur": 6870371.424003205,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 7350331.0
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 4228717.5
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 3682373.75
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 3461732.75
+        },
+        {
+          "feature": "euro_cup_minutes",
+          "eur_impact": 1917854.0
+        },
+        {
+          "feature": "on_pitch_goal_diff_per90",
+          "eur_impact": 1803001.5
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": -1883086.5
+        },
+        {
+          "feature": "prev_season_minutes",
+          "eur_impact": -623823.25
+        },
+        {
+          "feature": "reactions",
+          "eur_impact": -243681.265625
+        },
+        {
+          "feature": "yoy_minutes_ratio",
+          "eur_impact": -240124.34375
+        },
+        {
+          "feature": "strength",
+          "eur_impact": -222015.859375
+        },
+        {
+          "feature": "prgp_per90",
+          "eur_impact": -202705.25
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 11997407.0,
+        "league_club_context": 3089357.75,
+        "attacking_production": 13002615.0,
+        "progression_defense": 524301.0625,
+        "scouting_fc25": 2442618.25,
+        "contract_playing_time": 6477514.5
+      }
+    },
+    {
+      "player_id": 132098,
+      "player_name": "Harry Kane",
+      "cohort": "900min_2024_25",
+      "club_name": "Bayern Munich",
+      "league_id": "L1",
+      "position_group": "FWD",
+      "canonical_sub_pos": "ST",
+      "age_at_snapshot": 31.92333984375,
+      "minutes_played": 2391,
+      "goals": 26,
+      "assists": 10,
+      "ovr": 90.0,
+      "perf_score_0_100": 96.33999633789062,
+      "market_value_eur": 75000000.0,
+      "fair_value_eur": 44584590.27074725,
+      "fair_value_ci90_low": 25410398.91084129,
+      "fair_value_ci90_high": 66647837.11376872,
+      "fark_log": -0.6001975681007004,
+      "delta_v_eur": -30415409.72925275,
+      "pct_mispricing": -40.55387963900367,
+      "anomaly_z_score": -2.201012557174153,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 60000000.0,
+      "realized_12m_pct_return": -20.0,
+      "shap_base_eur": 6873195.136315207,
+      "top_positive_shap_eur": [
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 8447168.0
+        },
+        {
+          "feature": "ovr",
+          "eur_impact": 7190436.5
+        },
+        {
+          "feature": "goals",
+          "eur_impact": 4233987.0
+        },
+        {
+          "feature": "goal_contrib_per90",
+          "eur_impact": 3159333.75
+        },
+        {
+          "feature": "reactions",
+          "eur_impact": 2876414.75
+        },
+        {
+          "feature": "goals_per90",
+          "eur_impact": 2204744.25
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": -8781807.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": -5191209.5
+        },
+        {
+          "feature": "is_past_resale_cliff",
+          "eur_impact": -3143951.5
+        },
+        {
+          "feature": "age_from_pos_peak_sq",
+          "eur_impact": -286267.6875
+        },
+        {
+          "feature": "weight_kg",
+          "eur_impact": -216128.21875
+        },
+        {
+          "feature": "xa_per90",
+          "eur_impact": -215090.203125
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": -17399656.0,
+        "league_club_context": 16128370.0,
+        "attacking_production": 14612762.0,
+        "progression_defense": 1071726.625,
+        "scouting_fc25": 14787087.0,
+        "contract_playing_time": 8511104.0
+      }
+    },
+    {
+      "player_id": 792380,
+      "player_name": "Aleksandar Pavlovic",
+      "cohort": "900min_2024_25",
+      "club_name": "Bayern Munich",
+      "league_id": "L1",
+      "position_group": "MID",
+      "canonical_sub_pos": "DM",
+      "age_at_snapshot": 21.158111572265625,
+      "minutes_played": 1458,
+      "goals": 1,
+      "assists": 0,
+      "ovr": 73.0,
+      "perf_score_0_100": 50.290000915527344,
+      "market_value_eur": 55000000.0,
+      "fair_value_eur": 26615432.237587612,
+      "fair_value_ci90_low": 15598527.904181076,
+      "fair_value_ci90_high": 38496175.69860689,
+      "fark_log": -0.8084654609612478,
+      "delta_v_eur": -28384567.762412388,
+      "pct_mispricing": -51.60830502256798,
+      "anomaly_z_score": -3.193877483914245,
+      "anomaly_class": "Overvalued",
+      "future_market_value_eur": 90000000.0,
+      "realized_12m_pct_return": 63.63636363636363,
+      "shap_base_eur": 6835976.959019302,
+      "top_positive_shap_eur": [
+        {
+          "feature": "age_at_snapshot",
+          "eur_impact": 7053599.5
+        },
+        {
+          "feature": "club_loo_avg_ovr",
+          "eur_impact": 6567168.0
+        },
+        {
+          "feature": "age_from_pos_peak",
+          "eur_impact": 5168269.5
+        },
+        {
+          "feature": "is_u23",
+          "eur_impact": 1342265.5
+        },
+        {
+          "feature": "club_season_points_per_game",
+          "eur_impact": 1220047.5
+        },
+        {
+          "feature": "team_goals_against_per90",
+          "eur_impact": 942768.5625
+        }
+      ],
+      "top_negative_shap_eur": [
+        {
+          "feature": "ovr",
+          "eur_impact": -1883205.375
+        },
+        {
+          "feature": "minutes_played",
+          "eur_impact": -871376.125
+        },
+        {
+          "feature": "goals",
+          "eur_impact": -760068.8125
+        },
+        {
+          "feature": "log_minutes_played",
+          "eur_impact": -515250.5
+        },
+        {
+          "feature": "starts_proxy_count",
+          "eur_impact": -447933.875
+        },
+        {
+          "feature": "minutes_availability_share",
+          "eur_impact": -436180.71875
+        }
+      ],
+      "shap_blocks_eur": {
+        "age_demographics": 14210565.0,
+        "league_club_context": 12451973.0,
+        "attacking_production": -1645260.75,
+        "progression_defense": 678410.3125,
+        "scouting_fc25": -3272638.25,
+        "contract_playing_time": -2643593.75
+      }
+    }
+  ]
+}

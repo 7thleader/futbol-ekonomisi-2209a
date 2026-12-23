@@ -1,0 +1,13 @@
+scenario,formation,squad_size,objective_mode,status,strict_feasible,pulp_objective,ortools_objective,abs_diff,parity_passed,pulp_time_ms,ortools_time_ms,jaccard_overlap
+01_Anadolu_XI_15M_4231_TFF12p2,4-2-3-1,11,composite,OPTIMAL,True,7.18957972,7.18957972,0.0,True,935.31,817.18,1.0
+02_UstOrta_XI_35M_4231_TFF12p2,4-2-3-1,11,composite,OPTIMAL,True,7.66898934,7.66898934,0.0,True,826.56,790.02,1.0
+03_UcBuyukler_XI_80M_4231_TFF12p2,4-2-3-1,11,composite,OPTIMAL,True,8.08187379,8.08187379,0.0,True,662.11,559.6,1.0
+04_Big5_Moneyball_XI_120M_433_Open,4-3-3,11,composite,OPTIMAL,True,8.13798023,8.13798023,0.0,True,1116.34,1048.18,1.0
+05_Gelisim_U24_XI_25M_343_TFF12p2,3-4-3,11,composite,OPTIMAL,True,7.43289413,7.43289413,0.0,True,917.92,869.82,1.0
+06_352_Comp_Vonly_90M_Open,3-5-2,11,composite,OPTIMAL,True,8.5115823,8.5115823,0.0,True,1175.97,1006.31,1.0
+07_442_ModeA_PureAnomaly_60M_TFF8p3,4-4-2,11,pure_anomaly,OPTIMAL,True,78.05313435,78.05313435,0.0,True,1040.48,985.19,1.0
+08_433_ModeB0_xGxA_Ablation_80M,4-3-3,11,composite,OPTIMAL,True,7.37628215,7.37628215,0.0,True,280.48,233.36,1.0
+09_UcBuyukler_25Man_145M_TFF12p2,25-man-squad,25,composite,OPTIMAL,True,17.37033505,17.37033505,0.0,True,1277.53,1094.85,1.0
+10_Big5_25Man_200M_Open,25-man-squad,25,composite,OPTIMAL,True,18.11898152,18.11898152,0.0,True,1252.26,1182.99,1.0
+11_TransferPack3_15M_Omurga,transfer-pack-3,3,composite,OPTIMAL,True,2.14134085,2.14134085,0.0,True,84.66,66.7,1.0
+12_TransferPack5_30M_ModeA_Anomaly,transfer-pack-5,5,pure_anomaly,OPTIMAL,True,36.45884308,36.45884308,0.0,True,251.46,210.28,1.0

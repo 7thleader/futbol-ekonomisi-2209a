@@ -1,0 +1,25 @@
+# Local Python runtimes & virtual environments
+.venv/
+.python/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw downloaded open-source archives (~85 MB; reproducible via scripts/fetch_real_datasets.py)
+data/raw/
+
+# Heavy serialized training bundle (~14 MB; unused by live Streamlit app, reproducible via src/models/run_all.py)
+models_artifacts/*.joblib
+
+# Training & OS temp artifacts
+catboost_info/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp

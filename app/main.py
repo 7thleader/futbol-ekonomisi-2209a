@@ -1,0 +1,376 @@
+"""DEÜ Football Economics Labs — TÜBİTAK 2209-A Interactive Decision Support System (Streamlit)."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+# Ensure project root is importable when launched via `streamlit run app/main.py`
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+import streamlit as st
+
+from app.data_loader import (
+    LEAGUE_LABELS_TR,
+    load_case_studies_longitudinal,
+    load_dataset_summary,
+    load_optimizer,
+    load_processed_json,
+    load_report_csv,
+    load_report_json,
+    load_scored_players,
+    load_shap_matrix,
+)
+from app.styles import inject_global_css
+from app.tabs.tab_methodology import render_tab_methodology
+from app.tabs.tab_models_xai import render_tab_models_xai
+from app.tabs.tab_optimizer import render_tab_optimizer
+from app.tabs.tab_scouting import render_tab_scouting
+from app.tabs.tab_sensitivity import render_tab_sensitivity
+from src.optimization.schemas import SquadOptimizationRequest
+from src.optimization.tactical import get_club_archetypes, get_formation_blueprint, list_formations
+
+
+def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
+    """Render Canva Slide 17 executive control panel in the left sidebar."""
+    with st.sidebar:
+        st.markdown(
+            """
+            <div style="padding:0.2rem 0 0.7rem 0; border-bottom:1px solid #334155; margin-bottom:0.8rem;">
+                <div style="font-size:1.05rem; font-weight:800; color:#10B981;">⚽ DEÜ FOOTBALL ECONOMICS</div>
+                <div style="font-size:0.74rem; color:#94A3B8;">TÜBİTAK 2209-A · 0-1 ILP & XAI Karar Destek</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        # Quick Club Budget Archetype Preset (from tactical_config.json)
+        archetypes = get_club_archetypes()
+        arch_keys = ["custom_manual"] + list(archetypes.keys())
+        arch_labels = {"custom_manual": "Serbest Parametre (Manuel)"} | {
+            k: v["label_tr"] for k, v in archetypes.items()
+        }
+        selected_arch = st.selectbox(
+            "🏛️ Kulüp Bütçe Arketipi (Hızlı Ön Ayar)",
+            options=arch_keys,
+            format_func=lambda k: arch_labels[k],
+            index=0,
+        )
+
+        # Resolve defaults from archetype if chosen
+        if selected_arch != "custom_manual":
+            acfg = archetypes[selected_arch]
+            def_budget = float(acfg["budget_xi_eur_m"])
+            def_form = str(acfg["default_formation"])
+            def_age = float(acfg["max_avg_age"])
+            def_preset = str(acfg["default_regulatory_preset"])
+            def_w1 = float(acfg["recommended_w1_perf"])
+        else:
+            def_budget = 60.0
+            def_form = "4-2-3-1"
+            def_age = 26.5
+            def_preset = "TFF_2025_26_12_PLUS_2"
+            def_w1 = 0.50
+
+        cohort = st.radio(
+            "📊 Veri Havuzu (Dakika Eşiği)",
+            options=["900min", "500min"],
+            format_func=lambda c: "Birincil (≥900 dk)" if c == "900min" else "Duyarlılık (≥500 dk)",
+            horizontal=True,
+        )
+
+        st.markdown("##### 💰 Bütçe & Maliyet Modeli")
+        formations = list_formations()
+        form_idx = formations.index(def_form) if def_form in formations else 0
+        formation = st.selectbox(
+            "Taktik Diziliş / Kadro Şablonu",
+            options=formations,
+            index=form_idx,
+            format_func=lambda f: f"{f} — {get_formation_blueprint(f).label_tr}",
+        )
+        bp = get_formation_blueprint(formation)
+        if selected_arch != "custom_manual" and bp.squad_size == 25:
+            def_budget = float(archetypes[selected_arch]["budget_squad25_eur_m"])
+        elif selected_arch != "custom_manual" and bp.squad_size <= 5:
+            def_budget = float(archetypes[selected_arch]["budget_transfer_pack_eur_m"])
+        elif selected_arch == "custom_manual" and bp.squad_size == 25:
+            def_budget = 150.0
+        elif selected_arch == "custom_manual" and bp.squad_size <= 5:
+            def_budget = 25.0
+
+        max_budget_slider = 400.0 if bp.squad_size == 25 else 250.0
+        budget_m = st.slider(
+            "Maksimum Bütçe (B_max, Milyon €)",
+            min_value=5.0,
+            max_value=max_budget_slider,
+            value=min(def_budget, max_budget_slider),
+            step=2.5,
+            format="€%.1fM",
+        )
+
+        cost_mode = st.radio(
+            "Maliyet Tanımı",
+            options=["transfer_plus_wage", "transfer_only"],
+            format_func=lambda m: (
+                "Bonservis + Tahmini Yıllık Maaş*"
+                if m == "transfer_plus_wage"
+                else "Yalnızca Bonservis (Transfermarkt V_i)"
+            ),
+            help="*Tahmini Yıllık Maaş: UEFA Lig-Bazlı Tahmini Brüt Yıllık Maaş Proksisi (COND-G1-04).",
+        )
+
+        st.markdown("##### 🎯 Amaç Fonksiyonu & Ağırlıklar")
+        obj_choice = st.selectbox(
+            "Optimizasyon Amaç Modu",
+            options=["composite_calibrated", "pure_anomaly", "composite_xg_xa"],
+            format_func=lambda x: {
+                "composite_calibrated": "Mod B: Birleşik (Perf_0_100 + Fark) — Önerilen",
+                "pure_anomaly": "Mod A: Saf Finansal Anomali (∑ΔV — Slayt 15)",
+                "composite_xg_xa": "Mod B0: Ham xG+xA + Fark (TÜBİTAK Ablasyonu)",
+            }[x],
+        )
+        if obj_choice == "pure_anomaly":
+            objective_mode = "pure_anomaly"
+            perf_metric_mode = "position_calibrated"
+            w1_perf, w2_anomaly = 0.5, 0.5
+        elif obj_choice == "composite_xg_xa":
+            objective_mode = "composite"
+            perf_metric_mode = "baseline_xg_xa"
+            w1_perf = st.slider("w₁ Performans Ağırlığı (w₂ = 1 − w₁)", 0.0, 1.0, def_w1, 0.05)
+            w2_anomaly = round(1.0 - w1_perf, 4)
+        else:
+            objective_mode = "composite"
+            perf_metric_mode = "position_calibrated"
+            w1_perf = st.slider("w₁ Performans Ağırlığı (w₂ = 1 − w₁)", 0.0, 1.0, def_w1, 0.05)
+            w2_anomaly = round(1.0 - w1_perf, 4)
+
+        st.markdown("##### ⚙️ Sportif & TFF Kısıtları")
+        max_avg_age = st.slider("Maksimum Yaş Ortalaması (Ā_max)", 20.0, 32.0, def_age, 0.5)
+        min_avg_perf = st.slider("Minimum Performans Tabanı (Q_min)", 40.0, 88.0, 62.0, 1.0)
+        min_player_perf = st.slider(
+            "Bireysel Min. Oyuncu Performansı (Barbell Koruması)",
+            min_value=0.0,
+            max_value=65.0,
+            value=0.0,
+            step=5.0,
+            help=(
+                "Her bir seçilen oyuncu için bireysel minimum perf_score_0_100 tabanı. "
+                "45–50 bandına çekildiğinde kadro bütçesini dengelemek için tek slota düşük performanslı "
+                "dolgu oyuncu seçilmesini (barbell etkisi) tamamen engeller; 0 = devre dışı."
+            ),
+        )
+
+        preset_opts = [
+            "TFF_2025_26_12_PLUS_2",
+            "TFF_2024_25_STANDARD",
+            "TFF_LEGACY_8_PLUS_3",
+            "OPEN_MONEYBALL",
+            "CUSTOM",
+        ]
+        preset_labels = {
+            "TFF_2025_26_12_PLUS_2": "TFF 2025–26 (12+2 U23 Kuralı)",
+            "TFF_2024_25_STANDARD": "TFF 2024–25 (14 Yabancı)",
+            "TFF_LEGACY_8_PLUS_3": "TFF Eski 8+3 Yerli Kuralı",
+            "OPEN_MONEYBALL": "Serbest Pazar (Yabancı Sınırsız)",
+            "CUSTOM": "Özel Yabancı Limiti",
+        }
+        p_idx = preset_opts.index(def_preset) if def_preset in preset_opts else 0
+        foreign_preset = st.selectbox(
+            "Yabancı Kontenjanı Kuralı",
+            options=preset_opts,
+            index=p_idx,
+            format_func=lambda k: preset_labels[k],
+        )
+        custom_max_foreign = None
+        if foreign_preset == "CUSTOM":
+            custom_max_foreign = st.slider("Özel Maks. Yabancı Oyuncu", 0, bp.squad_size, min(9, bp.squad_size))
+
+        strict_sub_pos = st.checkbox("Alt Mevki Taktik Gerçekçiliği (LB/RB/CB/DM/ST)", value=True)
+        allow_slack = st.checkbox("Çözümsüzlükte Esnek Slack B Planı", value=True)
+
+        with st.expander("🔍 Lig, Sözleşme, Oyuncu Sabitleme & Çözücü"):
+            leagues = st.multiselect(
+                "Aday Lig Havuzu",
+                options=list(LEAGUE_LABELS_TR.keys()),
+                default=list(LEAGUE_LABELS_TR.keys()),
+                format_func=lambda k: LEAGUE_LABELS_TR[k],
+            )
+            bosman_only = st.checkbox("Yalnızca Sözleşmesi ≤ 12 Ay Kalanlar (Bosman)", value=False)
+            min_anom_only = st.checkbox("Yalnızca Fırsat Oyuncuları (Fark_i > 0)", value=False)
+
+            include_ids: list[int] = []
+            exclude_ids: list[int] = []
+            if scored_df is not None and not scored_df.empty:
+                p_choices = {
+                    f"{r.player_name} ({r.club_name} · {r.canonical_sub_pos})": int(r.player_id)
+                    for r in scored_df.sort_values("market_value_eur", ascending=False).itertuples(index=False)
+                }
+                inc_sel = st.multiselect("Kadroya Zorunlu Dahil Et (x_i = 1)", options=list(p_choices.keys()), max_selections=5)
+                exc_sel = st.multiselect("Havuzdan Hariç Tut (x_i = 0)", options=list(p_choices.keys()), max_selections=10)
+                include_ids = [p_choices[k] for k in inc_sel]
+                exclude_ids = [p_choices[k] for k in exc_sel if p_choices[k] not in include_ids]
+
+            solver_choice = st.selectbox(
+                "0-1 ILP Çözücü Motoru",
+                options=["both_verify", "pulp", "ortools"],
+                format_func=lambda s: {
+                    "both_verify": "İkili Doğrulama (PuLP CBC + OR-Tools)",
+                    "pulp": "PuLP 4.3.1 (COIN-OR CBC)",
+                    "ortools": "Google OR-Tools (CBC)",
+                }[s],
+            )
+            include_greedy = st.checkbox("Açgözlü (Greedy) Kıyaslamasını Hesapla", value=True)
+
+        clicked = st.button("⚡ KADROYU OPTİMİZE ET", type="primary", width="stretch")
+
+    req = SquadOptimizationRequest(
+        budget_eur=budget_m * 1_000_000.0,
+        cost_mode=cost_mode,
+        objective_mode=objective_mode,
+        perf_metric_mode=perf_metric_mode,
+        w1_perf=w1_perf,
+        w2_anomaly=w2_anomaly,
+        formation=formation,
+        strict_sub_positions=strict_sub_pos,
+        max_avg_age=max_avg_age,
+        min_avg_perf=min_avg_perf,
+        min_player_perf=min_player_perf,
+        foreign_rule_preset=foreign_preset,
+        max_foreign=custom_max_foreign,
+        allow_slack=allow_slack,
+        leagues=leagues if leagues else None,
+        min_minutes=900 if cohort == "900min" else 500,
+        max_contract_months=12.0 if bosman_only else None,
+        include_player_ids=include_ids,
+        exclude_player_ids=exclude_ids,
+        min_anomaly_only=min_anom_only,
+        solver=solver_choice,
+        include_greedy_comparison=include_greedy,
+    )
+    return cohort, req, clicked
+
+
+def main() -> None:
+    st.set_page_config(
+        page_title="TÜBİTAK 2209-A | Futbol Ekonomisi Karar Destek Sistemi",
+        page_icon="⚽",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
+    inject_global_css()
+
+    # Load primary artifacts cleanly (gracefully warns if Stage 2 is still running)
+    scored_900 = load_scored_players("900min")
+    scored_500 = load_scored_players("500min")
+    shap_900 = load_shap_matrix("900min")
+    shap_500 = load_shap_matrix("500min")
+    case_studies_long = load_case_studies_longitudinal()
+
+    bench_json = load_report_json("model_benchmarks.json")
+    imp_json = load_report_json("imputation_benchmark.json")
+    res_json = load_report_json("residuals_diagnostics.json")
+    shap_global = load_report_json("shap_global_by_position.json")
+    backtest_json = load_report_json("temporal_backtest.json")
+    case_studies_json = load_report_json("case_studies_scored.json")
+    stage3_json = load_report_json("stage3_optimization_experiments.json")
+    sig_df = load_report_csv("significance_tests.csv")
+    ds_summary = load_dataset_summary()
+    er_telemetry = load_processed_json("entity_resolution_telemetry.json")
+
+    cohort, req, clicked = _render_sidebar(scored_900)
+
+    # Top Executive Hero Header
+    champ_name = (
+        bench_json.get("run_metadata", {}).get("champion_model", "Stacking GBDT")
+        if bench_json
+        else "Stage 2 Bekleniyor"
+    )
+    champ_r2 = (
+        bench_json.get("run_metadata", {}).get("champion_test_r2_log", 0.0)
+        if bench_json
+        else 0.0
+    )
+    st.markdown(
+        f"""
+        <div class="deu-hero">
+            <div>
+                <div class="deu-hero-title">⚽ Futbol Ekonomisinde Sürdürülebilirlik — Akıllı Kadro & Anomali Karar Destek Sistemi</div>
+                <div class="deu-hero-sub">
+                    Dokuz Eylül Üniversitesi · TÜBİTAK 2209-A · Önce Tahmin Et, Sonra Optimize Et (XAI TreeSHAP + 0-1 ILP)
+                </div>
+            </div>
+            <div>
+                <span class="badge-emerald">Şampiyon: {champ_name.replace('_', ' ')} (Test R² = {champ_r2:.4f})</span>
+                &nbsp;
+                <span class="badge-cyan">6 Lig · Big-5 + Trendyol Süper Lig</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    active_scored = scored_900 if cohort == "900min" else (scored_500 if scored_500 is not None else scored_900)
+    active_shap = shap_900 if cohort == "900min" else (shap_500 if shap_500 is not None else shap_900)
+
+    if active_scored is None:
+        st.warning(
+            "Stage 2 makine öğrenmesi puanlama çıktısı (`data/processed/players_scored_900min.parquet`) "
+            "henüz diskte bulunamadı. Stage 2 tamamlandığında sayfa otomatik olarak gerçek verilerle dolacaktır."
+        )
+        tab_m = st.tabs(["📐 Metodoloji & Proje Hakkında"])[0]
+        with tab_m:
+            render_tab_methodology(ds_summary, er_telemetry)
+        return
+
+    optimizer = load_optimizer(cohort)
+    assert optimizer is not None
+
+    # Cache last optimization result in session_state; re-solve when CTA clicked or first load or request changed
+    req_sig = (cohort, req.model_dump_json())
+    if clicked or "last_opt_result" not in st.session_state or st.session_state.get("last_opt_sig") != req_sig:
+        with st.spinner("0-1 Tamsayılı Doğrusal Programlama çözücüsü en uygun kadroyu hesaplıyor..."):
+            st.session_state["last_opt_result"] = optimizer.solve(req)
+            st.session_state["last_opt_sig"] = req_sig
+
+    opt_result = st.session_state["last_opt_result"]
+
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(
+        [
+            "⚽ Optimum Kadro & Saha (Slayt 17)",
+            "💎 Finansal Anomali & Vaka Analizi",
+            "🧠 Model, SHAP XAI & Backtest",
+            "📈 Duyarlılık, Pareto & TFF",
+            "📐 Metodoloji & Proje Hakkında",
+        ]
+    )
+
+    with tab1:
+        render_tab_optimizer(active_scored, active_shap, opt_result, req)
+    with tab2:
+        render_tab_scouting(
+            scored_900=scored_900 if scored_900 is not None else active_scored,
+            scored_500=scored_500,
+            shap_900=shap_900,
+            shap_500=shap_500,
+            case_studies_long=case_studies_long,
+            case_studies_json=case_studies_json,
+        )
+    with tab3:
+        render_tab_models_xai(
+            bench_json=bench_json,
+            imp_json=imp_json,
+            res_json=res_json,
+            shap_global=shap_global,
+            backtest_json=backtest_json,
+            sig_df=sig_df,
+        )
+    with tab4:
+        render_tab_sensitivity(optimizer, req, stage3_json)
+    with tab5:
+        render_tab_methodology(ds_summary, er_telemetry)
+
+
+if __name__ == "__main__":
+    main()

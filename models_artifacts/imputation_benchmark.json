@@ -1,0 +1,276 @@
+{
+  "n_train_rows": 1478,
+  "n_evaluated_features": 86,
+  "mask_rate": 0.1,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "regimes": [
+    "MCAR_10pct",
+    "BlockMAR_FC25_10pct"
+  ],
+  "summary_by_regime": [
+    {
+      "regime": "BlockMAR_FC25_10pct",
+      "method": "KNNImputer_k11",
+      "rmse_mean": 0.78907307835756,
+      "rmse_sd": 0.03086519067102781,
+      "mae_mean": 0.5978995015977435,
+      "mae_sd": 0.02283761025730054,
+      "r2_imp_mean": 0.3820596214911164,
+      "ks_stat_mean": 0.15669848002827852,
+      "var_ratio_mean": 0.31195970665470363,
+      "runtime_sec_mean": 0.15547408000566065
+    },
+    {
+      "regime": "BlockMAR_FC25_10pct",
+      "method": "KNNImputer_k7",
+      "rmse_mean": 0.7922620672920171,
+      "rmse_sd": 0.027334626438742828,
+      "mae_mean": 0.6008129115975827,
+      "mae_sd": 0.020401046487524208,
+      "r2_imp_mean": 0.3765148304066082,
+      "ks_stat_mean": 0.1390597384234712,
+      "var_ratio_mean": 0.36812558867123635,
+      "runtime_sec_mean": 0.15388780003413557
+    },
+    {
+      "regime": "BlockMAR_FC25_10pct",
+      "method": "KNNImputer_k5",
+      "rmse_mean": 0.8081373970171647,
+      "rmse_sd": 0.034603306842418594,
+      "mae_mean": 0.611876184689325,
+      "mae_sd": 0.02624124428508279,
+      "r2_imp_mean": 0.35135502098571625,
+      "ks_stat_mean": 0.12378932484977023,
+      "var_ratio_mean": 0.42127527526619213,
+      "runtime_sec_mean": 0.15452482006512583
+    },
+    {
+      "regime": "BlockMAR_FC25_10pct",
+      "method": "IterativeImputer_BayesianRidge",
+      "rmse_mean": 0.8287695327776919,
+      "rmse_sd": 0.04219207007384983,
+      "mae_mean": 0.6452409602657596,
+      "mae_sd": 0.03408291833625774,
+      "r2_imp_mean": 0.31931323308679305,
+      "ks_stat_mean": 0.2526687875574408,
+      "var_ratio_mean": 0.1656820739537435,
+      "runtime_sec_mean": 2.094091079989448
+    },
+    {
+      "regime": "BlockMAR_FC25_10pct",
+      "method": "KNNImputer_k3",
+      "rmse_mean": 0.8491123800390149,
+      "rmse_sd": 0.03660785983350576,
+      "mae_mean": 0.6412296723209658,
+      "mae_sd": 0.027245799903722206,
+      "r2_imp_mean": 0.28245535556117884,
+      "ks_stat_mean": 0.10148462354188761,
+      "var_ratio_mean": 0.5148451924507258,
+      "runtime_sec_mean": 0.14941537999548019
+    },
+    {
+      "regime": "BlockMAR_FC25_10pct",
+      "method": "IterativeImputer_ExtraTrees",
+      "rmse_mean": 0.9397135065345982,
+      "rmse_sd": 0.04644246577685521,
+      "mae_mean": 0.7167966327260177,
+      "mae_sd": 0.031625783192725535,
+      "r2_imp_mean": 0.12446802626368522,
+      "ks_stat_mean": 0.30791799222340055,
+      "var_ratio_mean": 0.09807236473087282,
+      "runtime_sec_mean": 19.362131240032614
+    },
+    {
+      "regime": "BlockMAR_FC25_10pct",
+      "method": "MedianImputer",
+      "rmse_mean": 1.0302421408598814,
+      "rmse_sd": 0.060827018659131864,
+      "mae_mean": 0.7719549290915898,
+      "mae_sd": 0.04981658269975239,
+      "r2_imp_mean": -0.05111343973020026,
+      "ks_stat_mean": 0.3984446800989749,
+      "var_ratio_mean": 0.018126929761166588,
+      "runtime_sec_mean": 0.0074253399856388565
+    },
+    {
+      "regime": "MCAR_10pct",
+      "method": "IterativeImputer_ExtraTrees",
+      "rmse_mean": 0.43196768243823114,
+      "rmse_sd": 0.006671079943777756,
+      "mae_mean": 0.254313790954466,
+      "mae_sd": 0.004308815909352855,
+      "r2_imp_mean": 0.8140499000625457,
+      "ks_stat_mean": 0.04658790374579767,
+      "var_ratio_mean": 0.7807533969022065,
+      "runtime_sec_mean": 23.912838919973
+    },
+    {
+      "regime": "MCAR_10pct",
+      "method": "IterativeImputer_BayesianRidge",
+      "rmse_mean": 0.4437430840388051,
+      "rmse_sd": 0.009670662387171675,
+      "mae_mean": 0.28500481565255265,
+      "mae_sd": 0.008412905431863658,
+      "r2_imp_mean": 0.8036481422666697,
+      "ks_stat_mean": 0.05396307305808192,
+      "var_ratio_mean": 0.8132725963600261,
+      "runtime_sec_mean": 2.170623160013929
+    },
+    {
+      "regime": "MCAR_10pct",
+      "method": "KNNImputer_k11",
+      "rmse_mean": 0.567990572836681,
+      "rmse_sd": 0.007991072126066635,
+      "mae_mean": 0.39404884754853736,
+      "mae_sd": 0.003651818084330734,
+      "r2_imp_mean": 0.6785279819525574,
+      "ks_stat_mean": 0.09287270304546594,
+      "var_ratio_mean": 0.5186452137638355,
+      "runtime_sec_mean": 0.3281363799236715
+    },
+    {
+      "regime": "MCAR_10pct",
+      "method": "KNNImputer_k7",
+      "rmse_mean": 0.5715680271001696,
+      "rmse_sd": 0.008383834161088823,
+      "mae_mean": 0.39474592322454155,
+      "mae_sd": 0.003426337888198831,
+      "r2_imp_mean": 0.6744634419673904,
+      "ks_stat_mean": 0.0833538974666567,
+      "var_ratio_mean": 0.5604387090508745,
+      "runtime_sec_mean": 0.33157969997264447
+    },
+    {
+      "regime": "MCAR_10pct",
+      "method": "KNNImputer_k5",
+      "rmse_mean": 0.5804635087587906,
+      "rmse_sd": 0.009579052394245469,
+      "mae_mean": 0.39892251381342664,
+      "mae_sd": 0.00413518603060989,
+      "r2_imp_mean": 0.664245530300954,
+      "ks_stat_mean": 0.07386288165289881,
+      "var_ratio_mean": 0.5953275525032634,
+      "runtime_sec_mean": 0.32353276000358167
+    },
+    {
+      "regime": "MCAR_10pct",
+      "method": "KNNImputer_k3",
+      "rmse_mean": 0.6074409638550304,
+      "rmse_sd": 0.009299707204536507,
+      "mae_mean": 0.41257163344041825,
+      "mae_sd": 0.004084557972320933,
+      "r2_imp_mean": 0.6323189696985843,
+      "ks_stat_mean": 0.0596138691911922,
+      "var_ratio_mean": 0.660901573185478,
+      "runtime_sec_mean": 0.3255343999713659
+    },
+    {
+      "regime": "MCAR_10pct",
+      "method": "MedianImputer",
+      "rmse_mean": 1.0386931931788914,
+      "rmse_sd": 0.00719057301253465,
+      "mae_mean": 0.732243399879863,
+      "mae_sd": 0.00471442571709654,
+      "r2_imp_mean": -0.07506401948842982,
+      "ks_stat_mean": 0.3074551525781236,
+      "var_ratio_mean": 0.07529582204584898,
+      "runtime_sec_mean": 0.007800740003585815
+    }
+  ],
+  "overall_ranking": [
+    {
+      "method": "IterativeImputer_BayesianRidge",
+      "overall_rmse": 0.6362563084082485,
+      "overall_mae": 0.46512288795915613,
+      "overall_r2_imp": 0.5614806876767313,
+      "overall_ks": 0.15331593030776136,
+      "overall_var_ratio": 0.48947733515688485,
+      "mean_runtime_sec": 2.1323571200016884
+    },
+    {
+      "method": "KNNImputer_k11",
+      "overall_rmse": 0.6785318255971204,
+      "overall_mae": 0.4959741745731404,
+      "overall_r2_imp": 0.5302938017218368,
+      "overall_ks": 0.12478559153687223,
+      "overall_var_ratio": 0.4153024602092696,
+      "mean_runtime_sec": 0.24180522996466608
+    },
+    {
+      "method": "KNNImputer_k7",
+      "overall_rmse": 0.6819150471960933,
+      "overall_mae": 0.49777941741106213,
+      "overall_r2_imp": 0.5254891361869993,
+      "overall_ks": 0.11120681794506394,
+      "overall_var_ratio": 0.4642821488610554,
+      "mean_runtime_sec": 0.24273375000339004
+    },
+    {
+      "method": "IterativeImputer_ExtraTrees",
+      "overall_rmse": 0.6858405944864147,
+      "overall_mae": 0.48555521184024186,
+      "overall_r2_imp": 0.4692589631631155,
+      "overall_ks": 0.17725294798459912,
+      "overall_var_ratio": 0.4394128808165396,
+      "mean_runtime_sec": 21.637485080002808
+    },
+    {
+      "method": "KNNImputer_k5",
+      "overall_rmse": 0.6943004528879777,
+      "overall_mae": 0.5053993492513759,
+      "overall_r2_imp": 0.5078002756433351,
+      "overall_ks": 0.09882610325133452,
+      "overall_var_ratio": 0.5083014138847277,
+      "mean_runtime_sec": 0.23902879003435373
+    },
+    {
+      "method": "KNNImputer_k3",
+      "overall_rmse": 0.7282766719470226,
+      "overall_mae": 0.5269006528806921,
+      "overall_r2_imp": 0.45738716262988155,
+      "overall_ks": 0.0805492463665399,
+      "overall_var_ratio": 0.587873382818102,
+      "mean_runtime_sec": 0.23747488998342303
+    },
+    {
+      "method": "MedianImputer",
+      "overall_rmse": 1.0344676670193864,
+      "overall_mae": 0.7520991644857264,
+      "overall_r2_imp": -0.06308872960931504,
+      "overall_ks": 0.3529499163385492,
+      "overall_var_ratio": 0.04671137590350778,
+      "mean_runtime_sec": 0.0076130399946123355
+    }
+  ],
+  "wilcoxon_knn_vs_mice": {
+    "MCAR_10pct": {
+      "regime_winner": "IterativeImputer_ExtraTrees",
+      "best_knn": "KNNImputer_k11",
+      "best_mice": "IterativeImputer_ExtraTrees",
+      "knn_vs_mice_wilcoxon_stat": 5791.0,
+      "knn_vs_mice_p_value": 1.0548727601394027e-55,
+      "best_knn_rmse": 0.567990572836681,
+      "best_mice_rmse": 0.43196768243823114
+    },
+    "BlockMAR_FC25_10pct": {
+      "regime_winner": "KNNImputer_k11",
+      "best_knn": "KNNImputer_k11",
+      "best_mice": "IterativeImputer_BayesianRidge",
+      "knn_vs_mice_wilcoxon_stat": 4673.0,
+      "knn_vs_mice_p_value": 4.527808031273467e-12,
+      "best_knn_rmse": 0.78907307835756,
+      "best_mice_rmse": 0.8287695327776919
+    }
+  },
+  "lowest_rmse_method": "IterativeImputer_BayesianRidge",
+  "selected_pipeline_imputer": "IterativeImputer_BayesianRidge",
+  "imputer_code": "mice_ridge",
+  "knn_k": 7,
+  "selection_rationale": "IterativeImputer_BayesianRidge achieved the lowest standardized imputation RMSE (0.6363) and MAE (0.4651) across MCAR & Block-MAR regimes."
+}

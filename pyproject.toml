@@ -1,0 +1,37 @@
+[project]
+name = "futbol-ekonomisi-2209a"
+version = "1.0.0"
+description = "TÜBİTAK 2209-A: Futbol Ekonomisinde Sürdürülebilirlik — Finansal Anomali Tespiti, SHAP ve 0-1 Tam Sayılı Doğrusal Programlama ile Optimum Bütçe ve Kadro Planlaması"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "pyarrow>=17.0.0",
+    "scipy>=1.13.0",
+    "scikit-learn>=1.5.0",
+    "statsmodels>=0.14.0",
+    "xgboost>=2.1.0",
+    "lightgbm>=4.5.0",
+    "catboost>=1.2.7",
+    "optuna>=4.0.0",
+    "shap>=0.46.0",
+    "pulp>=2.9.0",
+    "ortools>=9.11.0",
+    "rapidfuzz>=3.9.0",
+    "streamlit>=1.40.0",
+    "mplsoccer>=1.4.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "plotly>=5.24.0",
+    "requests>=2.32.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.3.0",
+    "pytest>=8.3.0",
+    "openpyxl>=3.1.0",
+    "python-docx>=1.1.0",
+    "pillow>=10.4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

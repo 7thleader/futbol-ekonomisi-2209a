@@ -1,0 +1,626 @@
+{
+  "schema_version": "1.0.0",
+  "owner": "football_expert",
+  "project": "DEÜ Football Economics Labs — TÜBİTAK 2209-A",
+  "last_updated": "2026-12-22",
+  "coordinate_system": {
+    "library": "mplsoccer",
+    "pitch_type": "opta",
+    "x_range": [0.0, 100.0],
+    "y_range": [0.0, 100.0],
+    "x_axis_meaning": "Own goal (0) to Opponent goal (100)",
+    "y_axis_meaning": "Right touchline (0) to Center (50) to Left touchline (100); verified invert_y=False for both Pitch and VerticalPitch(pitch_type='opta')",
+    "min_slot_distance_target": 18.0
+  },
+  "position_mapping": {
+    "canonical_groups": ["GK", "DEF", "MID", "FWD"],
+    "canonical_labels_tr": {
+      "GK": "Kaleci",
+      "DEF": "Defans",
+      "MID": "Orta Saha",
+      "FWD": "Forvet / Hücum"
+    },
+    "transfermarkt_position_to_group": {
+      "Goalkeeper": "GK",
+      "Defender": "DEF",
+      "Midfield": "MID",
+      "Attack": "FWD"
+    },
+    "transfermarkt_sub_position_to_group": {
+      "Goalkeeper": "GK",
+      "Centre-Back": "DEF",
+      "Left-Back": "DEF",
+      "Right-Back": "DEF",
+      "Defensive Midfield": "MID",
+      "Central Midfield": "MID",
+      "Attacking Midfield": "MID",
+      "Left Midfield": "MID",
+      "Right Midfield": "MID",
+      "Left Winger": "FWD",
+      "Right Winger": "FWD",
+      "Centre-Forward": "FWD",
+      "Second Striker": "FWD"
+    },
+    "fc25_position_to_group": {
+      "GK": "GK",
+      "CB": "DEF",
+      "LB": "DEF",
+      "RB": "DEF",
+      "LWB": "DEF",
+      "RWB": "DEF",
+      "CDM": "MID",
+      "CM": "MID",
+      "CAM": "MID",
+      "LM": "MID",
+      "RM": "MID",
+      "LW": "FWD",
+      "RW": "FWD",
+      "CF": "FWD",
+      "ST": "FWD"
+    }
+  },
+  "leagues": {
+    "GB1": {
+      "name": "Premier League",
+      "country": "England",
+      "tm_competition_id": "GB1",
+      "sofifa_league_name": "Premier League",
+      "fbref_league_name": "Premier League",
+      "understat_league_name": "EPL",
+      "tier": "Tier-1A (Super-Premium)",
+      "uefa_5yr_rank_2024_25": 1,
+      "uefa_5yr_points_2020_25": 115.196,
+      "uefa_2024_25_points": 29.464,
+      "uefa_5yr_normalized": 1.000,
+      "opta_power_rating_approx": 92.5,
+      "opta_normalized": 1.000,
+      "composite_league_strength": 1.000,
+      "stat_translation_multiplier": 1.000,
+      "empirical_median_value_eur_m": 12.0,
+      "empirical_mean_value_eur_m": 18.50,
+      "market_liquidity_premium_vs_big4_median": 3.00,
+      "domestic_nationality": "England"
+    },
+    "IT1": {
+      "name": "Serie A",
+      "country": "Italy",
+      "tm_competition_id": "IT1",
+      "sofifa_league_name": "Serie A Enilive",
+      "fbref_league_name": "Serie A",
+      "understat_league_name": "Serie_A",
+      "tier": "Tier-1B (Elite Big-4)",
+      "uefa_5yr_rank_2024_25": 2,
+      "uefa_5yr_points_2020_25": 97.231,
+      "uefa_2024_25_points": 21.875,
+      "uefa_5yr_normalized": 0.844,
+      "opta_power_rating_approx": 86.5,
+      "opta_normalized": 0.935,
+      "composite_league_strength": 0.899,
+      "stat_translation_multiplier": 0.948,
+      "empirical_median_value_eur_m": 4.0,
+      "empirical_mean_value_eur_m": 8.66,
+      "market_liquidity_premium_vs_big4_median": 1.00,
+      "domestic_nationality": "Italy"
+    },
+    "ES1": {
+      "name": "La Liga",
+      "country": "Spain",
+      "tm_competition_id": "ES1",
+      "sofifa_league_name": "LALIGA EA SPORTS",
+      "fbref_league_name": "La Liga",
+      "understat_league_name": "La_liga",
+      "tier": "Tier-1B (Elite Big-4)",
+      "uefa_5yr_rank_2024_25": 3,
+      "uefa_5yr_points_2020_25": 94.453,
+      "uefa_2024_25_points": 23.892,
+      "uefa_5yr_normalized": 0.820,
+      "opta_power_rating_approx": 86.2,
+      "opta_normalized": 0.932,
+      "composite_league_strength": 0.887,
+      "stat_translation_multiplier": 0.942,
+      "empirical_median_value_eur_m": 3.0,
+      "empirical_mean_value_eur_m": 9.27,
+      "market_liquidity_premium_vs_big4_median": 0.75,
+      "domestic_nationality": "Spain"
+    },
+    "L1": {
+      "name": "Bundesliga",
+      "country": "Germany",
+      "tm_competition_id": "L1",
+      "sofifa_league_name": "Bundesliga",
+      "fbref_league_name": "Bundesliga",
+      "understat_league_name": "Bundesliga",
+      "tier": "Tier-1B (Elite Big-4)",
+      "uefa_5yr_rank_2024_25": 4,
+      "uefa_5yr_points_2020_25": 86.331,
+      "uefa_2024_25_points": 18.421,
+      "uefa_5yr_normalized": 0.749,
+      "opta_power_rating_approx": 85.3,
+      "opta_normalized": 0.922,
+      "composite_league_strength": 0.853,
+      "stat_translation_multiplier": 0.924,
+      "empirical_median_value_eur_m": 4.0,
+      "empirical_mean_value_eur_m": 9.19,
+      "market_liquidity_premium_vs_big4_median": 1.00,
+      "domestic_nationality": "Germany"
+    },
+    "FR1": {
+      "name": "Ligue 1",
+      "country": "France",
+      "tm_competition_id": "FR1",
+      "sofifa_league_name": "Ligue 1 McDonald's",
+      "fbref_league_name": "Ligue 1",
+      "understat_league_name": "Ligue_1",
+      "tier": "Tier-1C (Major Big-5)",
+      "uefa_5yr_rank_2024_25": 5,
+      "uefa_5yr_points_2020_25": 73.093,
+      "uefa_2024_25_points": 17.928,
+      "uefa_5yr_normalized": 0.635,
+      "opta_power_rating_approx": 81.0,
+      "opta_normalized": 0.876,
+      "composite_league_strength": 0.779,
+      "stat_translation_multiplier": 0.883,
+      "empirical_median_value_eur_m": 4.0,
+      "empirical_mean_value_eur_m": 9.15,
+      "market_liquidity_premium_vs_big4_median": 1.00,
+      "domestic_nationality": "France"
+    },
+    "TR1": {
+      "name": "Trendyol Süper Lig",
+      "country": "Türkiye",
+      "tm_competition_id": "TR1",
+      "sofifa_league_name": "Trendyol Süper Lig",
+      "fbref_league_name": "Super Lig",
+      "understat_league_name": null,
+      "tier": "Tier-2A (Top-10 Challenger)",
+      "uefa_5yr_rank_2024_25": 10,
+      "uefa_5yr_points_2020_25": 43.900,
+      "uefa_2024_25_points": 10.300,
+      "uefa_5yr_normalized": 0.381,
+      "opta_power_rating_approx": 70.5,
+      "opta_normalized": 0.762,
+      "composite_league_strength": 0.610,
+      "stat_translation_multiplier": 0.781,
+      "empirical_median_value_eur_m": 0.9,
+      "empirical_mean_value_eur_m": 2.52,
+      "market_liquidity_premium_vs_big4_median": 0.225,
+      "domestic_nationality": "Turkey"
+    }
+  },
+  "regulatory_presets": {
+    "TFF_2025_26_12_PLUS_2": {
+      "label_tr": "TFF Süper Lig 2025-26 (12+2 U23 Kuralı)",
+      "domestic_country_aliases": ["Turkey", "Türkiye"],
+      "squad_25_max_foreign": 14,
+      "squad_25_min_u23_foreign_if_over_12": 2,
+      "u23_max_age": 23,
+      "xi_11_max_foreign_legal": 11,
+      "xi_11_recommended_max_foreign": 9,
+      "description_tr": "A Takım listesinde en fazla 14 yabancı; 12'si yaş sınırsız, 13. ve 14. yabancılar 01.01.2003 sonrası doğumlu (U23). İlk 11'de yasal üst sınır yok, ancak sürdürülebilir rotasyon için 8-9 yabancı önerilir."
+    },
+    "TFF_2024_25_STANDARD": {
+      "label_tr": "TFF Süper Lig 2024-25 (14 Yabancı / Serbest XI)",
+      "domestic_country_aliases": ["Turkey", "Türkiye"],
+      "squad_25_max_foreign": 14,
+      "squad_25_min_u23_foreign_if_over_12": 0,
+      "u23_max_age": 23,
+      "xi_11_max_foreign_legal": 11,
+      "xi_11_recommended_max_foreign": 10,
+      "description_tr": "A Takım listesinde en fazla 14 yabancı oyuncu, maç günü ilk 11'de yabancı sınırlaması yok."
+    },
+    "TFF_LEGACY_8_PLUS_3": {
+      "label_tr": "TFF Karşılaştırmalı Kıyas (Eski 8+3 Yerli Kuralı)",
+      "domestic_country_aliases": ["Turkey", "Türkiye"],
+      "squad_25_max_foreign": 14,
+      "squad_25_min_u23_foreign_if_over_12": 0,
+      "u23_max_age": 23,
+      "xi_11_max_foreign_legal": 8,
+      "xi_11_recommended_max_foreign": 8,
+      "description_tr": "2023-24 sezonunun 8 yabancı + en az 3 yerli ilk 11 kuralı; yerli oyuncu kıtlık primini (ör. Cengiz Ünder vakası) duyarlılık analizinde ölçmek için referans senaryodur."
+    },
+    "UEFA_FSR_HOMEGROWN": {
+      "label_tr": "UEFA List A / Big-5 Homegrown Çerçevesi",
+      "domestic_country_aliases": [],
+      "squad_25_max_foreign": 17,
+      "squad_25_min_homegrown": 8,
+      "squad_25_min_club_trained": 4,
+      "xi_11_max_foreign_legal": 11,
+      "xi_11_recommended_max_foreign": 11,
+      "uefa_squad_cost_ratio_cap_2025_26": 0.70,
+      "max_amortization_years": 5,
+      "description_tr": "UEFA List A 25 kişilik kadroda en az 8 yerel yetişmiş oyuncu (4 kulüp + 4 federasyon); 2025-26 itibarıyla %70 kalıcı Kadro Maliyet Oranı (Squad Cost Ratio) tavanı ve en fazla 5 yıllık bonservis amortismanı."
+    },
+    "OPEN_MONEYBALL": {
+      "label_tr": "Serbest Pazar (Yabancı Kısıtsız Moneyball)",
+      "domestic_country_aliases": [],
+      "squad_25_max_foreign": 25,
+      "xi_11_max_foreign_legal": 11,
+      "xi_11_recommended_max_foreign": 11,
+      "description_tr": "Milliyet veya federasyon kısıtı olmadan küresel piyasa verimsizliğini (pareto üst sınırını) ölçen kıyaslama modu."
+    }
+  },
+  "club_budget_archetypes": {
+    "anadolu_kulubu": {
+      "label_tr": "Anadolu Kulübü (Sıkı Bütçe / TFF Limit Odaklı)",
+      "benchmark_clubs": ["Antalyaspor", "Eyüpspor", "Kayserispor", "Konyaspor", "Kasımpaşa"],
+      "budget_xi_eur_m": 15.0,
+      "budget_squad25_eur_m": 25.0,
+      "budget_transfer_pack_eur_m": 5.0,
+      "max_avg_age": 26.5,
+      "default_regulatory_preset": "TFF_2025_26_12_PLUS_2",
+      "recommended_xi_max_foreign": 8,
+      "recommended_w1_perf": 0.45,
+      "recommended_w2_value": 0.55,
+      "default_formation": "4-2-3-1"
+    },
+    "ust_orta_super_lig": {
+      "label_tr": "Üst-Orta Süper Lig (Avrupa Kupası Hedefi)",
+      "benchmark_clubs": ["Göztepe", "Başakşehir FK", "Samsunspor", "Çaykur Rizespor", "Alanyaspor"],
+      "budget_xi_eur_m": 35.0,
+      "budget_squad25_eur_m": 55.0,
+      "budget_transfer_pack_eur_m": 12.0,
+      "max_avg_age": 26.0,
+      "default_regulatory_preset": "TFF_2025_26_12_PLUS_2",
+      "recommended_xi_max_foreign": 9,
+      "recommended_w1_perf": 0.50,
+      "recommended_w2_value": 0.50,
+      "default_formation": "4-2-3-1"
+    },
+    "uc_buyukler": {
+      "label_tr": "Üç Büyükler / Şampiyonluk Adayı (Sürdürülebilir UEFA FSR)",
+      "benchmark_clubs": ["Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor"],
+      "budget_xi_eur_m": 80.0,
+      "budget_squad25_eur_m": 145.0,
+      "budget_transfer_pack_eur_m": 30.0,
+      "max_avg_age": 27.0,
+      "default_regulatory_preset": "TFF_2025_26_12_PLUS_2",
+      "recommended_xi_max_foreign": 9,
+      "recommended_w1_perf": 0.60,
+      "recommended_w2_value": 0.40,
+      "default_formation": "4-2-3-1"
+    },
+    "big5_moneyball": {
+      "label_tr": "Big-5 Moneyball Kulübü (Akıllı Avrupa Rekabeti)",
+      "benchmark_clubs": ["Brighton", "Brentford", "Bologna", "Sevilla", "VfB Stuttgart", "RC Lens"],
+      "budget_xi_eur_m": 120.0,
+      "budget_squad25_eur_m": 200.0,
+      "budget_transfer_pack_eur_m": 45.0,
+      "max_avg_age": 25.0,
+      "default_regulatory_preset": "UEFA_FSR_HOMEGROWN",
+      "recommended_xi_max_foreign": 11,
+      "recommended_w1_perf": 0.55,
+      "recommended_w2_value": 0.45,
+      "default_formation": "4-3-3"
+    },
+    "gelisim_resale_u24": {
+      "label_tr": "Gelişim & Satış Odaklı U24 Proje Kulübü",
+      "benchmark_clubs": ["Göztepe (Sport Republic)", "Ajax", "FC Nordsjælland", "RC Strasbourg"],
+      "budget_xi_eur_m": 25.0,
+      "budget_squad25_eur_m": 42.0,
+      "budget_transfer_pack_eur_m": 10.0,
+      "max_avg_age": 23.5,
+      "default_regulatory_preset": "TFF_2025_26_12_PLUS_2",
+      "recommended_xi_max_foreign": 8,
+      "recommended_w1_perf": 0.40,
+      "recommended_w2_value": 0.60,
+      "default_formation": "3-4-3"
+    }
+  },
+  "age_valuation_curves": {
+    "GK": {
+      "peak_start": 27,
+      "peak_center": 29.0,
+      "peak_end": 31,
+      "resale_cliff_age": 33,
+      "u23_upside_bonus_window": [18, 24],
+      "annual_depreciation_post_cliff_pct": 18.0
+    },
+    "DEF": {
+      "peak_start": 25,
+      "peak_center": 26.5,
+      "peak_end": 28,
+      "resale_cliff_age": 30,
+      "sub_role_peaks": {
+        "Centre-Back": {"peak_start": 26, "peak_center": 27.5, "peak_end": 29, "resale_cliff_age": 30},
+        "Fullback_Wingback": {"peak_start": 23, "peak_center": 25.0, "peak_end": 27, "resale_cliff_age": 29}
+      },
+      "u23_upside_bonus_window": [18, 23],
+      "annual_depreciation_post_cliff_pct": 24.0
+    },
+    "MID": {
+      "peak_start": 24,
+      "peak_center": 26.0,
+      "peak_end": 28,
+      "resale_cliff_age": 29,
+      "sub_role_peaks": {
+        "Defensive Midfield": {"peak_start": 25, "peak_center": 27.0, "peak_end": 29, "resale_cliff_age": 30},
+        "Central_Attacking_Midfield": {"peak_start": 24, "peak_center": 25.5, "peak_end": 27, "resale_cliff_age": 29}
+      },
+      "u23_upside_bonus_window": [18, 23],
+      "annual_depreciation_post_cliff_pct": 25.0
+    },
+    "FWD": {
+      "peak_start": 23,
+      "peak_center": 24.5,
+      "peak_end": 26,
+      "resale_cliff_age": 29,
+      "sub_role_peaks": {
+        "Winger": {"peak_start": 22, "peak_center": 24.0, "peak_end": 26, "resale_cliff_age": 28},
+        "Centre-Forward": {"peak_start": 24, "peak_center": 25.5, "peak_end": 27, "resale_cliff_age": 29}
+      },
+      "u23_upside_bonus_window": [18, 22],
+      "annual_depreciation_post_cliff_pct": 28.0
+    }
+  },
+  "contract_bosman_discount_curve": [
+    {"band": "<=0.5yr (Bosman Window)", "min_years": 0.0, "max_years": 0.5, "multiplier_range": [0.30, 0.55], "expected_discount_pct": -55.0},
+    {"band": "0.5-1.0yr (Final Year)", "min_years": 0.5, "max_years": 1.0, "multiplier_range": [0.55, 0.70], "expected_discount_pct": -37.5},
+    {"band": "1.0-2.0yr (Renew or Sell)", "min_years": 1.0, "max_years": 2.0, "multiplier_range": [0.80, 0.90], "expected_discount_pct": -15.0},
+    {"band": "2.0-3.5yr (Neutral Baseline)", "min_years": 2.0, "max_years": 3.5, "multiplier_range": [0.97, 1.03], "expected_discount_pct": 0.0},
+    {"band": ">=3.5yr (Protected Asset)", "min_years": 3.5, "max_years": 10.0, "multiplier_range": [1.08, 1.20], "expected_discount_pct": 14.0}
+  ],
+  "performance_score_spec": {
+    "modes": {
+      "position_calibrated": {
+        "column_name": "perf_score_0_100",
+        "scale": [0.0, 100.0],
+        "normalization_method": "within_position_winsorized_percentile_0_100",
+        "winsor_quantiles": [0.02, 0.98],
+        "league_adjustment_formula": "raw_metric * (composite_league_strength ** 0.50)",
+        "availability_reliability_formula": "0.85 + 0.15 * clip(minutes_played / 2700.0, 0.0, 1.0)",
+        "anti_leakage_rule": "MUST NEVER include market_value_in_eur, highest_market_value_in_eur, or transfer_fee in perf_score_0_100."
+      },
+      "proposal_baseline_xg_xa": {
+        "column_name": "perf_score_baseline_xg_xa",
+        "scale": [0.0, 100.0],
+        "formula": "min_max_0_100(xg_per90 + xa_per90) [fallback: goals_per90 + assists_per90 if xG/xA absent]",
+        "purpose": "Direct ablation baseline from TÜBİTAK 2209-A proposal Section 4."
+      }
+    },
+    "tier1_full_scouting_weights": {
+      "GK": {
+        "psxg_minus_ga_per90_adj": 0.30,
+        "save_pct": 0.20,
+        "clean_sheet_rate_adj": 0.15,
+        "inv_goals_conceded_per90_adj": 0.15,
+        "gk_sweeper_and_distribution_rating": 0.10,
+        "availability_and_intl_caps": 0.10
+      },
+      "DEF": {
+        "defensive_actions_per90_adj": 0.25,
+        "inv_team_goals_conceded_per90_adj": 0.20,
+        "progressive_passing_carrying_per90_adj": 0.20,
+        "scout_def_phy_ovr_composite": 0.15,
+        "attacking_contribution_per90_adj": 0.10,
+        "availability_and_discipline": 0.10
+      },
+      "MID": {
+        "progressive_passing_carrying_per90_adj": 0.25,
+        "chance_creation_xa_kp_per90_adj": 0.20,
+        "ball_recovery_pressing_def_per90_adj": 0.20,
+        "goal_threat_npxg_goals_per90_adj": 0.15,
+        "scout_pas_dri_vision_ovr_composite": 0.10,
+        "availability_and_team_ppm_adj": 0.10
+      },
+      "FWD": {
+        "goal_threat_npxg_goals_per90_adj": 0.35,
+        "creativity_xa_assists_per90_adj": 0.25,
+        "sca_and_progressive_carries_per90_adj": 0.15,
+        "scout_sho_dri_pac_ovr_composite": 0.15,
+        "availability_and_team_ppm_adj": 0.10
+      }
+    },
+    "tier2_tm_sofifa_fallback_weights": {
+      "description": "Guaranteed computable from Transfermarkt (appearances+games+players) + SoFIFA FC25 outfield attributes even if FBref/Understat or SoFIFA GK columns are unavailable.",
+      "GK": {
+        "inv_goals_conceded_per90_adj": 0.30,
+        "clean_sheet_rate_adj": 0.25,
+        "team_ppm_with_player_adj": 0.20,
+        "minutes_availability_share": 0.15,
+        "intl_caps_and_gk_rating_proxy": 0.10
+      },
+      "DEF": {
+        "scout_def_phy_composite": 0.30,
+        "inv_goals_conceded_per90_adj": 0.25,
+        "clean_sheet_rate_adj": 0.15,
+        "scout_passing_ovr_composite": 0.15,
+        "ga_per90_adj": 0.10,
+        "minutes_availability_and_discipline": 0.05
+      },
+      "MID": {
+        "ga_per90_weighted_adj": 0.25,
+        "scout_playmaking_pas_dri_composite": 0.25,
+        "scout_engine_def_stamina_ovr_composite": 0.20,
+        "team_ppm_with_player_adj": 0.15,
+        "minutes_availability_share": 0.15
+      },
+      "FWD": {
+        "goals_per90_adj": 0.35,
+        "assists_per90_adj": 0.20,
+        "scout_attacking_sho_dri_pac_ovr_composite": 0.25,
+        "team_ppm_with_player_adj": 0.10,
+        "minutes_availability_share": 0.10
+      }
+    }
+  },
+  "formations": {
+    "4-3-3": {
+      "label_tr": "4-3-3 (Modern Pozisyon Oyunu & Yüksek Pres)",
+      "squad_size": 11,
+      "position_counts": {"GK": 1, "DEF": 4, "MID": 3, "FWD": 3},
+      "flexible_position_bounds": {"GK": [1, 1], "DEF": [4, 4], "MID": [3, 3], "FWD": [3, 3]},
+      "slots": [
+        {"slot_id": "GK", "label": "GK", "position_group": "GK", "preferred_tm_sub_positions": ["Goalkeeper"], "preferred_fc25_positions": ["GK"], "x": 8.0, "y": 50.0},
+        {"slot_id": "LB", "label": "LB", "position_group": "DEF", "preferred_tm_sub_positions": ["Left-Back", "Left Midfield"], "preferred_fc25_positions": ["LB", "LWB"], "x": 28.0, "y": 84.0},
+        {"slot_id": "LCB", "label": "LCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back"], "preferred_fc25_positions": ["CB"], "x": 24.0, "y": 64.0},
+        {"slot_id": "RCB", "label": "RCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back"], "preferred_fc25_positions": ["CB"], "x": 24.0, "y": 36.0},
+        {"slot_id": "RB", "label": "RB", "position_group": "DEF", "preferred_tm_sub_positions": ["Right-Back", "Right Midfield"], "preferred_fc25_positions": ["RB", "RWB"], "x": 28.0, "y": 16.0},
+        {"slot_id": "DM", "label": "DM", "position_group": "MID", "preferred_tm_sub_positions": ["Defensive Midfield", "Central Midfield"], "preferred_fc25_positions": ["CDM", "CM"], "x": 44.0, "y": 50.0},
+        {"slot_id": "LCM", "label": "LCM", "position_group": "MID", "preferred_tm_sub_positions": ["Central Midfield", "Attacking Midfield", "Left Midfield"], "preferred_fc25_positions": ["CM", "CAM", "LM"], "x": 58.0, "y": 70.0},
+        {"slot_id": "RCM", "label": "RCM", "position_group": "MID", "preferred_tm_sub_positions": ["Central Midfield", "Attacking Midfield", "Right Midfield"], "preferred_fc25_positions": ["CM", "CAM", "RM"], "x": 58.0, "y": 30.0},
+        {"slot_id": "LW", "label": "LW", "position_group": "FWD", "preferred_tm_sub_positions": ["Left Winger", "Second Striker", "Left Midfield"], "preferred_fc25_positions": ["LW", "LM"], "x": 78.0, "y": 82.0},
+        {"slot_id": "ST", "label": "ST", "position_group": "FWD", "preferred_tm_sub_positions": ["Centre-Forward", "Second Striker"], "preferred_fc25_positions": ["ST", "CF"], "x": 86.0, "y": 50.0},
+        {"slot_id": "RW", "label": "RW", "position_group": "FWD", "preferred_tm_sub_positions": ["Right Winger", "Second Striker", "Right Midfield"], "preferred_fc25_positions": ["RW", "RM"], "x": 78.0, "y": 18.0}
+      ]
+    },
+    "4-2-3-1": {
+      "label_tr": "4-2-3-1 (Çift Pivot & 10 Numara — Süper Lig Standardı)",
+      "squad_size": 11,
+      "position_counts": {"GK": 1, "DEF": 4, "MID": 3, "FWD": 3},
+      "flexible_position_bounds": {"GK": [1, 1], "DEF": [4, 4], "MID": [3, 5], "FWD": [1, 3]},
+      "slots": [
+        {"slot_id": "GK", "label": "GK", "position_group": "GK", "preferred_tm_sub_positions": ["Goalkeeper"], "preferred_fc25_positions": ["GK"], "x": 8.0, "y": 50.0},
+        {"slot_id": "LB", "label": "LB", "position_group": "DEF", "preferred_tm_sub_positions": ["Left-Back"], "preferred_fc25_positions": ["LB", "LWB"], "x": 26.0, "y": 84.0},
+        {"slot_id": "LCB", "label": "LCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back"], "preferred_fc25_positions": ["CB"], "x": 22.0, "y": 64.0},
+        {"slot_id": "RCB", "label": "RCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back"], "preferred_fc25_positions": ["CB"], "x": 22.0, "y": 36.0},
+        {"slot_id": "RB", "label": "RB", "position_group": "DEF", "preferred_tm_sub_positions": ["Right-Back"], "preferred_fc25_positions": ["RB", "RWB"], "x": 26.0, "y": 16.0},
+        {"slot_id": "LDM", "label": "LDM", "position_group": "MID", "preferred_tm_sub_positions": ["Defensive Midfield", "Central Midfield"], "preferred_fc25_positions": ["CDM", "CM"], "x": 44.0, "y": 65.0},
+        {"slot_id": "RDM", "label": "RDM", "position_group": "MID", "preferred_tm_sub_positions": ["Defensive Midfield", "Central Midfield"], "preferred_fc25_positions": ["CDM", "CM"], "x": 44.0, "y": 35.0},
+        {"slot_id": "AM", "label": "AM", "position_group": "MID", "preferred_tm_sub_positions": ["Attacking Midfield", "Central Midfield", "Second Striker"], "preferred_fc25_positions": ["CAM", "CM"], "x": 65.0, "y": 50.0},
+        {"slot_id": "LW", "label": "LW", "position_group": "FWD", "preferred_tm_sub_positions": ["Left Winger", "Left Midfield", "Second Striker"], "preferred_fc25_positions": ["LW", "LM"], "x": 71.0, "y": 82.0},
+        {"slot_id": "RW", "label": "RW", "position_group": "FWD", "preferred_tm_sub_positions": ["Right Winger", "Right Midfield", "Second Striker"], "preferred_fc25_positions": ["RW", "RM"], "x": 71.0, "y": 18.0},
+        {"slot_id": "ST", "label": "ST", "position_group": "FWD", "preferred_tm_sub_positions": ["Centre-Forward", "Second Striker"], "preferred_fc25_positions": ["ST", "CF"], "x": 87.0, "y": 50.0}
+      ]
+    },
+    "3-5-2": {
+      "label_tr": "3-5-2 (Üçlü Savunma, Kanat Bek & Çift Santrfor)",
+      "squad_size": 11,
+      "position_counts": {"GK": 1, "DEF": 5, "MID": 3, "FWD": 2},
+      "strict_classic_counts": {"GK": 1, "DEF": 3, "MID": 5, "FWD": 2},
+      "flexible_position_bounds": {"GK": [1, 1], "DEF": [3, 5], "MID": [3, 5], "FWD": [2, 2]},
+      "slots": [
+        {"slot_id": "GK", "label": "GK", "position_group": "GK", "preferred_tm_sub_positions": ["Goalkeeper"], "preferred_fc25_positions": ["GK"], "x": 7.0, "y": 50.0},
+        {"slot_id": "LCB", "label": "LCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back", "Left-Back"], "preferred_fc25_positions": ["CB", "LB"], "x": 27.5, "y": 75.0},
+        {"slot_id": "CCB", "label": "CCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back"], "preferred_fc25_positions": ["CB"], "x": 25.5, "y": 50.0},
+        {"slot_id": "RCB", "label": "RCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back", "Right-Back"], "preferred_fc25_positions": ["CB", "RB"], "x": 27.5, "y": 25.0},
+        {"slot_id": "LWB", "label": "LWB", "position_group": "DEF", "secondary_position_group": "MID", "preferred_tm_sub_positions": ["Left-Back", "Left Midfield", "Left Winger"], "preferred_fc25_positions": ["LWB", "LB", "LM"], "x": 54.0, "y": 88.0},
+        {"slot_id": "DM", "label": "DM", "position_group": "MID", "preferred_tm_sub_positions": ["Defensive Midfield", "Central Midfield"], "preferred_fc25_positions": ["CDM", "CM"], "x": 44.5, "y": 50.0},
+        {"slot_id": "LCM", "label": "LCM", "position_group": "MID", "preferred_tm_sub_positions": ["Central Midfield", "Attacking Midfield"], "preferred_fc25_positions": ["CM", "CAM"], "x": 61.5, "y": 68.0},
+        {"slot_id": "RCM", "label": "RCM", "position_group": "MID", "preferred_tm_sub_positions": ["Central Midfield", "Attacking Midfield"], "preferred_fc25_positions": ["CM", "CAM"], "x": 61.5, "y": 32.0},
+        {"slot_id": "RWB", "label": "RWB", "position_group": "DEF", "secondary_position_group": "MID", "preferred_tm_sub_positions": ["Right-Back", "Right Midfield", "Right Winger"], "preferred_fc25_positions": ["RWB", "RB", "RM"], "x": 54.0, "y": 12.0},
+        {"slot_id": "LST", "label": "LST", "position_group": "FWD", "preferred_tm_sub_positions": ["Centre-Forward", "Second Striker", "Left Winger"], "preferred_fc25_positions": ["ST", "CF", "LW"], "x": 85.0, "y": 65.0},
+        {"slot_id": "RST", "label": "RST", "position_group": "FWD", "preferred_tm_sub_positions": ["Centre-Forward", "Second Striker", "Right Winger"], "preferred_fc25_positions": ["ST", "CF", "RW"], "x": 85.0, "y": 35.0}
+      ]
+    },
+    "4-4-2": {
+      "label_tr": "4-4-2 (Klasik Kompakt Blok & Çift Forvet)",
+      "squad_size": 11,
+      "position_counts": {"GK": 1, "DEF": 4, "MID": 4, "FWD": 2},
+      "flexible_position_bounds": {"GK": [1, 1], "DEF": [4, 4], "MID": [2, 4], "FWD": [2, 4]},
+      "slots": [
+        {"slot_id": "GK", "label": "GK", "position_group": "GK", "preferred_tm_sub_positions": ["Goalkeeper"], "preferred_fc25_positions": ["GK"], "x": 8.0, "y": 50.0},
+        {"slot_id": "LB", "label": "LB", "position_group": "DEF", "preferred_tm_sub_positions": ["Left-Back"], "preferred_fc25_positions": ["LB", "LWB"], "x": 27.0, "y": 84.0},
+        {"slot_id": "LCB", "label": "LCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back"], "preferred_fc25_positions": ["CB"], "x": 23.0, "y": 64.0},
+        {"slot_id": "RCB", "label": "RCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back"], "preferred_fc25_positions": ["CB"], "x": 23.0, "y": 36.0},
+        {"slot_id": "RB", "label": "RB", "position_group": "DEF", "preferred_tm_sub_positions": ["Right-Back"], "preferred_fc25_positions": ["RB", "RWB"], "x": 27.0, "y": 16.0},
+        {"slot_id": "LM", "label": "LM", "position_group": "MID", "secondary_position_group": "FWD", "preferred_tm_sub_positions": ["Left Midfield", "Left Winger", "Central Midfield"], "preferred_fc25_positions": ["LM", "LW", "CM"], "x": 56.0, "y": 84.0},
+        {"slot_id": "LCM", "label": "LCM", "position_group": "MID", "preferred_tm_sub_positions": ["Central Midfield", "Defensive Midfield"], "preferred_fc25_positions": ["CM", "CDM"], "x": 52.0, "y": 63.0},
+        {"slot_id": "RCM", "label": "RCM", "position_group": "MID", "preferred_tm_sub_positions": ["Central Midfield", "Defensive Midfield"], "preferred_fc25_positions": ["CM", "CDM"], "x": 52.0, "y": 37.0},
+        {"slot_id": "RM", "label": "RM", "position_group": "MID", "secondary_position_group": "FWD", "preferred_tm_sub_positions": ["Right Midfield", "Right Winger", "Central Midfield"], "preferred_fc25_positions": ["RM", "RW", "CM"], "x": 56.0, "y": 16.0},
+        {"slot_id": "LST", "label": "LST", "position_group": "FWD", "preferred_tm_sub_positions": ["Centre-Forward", "Second Striker"], "preferred_fc25_positions": ["ST", "CF"], "x": 84.0, "y": 65.0},
+        {"slot_id": "RST", "label": "RST", "position_group": "FWD", "preferred_tm_sub_positions": ["Centre-Forward", "Second Striker"], "preferred_fc25_positions": ["ST", "CF"], "x": 84.0, "y": 35.0}
+      ]
+    },
+    "3-4-3": {
+      "label_tr": "3-4-3 (Kutu Orta Saha & Ters Ayaklı İç Forvetler)",
+      "squad_size": 11,
+      "position_counts": {"GK": 1, "DEF": 5, "MID": 2, "FWD": 3},
+      "strict_classic_counts": {"GK": 1, "DEF": 3, "MID": 4, "FWD": 3},
+      "flexible_position_bounds": {"GK": [1, 1], "DEF": [3, 5], "MID": [2, 4], "FWD": [3, 3]},
+      "slots": [
+        {"slot_id": "GK", "label": "GK", "position_group": "GK", "preferred_tm_sub_positions": ["Goalkeeper"], "preferred_fc25_positions": ["GK"], "x": 7.0, "y": 50.0},
+        {"slot_id": "LCB", "label": "LCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back", "Left-Back"], "preferred_fc25_positions": ["CB", "LB"], "x": 27.5, "y": 75.0},
+        {"slot_id": "CCB", "label": "CCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back"], "preferred_fc25_positions": ["CB"], "x": 25.5, "y": 50.0},
+        {"slot_id": "RCB", "label": "RCB", "position_group": "DEF", "preferred_tm_sub_positions": ["Centre-Back", "Right-Back"], "preferred_fc25_positions": ["CB", "RB"], "x": 27.5, "y": 25.0},
+        {"slot_id": "LWB", "label": "LWB", "position_group": "DEF", "secondary_position_group": "MID", "preferred_tm_sub_positions": ["Left-Back", "Left Midfield"], "preferred_fc25_positions": ["LWB", "LB", "LM"], "x": 54.0, "y": 87.0},
+        {"slot_id": "LCM", "label": "LCM", "position_group": "MID", "preferred_tm_sub_positions": ["Defensive Midfield", "Central Midfield"], "preferred_fc25_positions": ["CDM", "CM"], "x": 51.0, "y": 63.0},
+        {"slot_id": "RCM", "label": "RCM", "position_group": "MID", "preferred_tm_sub_positions": ["Defensive Midfield", "Central Midfield"], "preferred_fc25_positions": ["CDM", "CM"], "x": 51.0, "y": 37.0},
+        {"slot_id": "RWB", "label": "RWB", "position_group": "DEF", "secondary_position_group": "MID", "preferred_tm_sub_positions": ["Right-Back", "Right Midfield"], "preferred_fc25_positions": ["RWB", "RB", "RM"], "x": 54.0, "y": 13.0},
+        {"slot_id": "LW", "label": "LW", "position_group": "FWD", "preferred_tm_sub_positions": ["Left Winger", "Attacking Midfield", "Second Striker"], "preferred_fc25_positions": ["LW", "CAM"], "x": 78.0, "y": 78.0},
+        {"slot_id": "ST", "label": "ST", "position_group": "FWD", "preferred_tm_sub_positions": ["Centre-Forward", "Second Striker"], "preferred_fc25_positions": ["ST", "CF"], "x": 87.0, "y": 50.0},
+        {"slot_id": "RW", "label": "RW", "position_group": "FWD", "preferred_tm_sub_positions": ["Right Winger", "Attacking Midfield", "Second Striker"], "preferred_fc25_positions": ["RW", "CAM"], "x": 78.0, "y": 22.0}
+      ]
+    },
+    "25-man-squad": {
+      "label_tr": "25-Kişilik Tam Kadro (UEFA List A / Sezonluk A-Takım)",
+      "squad_size": 25,
+      "position_counts": {"GK": 3, "DEF": 8, "MID": 8, "FWD": 6},
+      "sub_position_targets": {
+        "Goalkeeper": 3,
+        "Centre-Back": 4,
+        "Left-Back": 2,
+        "Right-Back": 2,
+        "Defensive Midfield": 2,
+        "Central Midfield": 4,
+        "Attacking Midfield": 2,
+        "Left Winger": 2,
+        "Right Winger": 2,
+        "Centre-Forward": 2
+      },
+      "pitch_rendering_base_formation": "4-2-3-1"
+    },
+    "transfer-pack-3": {
+      "label_tr": "3-Oyuncu Omurga Transfer Paketi (Stoper + Merkez + Santrfor)",
+      "squad_size": 3,
+      "position_counts": {"GK": 0, "DEF": 1, "MID": 1, "FWD": 1},
+      "sub_position_targets": {
+        "Centre-Back": 1,
+        "Central Midfield": 1,
+        "Centre-Forward": 1
+      }
+    },
+    "transfer-pack-5": {
+      "label_tr": "5-Oyuncu Dönüşüm Transfer Paketi",
+      "squad_size": 5,
+      "position_counts": {"GK": 1, "DEF": 1, "MID": 2, "FWD": 1},
+      "sub_position_targets": {
+        "Goalkeeper": 1,
+        "Centre-Back": 1,
+        "Defensive Midfield": 1,
+        "Attacking Midfield": 1,
+        "Centre-Forward": 1
+      }
+    }
+  },
+  "case_study_players": [
+    {
+      "name": "Jack Grealish",
+      "tm_player_id": 203460,
+      "canva_hypothesis": "Overvalued Trap (English Tax + Star-Power Hysteresis + Low Output per EUR)",
+      "key_watch_seasons": [2023, 2024, 2025],
+      "primary_audit_factors": [
+        "GB1 liquidity premium (3.0x median vs Big-4)",
+        "Peak-to-current hysteresis (€100M peak -> €60M May 2024 -> €28M May 2025 -> €20M Jun 2026)",
+        "Severe playing time drop at Man City (1,001 mins in 2023-24; 715 mins in 2024-25; 1G+1A in EPL 2024-25)",
+        "Winger resale cliff crossed (age 29-30; LW peak ends at 26-27)",
+        "Everton 2025-26 rebound check (1,632 mins, 2G+6A at €20M repriced market value)"
+      ]
+    },
+    {
+      "name": "Cengiz Ünder",
+      "tm_player_id": 341647,
+      "canva_hypothesis": "Overvalued Trap (Past Big-5 Reputation + Collapsed TFF 8+3 Domestic Scarcity Premium + Availability Collapse)",
+      "key_watch_seasons": [2023, 2024, 2025],
+      "primary_audit_factors": [
+        "€15M transfer fee & €14M valuation in May 2024 anchored to €35M Roma/Marseille peak and 8+3 Turkish quota scarcity",
+        "TFF 2024-25 deregulation (free XI foreign quota) removed domestic passport scarcity premium",
+        "2024-25 collapse: only 30 TR1 minutes (drops below 900-min primary cohort — critical sensitivity finding!)",
+        "Low defensive & physical floor (FC25 DEF=38, PHY=58) increases tactical vulnerability",
+        "2025-26 Beşiktaş repricing (€4M, 1,173 mins, 5G+3A): test if market over-corrected vs fair age-28 TR1 value"
+      ]
+    },
+    {
+      "name": "Youssef En-Nesyri",
+      "tm_player_id": 433049,
+      "canva_hypothesis": "Nuanced Moneyball Value vs League-Discount Ceiling (Elite Goal/Aerial Output vs Süper Lig Discount & Playmaking Limit)",
+      "key_watch_seasons": [2023, 2024, 2025],
+      "primary_audit_factors": [
+        "2023-24 La Liga baseline: 16G+2A in 2,576 mins at Sevilla (€20M) — Big-5 proven finisher",
+        "2024-25 TR1 + EL explosion: 20G+6A in 2,002 TR1 mins (1.17 G+A/90) + 6 EL goals (€24M peak)",
+        "Crucial league-calibration test: naive unadjusted model overvalues TR1 goals, whereas league-strength adjusted model explains Transfermarkt's €24M ceiling",
+        "Tactical profile asymmetry: elite SHO(82)/PAC(82)/PHY(80)/Heading vs weak build-up PAS(63)",
+        "Age 27-28 approaching ST resale cliff (29+) & winter 2026 SA1 move (€17M)"
+      ]
+    }
+  ]
+}

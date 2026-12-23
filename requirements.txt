@@ -1,0 +1,14 @@
+# Production runtime dependencies for Streamlit Community Cloud / Docker deployment
+# (Lean stack for fast builds & low RAM; for full Stage 1-2 ML retraining see requirements-full.txt)
+streamlit>=1.50.0
+pandas>=2.2.0
+numpy>=1.26.0
+pyarrow>=17.0.0
+scipy>=1.13.0
+pydantic>=2.9.0
+pulp>=2.9.0
+ortools>=9.11.0
+mplsoccer>=1.4.0
+matplotlib>=3.9.0
+plotly>=5.24.0
+pillow>=10.4.0

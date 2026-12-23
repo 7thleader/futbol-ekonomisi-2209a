@@ -1,0 +1,101 @@
+source,player_id,tm_name,ext_name,tm_club,ext_club,tm_league,ext_league,tm_age,ext_age,tm_pos,ext_pos,name_score,raw_token_sort_score,club_score,composite_score,nation_match,match_tier,was_ambiguous
+fbref_big5_2024_2025,892221,Hugo Sotelo,Hugo Sotelo,Celta de Vigo,Celta Vigo,ES1,ES1,20.7,20.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,689505,Johnny Cardoso,Johnny Cardoso,Real Betis Balompié,Betis,ES1,ES1,22.9,22.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,527966,Andrei Rațiu,Andrei Ratiu,Rayo Vallecano,Rayo Vallecano,ES1,ES1,26.2,26.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,348795,Giovani Lo Celso,Giovani Lo Celso,Real Betis Balompié,Betis,ES1,ES1,28.4,28.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,192009,Unai López,Unai López,Rayo Vallecano,Rayo Vallecano,ES1,ES1,28.8,28.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,786436,Ismaël Doukouré,Ismaël Doukouré,RC Strasbourg Alsace,Strasbourg,FR1,FR1,21.1,21.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,393238,Zakaria Aboukhlal,Zakaria Aboukhlal,FC Toulouse,Toulouse,FR1,FR1,24.5,24.0,FWD,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,671594,Kamory Doumbia,Kamory Doumbia,Stade Brestois 29,Brest,FR1,FR1,21.5,21.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,743386,Malick Fofana,Malick Fofana,Olympique Lyon,Lyon,FR1,FR1,19.4,19.0,FWD,FWD,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,763182,Josué Casimir,Josué Casimir,Le Havre AC,Le Havre,FR1,FR1,22.9,22.0,FWD,FWD,100.0,100.0,100.0,100.0,False,exact_norm,False
+fbref_big5_2024_2025,583255,Antoine Semenyo,Antoine Semenyo,AFC Bournemouth,Bournemouth,GB1,GB1,24.7,24.0,FWD,FWD,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,461833,Caleb Okoli,Caleb Okoli,Leicester City,Leicester City,GB1,GB1,23.1,23.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,173504,James Tarkowski,James Tarkowski,Everton FC,Everton,GB1,GB1,31.8,31.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,479999,Eberechi Eze,Eberechi Eze,Crystal Palace,Crystal Palace,GB1,GB1,26.2,26.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,234509,André Onana,André Onana,Manchester United,Manchester Utd,GB1,GB1,28.4,28.0,GK,GK,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,539134,Daniel Maldini,Daniel Maldini,AC Monza,Monza,IT1,IT1,22.9,22.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,272812,Kingsley Ehizibue,Kingsley Ehizibue,Udinese Calcio,Udinese,IT1,IT1,29.3,29.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,463665,Oumar Solet,Oumar Solet,Udinese Calcio,Udinese,IT1,IT1,24.6,24.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,358166,Eldor Shomurodov,Eldor Shomurodov,Associazione Sportiva Roma,Roma,IT1,IT1,29.2,29.0,FWD,FWD,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,490423,Ignace Van der Brempt,Ignace Van Der Brempt,Como 1907,Como,IT1,IT1,22.4,22.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,192169,Jonas Föhrenbach,Jonas Föhrenbach,1. Fußballclub Heidenheim 1846,Heidenheim,L1,L1,28.6,28.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,368891,Arthur Theate,Arthur Theate,Eintracht Frankfurt,Eint Frankfurt,L1,L1,24.3,24.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,58358,Thomas Müller,Thomas Müller,Bayern Munich,Bayern Munich,L1,L1,35.0,34.0,FWD,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,117478,Marnon Busch,Marnon Busch,1. Fußballclub Heidenheim 1846,Heidenheim,L1,L1,29.7,29.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,119277,Yannick Gerhardt,Yannick Gerhardt,VfL Wolfsburg,Wolfsburg,L1,L1,30.5,30.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,691316,Luis Henrique,Luis Henrique,Olympique Marseille,Marseille,FR1,FR1,22.7,22.0,MID,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,597432,Leopold Querfeld,Leopold Querfeld,1.FC Union Berlin,Union Berlin,L1,L1,20.7,20.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+fbref_big5_2024_2025,329517,Georgios Masouras,Giorgos Masouras,VfL Bochum,Bochum,L1,L1,30.7,30.0,FWD,FWD,90.91,90.91,100.0,98.0,True,rapidfuzz_90plus_club_verified,False
+fbref_big5_2024_2025,524000,Dani Vivian,Daniel Vivian,Athletic Bilbao,Athletic Club,ES1,ES1,25.2,25.0,DEF,DEF,91.67,91.67,100.0,98.42,True,rapidfuzz_90plus_club_verified,False
+fbref_big5_2024_2025,59561,Dani Parejo,Daniel Parejo,Villarreal CF,Villarreal,ES1,ES1,35.4,35.0,MID,MID,91.67,91.67,100.0,98.42,True,rapidfuzz_90plus_club_verified,False
+fbref_big5_2024_2025,371141,Stanley Nsoki,Stanley N'Soki,TSG 1899 Hoffenheim,Hoffenheim,L1,L1,25.4,25.0,DEF,DEF,96.3,96.3,100.0,100.0,True,rapidfuzz_90plus_club_verified,False
+fbref_big5_2024_2025,295630,Dimitrios Giannoulis,Dimitris Giannoulis,FC Augsburg,Augsburg,L1,L1,28.9,28.0,DEF,DEF,97.44,97.44,100.0,100.0,True,rapidfuzz_90plus_club_verified,False
+fbref_big5_2024_2025,392956,Enrico Delprato,Enrico Del Prato,Parma Calcio 1913,Parma,IT1,IT1,24.8,24.0,DEF,DEF,96.77,96.77,100.0,100.0,True,rapidfuzz_90plus_club_verified,False
+fbref_big5_2024_2025,136514,Charalampos Lykogiannis,Charalambos Lykogiannis,Bologna Football Club 1909,Bologna,IT1,IT1,30.9,30.0,DEF,DEF,95.65,95.65,100.0,100.0,True,rapidfuzz_90plus_club_verified,False
+fbref_big5_2024_2025,169497,Juan Cruz,Juan Cruz Armada,CA Osasuna,Osasuna,ES1,ES1,32.1,32.0,DEF,DEF,100.0,72.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,441986,Yann Bisseck,Yann Aurel Bisseck,Inter Milan,Inter,IT1,IT1,23.8,23.0,DEF,DEF,100.0,80.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,393621,Douglas Augusto,Douglas,FC Nantes,Nantes,FR1,FR1,27.6,27.0,MID,MID,100.0,63.64,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,375382,André Almeida,Domingos André Ribeiro Almeida,Valencia CF,Valencia,ES1,ES1,24.3,24.0,MID,MID,100.0,60.47,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,355369,Jordan,Jordan Pefok,1.FC Union Berlin,Union Berlin,L1,L1,28.4,28.0,FWD,FWD,100.0,66.67,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,476701,Manuel Ugarte,Manuel Ugarte Ribeiro,Manchester United,Manchester Utd,GB1,GB1,23.4,23.0,MID,MID,100.0,76.47,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,71271,Adrián San Miguel,Adrián,Real Betis Balompié,Betis,ES1,ES1,37.7,37.0,GK,GK,100.0,52.17,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,712107,Luiz Júnior,Luiz Lúcio Reis Júnior,Villarreal CF,Villarreal,ES1,ES1,23.6,23.0,GK,GK,100.0,66.67,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,834744,Antoniu Roca,Antoniu,RCD Espanyol Barcelona,Espanyol,ES1,ES1,22.0,21.0,FWD,FWD,100.0,73.68,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,520840,José Copete,Copete,RCD Mallorca,Mallorca,ES1,ES1,24.9,24.0,DEF,DEF,100.0,70.59,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+fbref_big5_2024_2025,367284,Leo Østigård,Leo Skiri Østigård,Stade Rennais FC,Rennes,FR1,FR1,24.8,24.0,DEF,DEF,100.0,80.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,329517,Georgios Masouras,Georgios Masouras,VfL Bochum,Olympiacos FC,L1,OTHER,30.7,30.0,FWD,MID,100.0,100.0,100.0,97.5,True,exact_norm,False
+sofifa_fc25_full,584769,Dwight McNeil,Dwight McNeil,Everton FC,Everton,GB1,GB1,24.8,24.0,FWD,MID,100.0,100.0,100.0,98.5,True,exact_norm,False
+sofifa_fc25_full,429874,Ansgar Knauff,Ansgar Knauff,Eintracht Frankfurt,Frankfurt,L1,L1,22.6,22.0,FWD,MID,100.0,100.0,100.0,98.5,True,exact_norm,False
+sofifa_fc25_full,50655,Efecan Karaca,Efecan Karaca,Alanyaspor,Alanyaspor,TR1,TR1,34.8,34.0,FWD,MID,100.0,100.0,100.0,98.5,True,exact_norm,False
+sofifa_fc25_full,195736,Florian Grillitsch,Florian Grillitsch,Real Valladolid CF,TSG Hoffenheim,ES1,L1,29.1,29.0,MID,DEF,100.0,100.0,100.0,99.0,True,exact_norm,False
+sofifa_fc25_full,484988,Logan Costa,Logan Costa,Villarreal CF,Villarreal CF,ES1,ES1,23.4,23.0,DEF,DEF,100.0,100.0,100.0,100.0,False,exact_norm,False
+sofifa_fc25_full,780630,Willy Kambwala,Willy Kambwala,Villarreal CF,Villarreal CF,ES1,ES1,20.0,20.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,468309,Lucas Rosa,Lucas Rosa,Real Valladolid CF,R. Valladolid CF,ES1,ES1,24.4,24.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,99922,Marc Bartra,Marc Bartra,Real Betis Balompié,Real Betis,ES1,ES1,33.6,33.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,660438,Orri Óskarsson,Orri Óskarsson,Real Sociedad,Real Sociedad,ES1,ES1,20.0,20.0,FWD,FWD,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,565821,Mika Biereth,Mika Biereth,AS Monaco,SK Sturm Graz,FR1,OTHER,21.6,21.0,FWD,FWD,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,507344,Becir Omeragic,Bećir Omeragić,Montpellier HSC,Montpellier,FR1,FR1,22.6,22.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,324811,Arnaud Nordin,Arnaud Nordin,Montpellier HSC,Montpellier,FR1,FR1,26.2,26.0,FWD,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,84301,Benjamin André,Benjamin André,LOSC Lille,LOSC Lille,FR1,FR1,34.1,34.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,768380,Arouna Sangante,Arouna Sangante,Le Havre AC,Havre AC,FR1,FR1,22.4,22.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,85941,Stefan Ortega,Stefan Ortega,Manchester City,Manchester City,GB1,GB1,31.8,31.0,GK,GK,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,262749,David Raya,David Raya,Arsenal FC,Arsenal,GB1,GB1,29.0,28.0,GK,GK,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,693095,Jacob Greaves,Jacob Greaves,Ipswich Town,Ipswich,GB1,GB1,24.0,24.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,354362,Rodrigo Bentancur,Rodrigo Bentancur,Tottenham Hotspur,Spurs,GB1,GB1,27.2,27.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,470794,Ivan Ilić,Ivan Ilić,Torino FC,Torino,IT1,IT1,23.5,23.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,357992,Raoul Bellanova,Raoul Bellanova,Atalanta BC,Bergamo Calcio,IT1,IT1,24.3,24.0,MID,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,707844,Mandela Keita,Mandela Keita,Parma Calcio 1913,Parma,IT1,IT1,22.3,22.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,289446,Yerry Mina,Yerry Mina,Cagliari Calcio,Cagliari,IT1,IT1,29.9,29.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,283735,Mattia Zaccagni,Mattia Zaccagni,Società Sportiva Lazio S.p.A.,Latium,IT1,IT1,29.2,29.0,FWD,FWD,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,289835,Jens Stage,Jens Stage,SV Werder Bremen,SV Werder Bremen,L1,L1,27.8,27.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,443331,Patrick Osterhage,Patrick Osterhage,SC Freiburg,SC Freiburg,L1,L1,24.6,24.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,296397,Arne Maier,Arne Maier,FC Augsburg,FC Augsburg,L1,L1,25.6,25.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,498529,Miguel Crespo,Miguel Crespo,Basaksehir FK,Başakşehir,TR1,TR1,28.0,28.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,52281,Güray Vural,Güray Vural,Antalyaspor,Antalyaspor,TR1,TR1,36.2,36.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,143424,Alex Oxlade-Chamberlain,Alex Oxlade-Chamberlain,Beşiktaş Jimnastik Kulübü,Beşiktaş,TR1,TR1,31.0,31.0,MID,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,153678,Kingsley Schindler,Kingsley Schindler,Samsunspor,Samsunspor,TR1,TR1,31.1,31.0,FWD,MID,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,573981,Cemali Sertel,Cemali Sertel,Hatayspor,Hatayspor,TR1,TR1,24.7,24.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,263236,Kevin Danso,Kevin Danso,RC Lens,RC Lens,FR1,FR1,26.0,25.0,DEF,DEF,100.0,100.0,100.0,100.0,True,exact_norm,False
+sofifa_fc25_full,193082,Alejandro Grimaldo,Grimaldo,Bayer 04 Leverkusen,Leverkusen,L1,L1,29.0,28.0,DEF,MID,100.0,61.54,100.0,98.5,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,639733,Peque Fernández,Peque,Sevilla FC,Sevilla FC,ES1,ES1,21.9,21.0,FWD,MID,100.0,50.0,100.0,98.5,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,96718,Óscar de Marcos,De Marcos,Athletic Bilbao,Athletic Club,ES1,ES1,35.4,35.0,DEF,DEF,100.0,75.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,278296,Antonio Raíllo,Raíllo,RCD Mallorca,RCD Mallorca,ES1,ES1,32.9,32.0,DEF,DEF,100.0,60.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,64399,Vicente Guaita,Guaita,Celta de Vigo,RC Celta,ES1,ES1,37.6,37.0,GK,GK,100.0,60.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,120095,José Campaña,Campaña,UD Las Palmas,UD Las Palmas,ES1,ES1,31.3,31.0,MID,MID,100.0,73.68,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,603940,Marvin Park,Marvin,UD Las Palmas,UD Las Palmas,ES1,ES1,24.2,24.0,DEF,MID,100.0,70.59,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,895334,Yarek Gasiorowski,Yarek,Valencia CF,Valencia CF,ES1,ES1,19.6,19.0,DEF,DEF,100.0,45.45,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,660867,Julio Enciso,Julio César Enciso,Ipswich Town,Brighton,GB1,GB1,20.6,20.0,MID,MID,100.0,80.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,82503,Aridane Hernández,Aridane,Rayo Vallecano,Rayo Vallecano,ES1,ES1,35.4,35.0,DEF,DEF,100.0,58.33,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,564305,Michel Adopo,Michel Ndary Adopo,Cagliari Calcio,Cagliari,IT1,IT1,24.1,24.0,MID,MID,100.0,80.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,192279,Kepa Arrizabalaga,Kepa,AFC Bournemouth,AFC Bournemouth,GB1,GB1,29.9,29.0,GK,GK,100.0,38.1,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,303657,Ionuț Radu,Ionuț Andrei Radu,Venezia FC,Lombardia FC,IT1,IT1,27.3,27.0,GK,GK,100.0,74.07,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,623521,Juanmi Latasa,Latasa,Real Valladolid CF,R. Valladolid CF,ES1,ES1,23.4,23.0,FWD,FWD,100.0,63.16,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,468066,Jens Cajuste,Jens-Lys Cajuste,Ipswich Town,Ipswich,GB1,GB1,25.1,25.0,MID,MID,100.0,85.71,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,616369,Ander Barrenetxea,Barrenetxea,Real Sociedad,Real Sociedad,ES1,ES1,22.7,22.0,FWD,FWD,100.0,78.57,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,465606,Halil Dervişoğlu,Halil İbrahim Dervişoğlu,Gaziantep FK,Galatasaray,TR1,TR1,24.7,24.0,FWD,FWD,100.0,80.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,357628,Alfon González,Alfon,Celta de Vigo,RC Celta,ES1,ES1,25.3,25.0,FWD,MID,100.0,52.63,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,698259,Thomas Kristensen,Thomas Thiesson Kristensen,Udinese Calcio,Udinese,IT1,IT1,22.6,22.0,DEF,DEF,100.0,79.07,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,661145,Jon Aramburu,Jon Mikel Aramburu,Real Sociedad,Real Sociedad,ES1,ES1,22.1,22.0,DEF,DEF,100.0,80.0,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,524000,Dani Vivian,Vivian,Athletic Bilbao,Athletic Club,ES1,ES1,25.2,25.0,DEF,DEF,100.0,70.59,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False
+sofifa_fc25_full,583404,Marcus Pedersen,Marcus Holmgren Pedersen,Torino FC,Torino,IT1,IT1,24.1,24.0,DEF,MID,100.0,76.92,100.0,100.0,True,token_set_92plus_club_age_nation_verified,False

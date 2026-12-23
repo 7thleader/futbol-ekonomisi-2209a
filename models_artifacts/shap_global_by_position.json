@@ -1,0 +1,1749 @@
+{
+  "n_players": 1848,
+  "n_features": 128,
+  "additivity_audit": {
+    "max_abs_log_error": 1.1391055281251283e-05,
+    "max_abs_eur_error": 2.9802322387695312e-08,
+    "log_gate_1e5_passed": false,
+    "eur_gate_1eur_passed": true
+  },
+  "overall": [
+    {
+      "rank": 1,
+      "feature": "age_at_snapshot",
+      "display_name_tr": "Yaş",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.31122013439883733,
+      "mean_signed_shap": -0.00043699162907628354,
+      "mean_abs_shap_eur_m": 2.564659884130862,
+      "share_pct": 12.857382622164762
+    },
+    {
+      "rank": 2,
+      "feature": "club_loo_avg_ovr",
+      "display_name_tr": "Kulüp Takım Kalitesi (LOO OVR)",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.27422461546479887,
+      "mean_signed_shap": -0.0009638659169448561,
+      "mean_abs_shap_eur_m": 2.6248624904957305,
+      "share_pct": 11.328993261497967
+    },
+    {
+      "rank": 3,
+      "feature": "ovr",
+      "display_name_tr": "Genel Yetenek (FC25 OVR)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.167023243078012,
+      "mean_signed_shap": -0.0028616342125467034,
+      "mean_abs_shap_eur_m": 1.6408863858505662,
+      "share_pct": 6.9002018368669376
+    },
+    {
+      "rank": 4,
+      "feature": "age_from_pos_peak",
+      "display_name_tr": "Mevki Zirve Yaş Farkı",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.16591239283937873,
+      "mean_signed_shap": 0.0007763911539032845,
+      "mean_abs_shap_eur_m": 1.407690887504639,
+      "share_pct": 6.854309476523286
+    },
+    {
+      "rank": 5,
+      "feature": "is_past_resale_cliff",
+      "display_name_tr": "Yeniden Satış Eşiği Üstü",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.07221113230445178,
+      "mean_signed_shap": -0.0014269756828837006,
+      "mean_abs_shap_eur_m": 0.6095405671964021,
+      "share_pct": 2.9832457961356353
+    },
+    {
+      "rank": 6,
+      "feature": "goals",
+      "display_name_tr": "Lig Golü",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.05480527811980752,
+      "mean_signed_shap": -0.0007972229835784797,
+      "mean_abs_shap_eur_m": 0.6015478367797857,
+      "share_pct": 2.264160806503245
+    },
+    {
+      "rank": 7,
+      "feature": "composite_league_strength",
+      "display_name_tr": "Lig Rekabet Gücü",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.054050105563959845,
+      "mean_signed_shap": 0.0007342665109567487,
+      "mean_abs_shap_eur_m": 0.49204992018210464,
+      "share_pct": 2.232962495651517
+    },
+    {
+      "rank": 8,
+      "feature": "on_pitch_goal_diff_per90",
+      "display_name_tr": "On Pitch Goal Diff Per90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.048847480723216735,
+      "mean_signed_shap": 0.0009868397031991376,
+      "mean_abs_shap_eur_m": 0.43467946475483654,
+      "share_pct": 2.0180273715271597
+    },
+    {
+      "rank": 9,
+      "feature": "club_season_goal_diff_per_game",
+      "display_name_tr": "Kulüp Averaj / Maç",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.046751321388307523,
+      "mean_signed_shap": 0.003283371157046114,
+      "mean_abs_shap_eur_m": 0.44929223298353077,
+      "share_pct": 1.9314291099525676
+    },
+    {
+      "rank": 10,
+      "feature": "minutes_played",
+      "display_name_tr": "Lig Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.046530907080299166,
+      "mean_signed_shap": 0.0003195602208639475,
+      "mean_abs_shap_eur_m": 0.42396237826142036,
+      "share_pct": 1.922323172449722
+    },
+    {
+      "rank": 11,
+      "feature": "prev_season_minutes",
+      "display_name_tr": "Önceki Sezon Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.04585330057343707,
+      "mean_signed_shap": 0.0001331350556135148,
+      "mean_abs_shap_eur_m": 0.37630623512889927,
+      "share_pct": 1.894329334124244
+    },
+    {
+      "rank": 12,
+      "feature": "minutes_availability_share",
+      "display_name_tr": "Takım Dakika Payı",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.04256966428065794,
+      "mean_signed_shap": -0.00010314703542339109,
+      "mean_abs_shap_eur_m": 0.3789257645041351,
+      "share_pct": 1.7586730460442992
+    },
+    {
+      "rank": 13,
+      "feature": "league_id",
+      "display_name_tr": "Lig",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.04089652987175805,
+      "mean_signed_shap": -0.0009468490679655848,
+      "mean_abs_shap_eur_m": 0.3647051685421292,
+      "share_pct": 1.6895511387644602
+    },
+    {
+      "rank": 14,
+      "feature": "uefa_5yr_normalized",
+      "display_name_tr": "UEFA 5-Yıllık Lig Katsayısı",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.03815618190508093,
+      "mean_signed_shap": -0.0001695564660765649,
+      "mean_abs_shap_eur_m": 0.3590415866953035,
+      "share_pct": 1.5763396256549458
+    },
+    {
+      "rank": 15,
+      "feature": "starts_proxy_count",
+      "display_name_tr": "Starts Proxy Count",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.036694427732053565,
+      "mean_signed_shap": -0.00013413169477531547,
+      "mean_abs_shap_eur_m": 0.3364646005937581,
+      "share_pct": 1.515950432846252
+    },
+    {
+      "rank": 16,
+      "feature": "goals_per90",
+      "display_name_tr": "Gol / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.03663475851321141,
+      "mean_signed_shap": -0.0005495532326463396,
+      "mean_abs_shap_eur_m": 0.3347306209519554,
+      "share_pct": 1.5134853289129824
+    },
+    {
+      "rank": 17,
+      "feature": "goal_contrib_per90",
+      "display_name_tr": "Gol+Asist / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.036559938670652145,
+      "mean_signed_shap": -0.0005154610587523741,
+      "mean_abs_shap_eur_m": 0.3852173438321106,
+      "share_pct": 1.5103943099293529
+    },
+    {
+      "rank": 18,
+      "feature": "team_goals_against_per90",
+      "display_name_tr": "Sahadayken Yenilen Gol / 90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.0334664628580378,
+      "mean_signed_shap": 0.0005338661006777671,
+      "mean_abs_shap_eur_m": 0.3037071908410555,
+      "share_pct": 1.3825940882887338
+    },
+    {
+      "rank": 19,
+      "feature": "nationality",
+      "display_name_tr": "Uyruk",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.03338782046958014,
+      "mean_signed_shap": 0.000555562937895647,
+      "mean_abs_shap_eur_m": 0.2653442952979561,
+      "share_pct": 1.379345149139362
+    },
+    {
+      "rank": 20,
+      "feature": "log_minutes_played",
+      "display_name_tr": "Log(Lig Dakikası)",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.03220483098978543,
+      "mean_signed_shap": -6.777918520836893e-05,
+      "mean_abs_shap_eur_m": 0.29426794661744965,
+      "share_pct": 1.3304725130257102
+    },
+    {
+      "rank": 21,
+      "feature": "euro_cup_minutes",
+      "display_name_tr": "Avrupa Kupası Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.02962607925982275,
+      "mean_signed_shap": 0.00013725560345757872,
+      "mean_abs_shap_eur_m": 0.32772242920129907,
+      "share_pct": 1.2239369967945877
+    },
+    {
+      "rank": 22,
+      "feature": "avg_min_per_app",
+      "display_name_tr": "Avg Min Per App",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.02908327826012141,
+      "mean_signed_shap": 0.0004932803807520738,
+      "mean_abs_shap_eur_m": 0.2680739426199856,
+      "share_pct": 1.2015123546539546
+    },
+    {
+      "rank": 23,
+      "feature": "club_season_points_per_game",
+      "display_name_tr": "Kulüp Maç Başı Puan",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.028121664340588534,
+      "mean_signed_shap": 0.00010122330137534252,
+      "mean_abs_shap_eur_m": 0.26795534825593315,
+      "share_pct": 1.1617853680882682
+    },
+    {
+      "rank": 24,
+      "feature": "composure",
+      "display_name_tr": "Soğukkanlılık (FC25)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.02790641775855698,
+      "mean_signed_shap": 0.00010845053361119354,
+      "mean_abs_shap_eur_m": 0.2577892210171821,
+      "share_pct": 1.1528929239389245
+    },
+    {
+      "rank": 25,
+      "feature": "age_from_pos_peak_sq",
+      "display_name_tr": "Mevki Zirve Yaş Farkı²",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.023616064144900095,
+      "mean_signed_shap": 0.001134163467293019,
+      "mean_abs_shap_eur_m": 0.17660347852418926,
+      "share_pct": 0.9756463004139784
+    },
+    {
+      "rank": 26,
+      "feature": "reactions",
+      "display_name_tr": "Reaksiyon (FC25)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.022956560581582897,
+      "mean_signed_shap": 8.26791111065055e-05,
+      "mean_abs_shap_eur_m": 0.2561055687943551,
+      "share_pct": 0.948400345808151
+    },
+    {
+      "rank": 27,
+      "feature": "stat_translation_mult",
+      "display_name_tr": "Lig İstatistik Çeviri Çarpanı",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.022728001478020097,
+      "mean_signed_shap": 2.0418479922180816e-05,
+      "mean_abs_shap_eur_m": 0.21566586650410288,
+      "share_pct": 0.9389579238004542
+    },
+    {
+      "rank": 28,
+      "feature": "is_u23",
+      "display_name_tr": "23 Yaş Altı (U23)",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.021576551941922276,
+      "mean_signed_shap": -0.0005000023643006084,
+      "mean_abs_shap_eur_m": 0.21172916214738347,
+      "share_pct": 0.8913882918281499
+    },
+    {
+      "rank": 29,
+      "feature": "club_league_rank_pct",
+      "display_name_tr": "Kulüp Lig Sıralama Yüzdeliği",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.02133509308926922,
+      "mean_signed_shap": -0.001955524166268519,
+      "mean_abs_shap_eur_m": 0.20411267665710311,
+      "share_pct": 0.8814129447572862
+    },
+    {
+      "rank": 30,
+      "feature": "yoy_minutes_ratio",
+      "display_name_tr": "Yıllık Süre Artış Oranı",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.019073733188663528,
+      "mean_signed_shap": 0.000136715155385057,
+      "mean_abs_shap_eur_m": 0.1412978915204709,
+      "share_pct": 0.7879897812956085
+    }
+  ],
+  "overall_all_features_count": 128,
+  "economic_blocks_overall": [
+    {
+      "block_key": "age_demographics",
+      "block_name_en": "Age & Demographics",
+      "block_name_tr": "Yaş & Demografi",
+      "mean_abs_block_shap_log": 0.5524837922859696,
+      "mean_abs_block_shap_eur_m": 4.616174534920114,
+      "share_pct": 31.040125271012798
+    },
+    {
+      "block_key": "league_club_context",
+      "block_name_en": "League & Competitive Context",
+      "block_name_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_block_shap_log": 0.5164876485224811,
+      "mean_abs_block_shap_eur_m": 5.007660705906428,
+      "share_pct": 29.017758592944293
+    },
+    {
+      "block_key": "scouting_fc25",
+      "block_name_en": "Scout Technical/Physical Profile (FC25)",
+      "block_name_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_block_shap_log": 0.25839995304920066,
+      "mean_abs_block_shap_eur_m": 2.6048841965521845,
+      "share_pct": 14.517651059923598
+    },
+    {
+      "block_key": "contract_playing_time",
+      "block_name_en": "Contract, Playing Time & Trajectory",
+      "block_name_tr": "Sözleşme & Süre",
+      "mean_abs_block_shap_log": 0.21150464822463616,
+      "mean_abs_block_shap_eur_m": 2.029015342832351,
+      "share_pct": 11.88293822906581
+    },
+    {
+      "block_key": "attacking_production",
+      "block_name_en": "On-Pitch Attacking & Scoring",
+      "block_name_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_block_shap_log": 0.18942759098997378,
+      "mean_abs_block_shap_eur_m": 2.0301281634265496,
+      "share_pct": 10.642585784799829
+    },
+    {
+      "block_key": "progression_defense",
+      "block_name_en": "Progression, Build-Up & Defense",
+      "block_name_tr": "Oyun Kurulumu & Savunma",
+      "mean_abs_block_shap_log": 0.05159830824468742,
+      "mean_abs_block_shap_eur_m": 0.44195619762239613,
+      "share_pct": 2.89894106225368
+    }
+  ],
+  "economic_blocks_by_position": {
+    "GK": [
+      {
+        "block_key": "age_demographics",
+        "block_name_en": "Age & Demographics",
+        "block_name_tr": "Yaş & Demografi",
+        "mean_abs_block_shap_log": 0.6568012320706214,
+        "mean_abs_block_shap_eur_m": 3.858952874510105,
+        "share_pct": 31.452147742536233
+      },
+      {
+        "block_key": "league_club_context",
+        "block_name_en": "League & Competitive Context",
+        "block_name_tr": "Lig & Rekabet Seviyesi",
+        "mean_abs_block_shap_log": 0.5456075223147651,
+        "mean_abs_block_shap_eur_m": 3.771636067985516,
+        "share_pct": 26.127430283867024
+      },
+      {
+        "block_key": "scouting_fc25",
+        "block_name_en": "Scout Technical/Physical Profile (FC25)",
+        "block_name_tr": "Gözlemci Yetenek (FC25)",
+        "mean_abs_block_shap_log": 0.28366981498404603,
+        "mean_abs_block_shap_eur_m": 1.7375562580753905,
+        "share_pct": 13.58405632530362
+      },
+      {
+        "block_key": "attacking_production",
+        "block_name_en": "On-Pitch Attacking & Scoring",
+        "block_name_tr": "Saha İçi Hücum/Üretim",
+        "mean_abs_block_shap_log": 0.2775663814646928,
+        "mean_abs_block_shap_eur_m": 1.830555304482966,
+        "share_pct": 13.291782067257154
+      },
+      {
+        "block_key": "contract_playing_time",
+        "block_name_en": "Contract, Playing Time & Trajectory",
+        "block_name_tr": "Sözleşme & Süre",
+        "mean_abs_block_shap_log": 0.26082171017753425,
+        "mean_abs_block_shap_eur_m": 2.0347877555432654,
+        "share_pct": 12.489932360666947
+      },
+      {
+        "block_key": "progression_defense",
+        "block_name_en": "Progression, Build-Up & Defense",
+        "block_name_tr": "Oyun Kurulumu & Savunma",
+        "mean_abs_block_shap_log": 0.06378892473441679,
+        "mean_abs_block_shap_eur_m": 0.3758112541990063,
+        "share_pct": 3.054651220369022
+      }
+    ],
+    "DEF": [
+      {
+        "block_key": "age_demographics",
+        "block_name_en": "Age & Demographics",
+        "block_name_tr": "Yaş & Demografi",
+        "mean_abs_block_shap_log": 0.5685568281340873,
+        "mean_abs_block_shap_eur_m": 4.18755810097569,
+        "share_pct": 33.04253903373771
+      },
+      {
+        "block_key": "league_club_context",
+        "block_name_en": "League & Competitive Context",
+        "block_name_tr": "Lig & Rekabet Seviyesi",
+        "mean_abs_block_shap_log": 0.5027120020792856,
+        "mean_abs_block_shap_eur_m": 4.509418882082387,
+        "share_pct": 29.215867490233975
+      },
+      {
+        "block_key": "scouting_fc25",
+        "block_name_en": "Scout Technical/Physical Profile (FC25)",
+        "block_name_tr": "Gözlemci Yetenek (FC25)",
+        "mean_abs_block_shap_log": 0.25635278469219586,
+        "mean_abs_block_shap_eur_m": 2.2043314301893484,
+        "share_pct": 14.898329376147364
+      },
+      {
+        "block_key": "contract_playing_time",
+        "block_name_en": "Contract, Playing Time & Trajectory",
+        "block_name_tr": "Sözleşme & Süre",
+        "mean_abs_block_shap_log": 0.20383231660300719,
+        "mean_abs_block_shap_eur_m": 1.8122857339889518,
+        "share_pct": 11.84602302604595
+      },
+      {
+        "block_key": "attacking_production",
+        "block_name_en": "On-Pitch Attacking & Scoring",
+        "block_name_tr": "Saha İçi Hücum/Üretim",
+        "mean_abs_block_shap_log": 0.14351990913993184,
+        "mean_abs_block_shap_eur_m": 1.0507735067697346,
+        "share_pct": 8.3408763472915
+      },
+      {
+        "block_key": "progression_defense",
+        "block_name_en": "Progression, Build-Up & Defense",
+        "block_name_tr": "Oyun Kurulumu & Savunma",
+        "mean_abs_block_shap_log": 0.04570757415913998,
+        "mean_abs_block_shap_eur_m": 0.34704197660384434,
+        "share_pct": 2.656364726543499
+      }
+    ],
+    "MID": [
+      {
+        "block_key": "age_demographics",
+        "block_name_en": "Age & Demographics",
+        "block_name_tr": "Yaş & Demografi",
+        "mean_abs_block_shap_log": 0.5424215346164268,
+        "mean_abs_block_shap_eur_m": 5.057571043721384,
+        "share_pct": 31.240808600576987
+      },
+      {
+        "block_key": "league_club_context",
+        "block_name_en": "League & Competitive Context",
+        "block_name_tr": "Lig & Rekabet Seviyesi",
+        "mean_abs_block_shap_log": 0.5300325694503691,
+        "mean_abs_block_shap_eur_m": 5.339299698374479,
+        "share_pct": 30.527265231054017
+      },
+      {
+        "block_key": "scouting_fc25",
+        "block_name_en": "Scout Technical/Physical Profile (FC25)",
+        "block_name_tr": "Gözlemci Yetenek (FC25)",
+        "mean_abs_block_shap_log": 0.259864871012496,
+        "mean_abs_block_shap_eur_m": 2.9341864125082653,
+        "share_pct": 14.966936559876684
+      },
+      {
+        "block_key": "contract_playing_time",
+        "block_name_en": "Contract, Playing Time & Trajectory",
+        "block_name_tr": "Sözleşme & Süre",
+        "mean_abs_block_shap_log": 0.2067747214473231,
+        "mean_abs_block_shap_eur_m": 2.085670673265602,
+        "share_pct": 11.909205449856437
+      },
+      {
+        "block_key": "attacking_production",
+        "block_name_en": "On-Pitch Attacking & Scoring",
+        "block_name_tr": "Saha İçi Hücum/Üretim",
+        "mean_abs_block_shap_log": 0.14176356795831557,
+        "mean_abs_block_shap_eur_m": 1.626645398177916,
+        "share_pct": 8.1648832328393
+      },
+      {
+        "block_key": "progression_defense",
+        "block_name_en": "Progression, Build-Up & Defense",
+        "block_name_tr": "Oyun Kurulumu & Savunma",
+        "mean_abs_block_shap_log": 0.055402323259571076,
+        "mean_abs_block_shap_eur_m": 0.5226430421760387,
+        "share_pct": 3.1909009257965733
+      }
+    ],
+    "FWD": [
+      {
+        "block_key": "league_club_context",
+        "block_name_en": "League & Competitive Context",
+        "block_name_tr": "Lig & Rekabet Seviyesi",
+        "mean_abs_block_shap_log": 0.5118685780723392,
+        "mean_abs_block_shap_eur_m": 5.721858709935697,
+        "share_pct": 28.053382301333208
+      },
+      {
+        "block_key": "age_demographics",
+        "block_name_en": "Age & Demographics",
+        "block_name_tr": "Yaş & Demografi",
+        "mean_abs_block_shap_log": 0.5091401751756239,
+        "mean_abs_block_shap_eur_m": 4.953579399462408,
+        "share_pct": 27.903849915848895
+      },
+      {
+        "block_key": "attacking_production",
+        "block_name_en": "On-Pitch Attacking & Scoring",
+        "block_name_tr": "Saha İçi Hücum/Üretim",
+        "mean_abs_block_shap_log": 0.2861957581164566,
+        "mean_abs_block_shap_eur_m": 4.002134844738108,
+        "share_pct": 15.685196082354928
+      },
+      {
+        "block_key": "scouting_fc25",
+        "block_name_en": "Scout Technical/Physical Profile (FC25)",
+        "block_name_tr": "Gözlemci Yetenek (FC25)",
+        "mean_abs_block_shap_log": 0.25200551369539326,
+        "mean_abs_block_shap_eur_m": 3.0667750977933252,
+        "share_pct": 13.811371357008017
+      },
+      {
+        "block_key": "contract_playing_time",
+        "block_name_en": "Contract, Playing Time & Trajectory",
+        "block_name_tr": "Sözleşme & Süre",
+        "mean_abs_block_shap_log": 0.213366007789172,
+        "mean_abs_block_shap_eur_m": 2.278124502367539,
+        "share_pct": 11.69370116282654
+      },
+      {
+        "block_key": "progression_defense",
+        "block_name_en": "Progression, Build-Up & Defense",
+        "block_name_tr": "Oyun Kurulumu & Savunma",
+        "mean_abs_block_shap_log": 0.052047367545816035,
+        "mean_abs_block_shap_eur_m": 0.5059831193985437,
+        "share_pct": 2.8524991806284157
+      }
+    ]
+  },
+  "GK": [
+    {
+      "rank": 1,
+      "feature": "age_at_snapshot",
+      "display_name_tr": "Yaş",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.42773499634591844,
+      "mean_signed_shap": -0.25274439452321473,
+      "mean_abs_shap_eur_m": 2.365110530102074,
+      "share_pct": 14.894036562241988
+    },
+    {
+      "rank": 2,
+      "feature": "club_loo_avg_ovr",
+      "display_name_tr": "Kulüp Takım Kalitesi (LOO OVR)",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.3000977321997937,
+      "mean_signed_shap": -0.011518285545664596,
+      "mean_abs_shap_eur_m": 2.0143621765223774,
+      "share_pct": 10.449616313402883
+    },
+    {
+      "rank": 3,
+      "feature": "ovr",
+      "display_name_tr": "Genel Yetenek (FC25 OVR)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.19767377105788517,
+      "mean_signed_shap": 0.04951179329480839,
+      "mean_abs_shap_eur_m": 1.4508501631651047,
+      "share_pct": 6.883141194159827
+    },
+    {
+      "rank": 4,
+      "feature": "age_from_pos_peak",
+      "display_name_tr": "Mevki Zirve Yaş Farkı",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.1883349994630629,
+      "mean_signed_shap": 0.026694087696296147,
+      "mean_abs_shap_eur_m": 1.2904199024713463,
+      "share_pct": 6.55795853020211
+    },
+    {
+      "rank": 5,
+      "feature": "is_past_resale_cliff",
+      "display_name_tr": "Yeniden Satış Eşiği Üstü",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.07174213710692666,
+      "mean_signed_shap": 0.010002307689478768,
+      "mean_abs_shap_eur_m": 0.46650835479227,
+      "share_pct": 2.4981122009006724
+    },
+    {
+      "rank": 6,
+      "feature": "minutes_played",
+      "display_name_tr": "Lig Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.0584052817325836,
+      "mean_signed_shap": 0.02674141340356964,
+      "mean_abs_shap_eur_m": 0.43012475267957184,
+      "share_pct": 2.0337134183185825
+    },
+    {
+      "rank": 7,
+      "feature": "prev_season_minutes",
+      "display_name_tr": "Önceki Sezon Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.058005795292647,
+      "mean_signed_shap": 0.009173310458824718,
+      "mean_abs_shap_eur_m": 0.3708794222108245,
+      "share_pct": 2.0198030165666445
+    },
+    {
+      "rank": 8,
+      "feature": "composite_league_strength",
+      "display_name_tr": "Lig Rekabet Gücü",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.057135553593368055,
+      "mean_signed_shap": -0.0030785395102692664,
+      "mean_abs_shap_eur_m": 0.373281443346246,
+      "share_pct": 1.9895005821206069
+    },
+    {
+      "rank": 9,
+      "feature": "minutes_availability_share",
+      "display_name_tr": "Takım Dakika Payı",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.05526209024486399,
+      "mean_signed_shap": 0.021254264651887414,
+      "mean_abs_shap_eur_m": 0.39998509364034046,
+      "share_pct": 1.924265256863111
+    },
+    {
+      "rank": 10,
+      "feature": "on_pitch_goal_diff_per90",
+      "display_name_tr": "On Pitch Goal Diff Per90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.04715342727038162,
+      "mean_signed_shap": 0.00571315009863665,
+      "mean_abs_shap_eur_m": 0.321872640014451,
+      "share_pct": 1.6419158492986936
+    },
+    {
+      "rank": 11,
+      "feature": "goals",
+      "display_name_tr": "Lig Golü",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.04523631008726061,
+      "mean_signed_shap": -0.04523631008726061,
+      "mean_abs_shap_eur_m": 0.3099521697435006,
+      "share_pct": 1.5751604664952377
+    },
+    {
+      "rank": 12,
+      "feature": "club_season_goal_diff_per_game",
+      "display_name_tr": "Kulüp Averaj / Maç",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.0448888519021641,
+      "mean_signed_shap": 0.003727436372870644,
+      "mean_abs_shap_eur_m": 0.32198653245336006,
+      "share_pct": 1.5630617255530947
+    },
+    {
+      "rank": 13,
+      "feature": "starts_proxy_count",
+      "display_name_tr": "Starts Proxy Count",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.04153685029932478,
+      "mean_signed_shap": 0.019323098152403635,
+      "mean_abs_shap_eur_m": 0.30181933023022195,
+      "share_pct": 1.4463426474886771
+    },
+    {
+      "rank": 14,
+      "feature": "goals_per90",
+      "display_name_tr": "Gol / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.04046235140397775,
+      "mean_signed_shap": -0.04046235140397775,
+      "mean_abs_shap_eur_m": 0.257474861234339,
+      "share_pct": 1.4089278323108123
+    },
+    {
+      "rank": 15,
+      "feature": "league_id",
+      "display_name_tr": "Lig",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.04017303899252394,
+      "mean_signed_shap": -0.0019765370187182327,
+      "mean_abs_shap_eur_m": 0.2715614104115195,
+      "share_pct": 1.398853768530867
+    },
+    {
+      "rank": 16,
+      "feature": "log_minutes_played",
+      "display_name_tr": "Log(Lig Dakikası)",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.0395926532770365,
+      "mean_signed_shap": 0.01773717568329598,
+      "mean_abs_shap_eur_m": 0.28837884508016615,
+      "share_pct": 1.3786443254398881
+    },
+    {
+      "rank": 17,
+      "feature": "uefa_5yr_normalized",
+      "display_name_tr": "UEFA 5-Yıllık Lig Katsayısı",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.039566069828472446,
+      "mean_signed_shap": -0.0028592051624033257,
+      "mean_abs_shap_eur_m": 0.2726246799878309,
+      "share_pct": 1.3777186708681417
+    },
+    {
+      "rank": 18,
+      "feature": "goal_contrib_per90",
+      "display_name_tr": "Gol+Asist / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.037802907490076684,
+      "mean_signed_shap": -0.037802907490076684,
+      "mean_abs_shap_eur_m": 0.24794619973103388,
+      "share_pct": 1.3163241051730845
+    },
+    {
+      "rank": 19,
+      "feature": "avg_min_per_app",
+      "display_name_tr": "Avg Min Per App",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.03744216144321309,
+      "mean_signed_shap": 0.03744216144321309,
+      "mean_abs_shap_eur_m": 0.2686284425067478,
+      "share_pct": 1.303762671440584
+    },
+    {
+      "rank": 20,
+      "feature": "team_goals_against_per90",
+      "display_name_tr": "Sahadayken Yenilen Gol / 90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.037065694030800136,
+      "mean_signed_shap": 0.030234775630726757,
+      "mean_abs_shap_eur_m": 0.28188694452414814,
+      "share_pct": 1.2906538085865458
+    },
+    {
+      "rank": 21,
+      "feature": "composure",
+      "display_name_tr": "Soğukkanlılık (FC25)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.03498891169800814,
+      "mean_signed_shap": -0.03466293695292687,
+      "mean_abs_shap_eur_m": 0.23304113649842403,
+      "share_pct": 1.2183387717981904
+    },
+    {
+      "rank": 22,
+      "feature": "euro_cup_minutes",
+      "display_name_tr": "Avrupa Kupası Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.03408696532477756,
+      "mean_signed_shap": 0.00375254966862615,
+      "mean_abs_shap_eur_m": 0.2851863746234481,
+      "share_pct": 1.1869323580727775
+    },
+    {
+      "rank": 23,
+      "feature": "nationality",
+      "display_name_tr": "Uyruk",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.03364204126927719,
+      "mean_signed_shap": -0.010548587633762664,
+      "mean_abs_shap_eur_m": 0.20109580686564354,
+      "share_pct": 1.171439786254585
+    },
+    {
+      "rank": 24,
+      "feature": "club_season_points_per_game",
+      "display_name_tr": "Kulüp Maç Başı Puan",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.028198570815776192,
+      "mean_signed_shap": -0.002518333114534686,
+      "mean_abs_shap_eur_m": 0.18538994682257087,
+      "share_pct": 0.9818942764119426
+    },
+    {
+      "rank": 25,
+      "feature": "reactions",
+      "display_name_tr": "Reaksiyon (FC25)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.027735242204791066,
+      "mean_signed_shap": -0.0016382664361772462,
+      "mean_abs_shap_eur_m": 0.20814912563857557,
+      "share_pct": 0.9657608448917301
+    }
+  ],
+  "DEF": [
+    {
+      "rank": 1,
+      "feature": "age_at_snapshot",
+      "display_name_tr": "Yaş",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.3167508171134227,
+      "mean_signed_shap": -0.019124311488168223,
+      "mean_abs_shap_eur_m": 2.294385856955063,
+      "share_pct": 13.507027917510065
+    },
+    {
+      "rank": 2,
+      "feature": "club_loo_avg_ovr",
+      "display_name_tr": "Kulüp Takım Kalitesi (LOO OVR)",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.27045142538028266,
+      "mean_signed_shap": 0.0052541052932219764,
+      "mean_abs_shap_eur_m": 2.349669762737632,
+      "share_pct": 11.532708853703753
+    },
+    {
+      "rank": 3,
+      "feature": "age_from_pos_peak",
+      "display_name_tr": "Mevki Zirve Yaş Farkı",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.17479078125021752,
+      "mean_signed_shap": 0.004853868354794795,
+      "mean_abs_shap_eur_m": 1.3554480094618238,
+      "share_pct": 7.453505514477287
+    },
+    {
+      "rank": 4,
+      "feature": "ovr",
+      "display_name_tr": "Genel Yetenek (FC25 OVR)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.1644035875665444,
+      "mean_signed_shap": -0.021612373828296276,
+      "mean_abs_shap_eur_m": 1.4186779673657006,
+      "share_pct": 7.010570224369676
+    },
+    {
+      "rank": 5,
+      "feature": "is_past_resale_cliff",
+      "display_name_tr": "Yeniden Satış Eşiği Üstü",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.07413509460072615,
+      "mean_signed_shap": -0.0025886300243512907,
+      "mean_abs_shap_eur_m": 0.5586497218283567,
+      "share_pct": 3.1613013711048907
+    },
+    {
+      "rank": 6,
+      "feature": "composite_league_strength",
+      "display_name_tr": "Lig Rekabet Gücü",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.052258795736660396,
+      "mean_signed_shap": 0.005471529264656638,
+      "mean_abs_shap_eur_m": 0.4554392796681132,
+      "share_pct": 2.2284425952965163
+    },
+    {
+      "rank": 7,
+      "feature": "prev_season_minutes",
+      "display_name_tr": "Önceki Sezon Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.04842305733658279,
+      "mean_signed_shap": 0.0017283935481061832,
+      "mean_abs_shap_eur_m": 0.3763870854314125,
+      "share_pct": 2.064877348247567
+    },
+    {
+      "rank": 8,
+      "feature": "on_pitch_goal_diff_per90",
+      "display_name_tr": "On Pitch Goal Diff Per90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.04744791123117222,
+      "mean_signed_shap": 0.0022438200865247805,
+      "mean_abs_shap_eur_m": 0.3841802668724738,
+      "share_pct": 2.023294738328947
+    },
+    {
+      "rank": 9,
+      "feature": "minutes_played",
+      "display_name_tr": "Lig Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.04741238674358057,
+      "mean_signed_shap": 0.00542623685870327,
+      "mean_abs_shap_eur_m": 0.39694700225270485,
+      "share_pct": 2.0217798874754322
+    },
+    {
+      "rank": 10,
+      "feature": "club_season_goal_diff_per_game",
+      "display_name_tr": "Kulüp Averaj / Maç",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.045347918387060746,
+      "mean_signed_shap": 0.0032334483532843014,
+      "mean_abs_shap_eur_m": 0.3853581848996423,
+      "share_pct": 1.9337459181223415
+    },
+    {
+      "rank": 11,
+      "feature": "minutes_availability_share",
+      "display_name_tr": "Takım Dakika Payı",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.0426826424023665,
+      "mean_signed_shap": 0.00474557973036836,
+      "mean_abs_shap_eur_m": 0.3474420615177602,
+      "share_pct": 1.8200920451467169
+    },
+    {
+      "rank": 12,
+      "feature": "league_id",
+      "display_name_tr": "Lig",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.04085489264202452,
+      "mean_signed_shap": 0.0024666886417860838,
+      "mean_abs_shap_eur_m": 0.3431193699133056,
+      "share_pct": 1.7421523344803311
+    },
+    {
+      "rank": 13,
+      "feature": "goals",
+      "display_name_tr": "Lig Golü",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.03847938815254779,
+      "mean_signed_shap": -0.03627609755897833,
+      "mean_abs_shap_eur_m": 0.3051521001641246,
+      "share_pct": 1.6408550252896708
+    },
+    {
+      "rank": 14,
+      "feature": "uefa_5yr_normalized",
+      "display_name_tr": "UEFA 5-Yıllık Lig Katsayısı",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.038258320562041676,
+      "mean_signed_shap": 0.002015647749568448,
+      "mean_abs_shap_eur_m": 0.3413429235353219,
+      "share_pct": 1.6314281636833325
+    },
+    {
+      "rank": 15,
+      "feature": "starts_proxy_count",
+      "display_name_tr": "Starts Proxy Count",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.03609832609040547,
+      "mean_signed_shap": 0.003933785479400697,
+      "mean_abs_shap_eur_m": 0.2978581348776612,
+      "share_pct": 1.5393207276364964
+    },
+    {
+      "rank": 16,
+      "feature": "team_goals_against_per90",
+      "display_name_tr": "Sahadayken Yenilen Gol / 90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.03278916112459299,
+      "mean_signed_shap": 0.009529707347023035,
+      "mean_abs_shap_eur_m": 0.27993427406817184,
+      "share_pct": 1.3982098570025931
+    },
+    {
+      "rank": 17,
+      "feature": "log_minutes_played",
+      "display_name_tr": "Log(Lig Dakikası)",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.032280420100904074,
+      "mean_signed_shap": 0.0034169532843630348,
+      "mean_abs_shap_eur_m": 0.27109129018461414,
+      "share_pct": 1.376515898097072
+    },
+    {
+      "rank": 18,
+      "feature": "nationality",
+      "display_name_tr": "Uyruk",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.03225228178488327,
+      "mean_signed_shap": -0.0017538984002757436,
+      "mean_abs_shap_eur_m": 0.2345771451023661,
+      "share_pct": 1.3753160116263494
+    },
+    {
+      "rank": 19,
+      "feature": "euro_cup_minutes",
+      "display_name_tr": "Avrupa Kupası Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.029579196515345334,
+      "mean_signed_shap": -0.0007089947414979643,
+      "mean_abs_shap_eur_m": 0.2863764627611691,
+      "share_pct": 1.26132913168531
+    },
+    {
+      "rank": 20,
+      "feature": "goals_per90",
+      "display_name_tr": "Gol / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.029545072989230755,
+      "mean_signed_shap": -0.023839268782183676,
+      "mean_abs_shap_eur_m": 0.21948466024877705,
+      "share_pct": 1.2598740212484254
+    },
+    {
+      "rank": 21,
+      "feature": "club_season_points_per_game",
+      "display_name_tr": "Kulüp Maç Başı Puan",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.028504429013664023,
+      "mean_signed_shap": 0.0007653373232775311,
+      "mean_abs_shap_eur_m": 0.24485375627055164,
+      "share_pct": 1.215498422289401
+    },
+    {
+      "rank": 22,
+      "feature": "goal_contrib_per90",
+      "display_name_tr": "Gol+Asist / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.027817132520291478,
+      "mean_signed_shap": -0.025089932531684057,
+      "mean_abs_shap_eur_m": 0.21731130448260275,
+      "share_pct": 1.1861904223663398
+    },
+    {
+      "rank": 23,
+      "feature": "composure",
+      "display_name_tr": "Soğukkanlılık (FC25)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.02721656612198113,
+      "mean_signed_shap": -0.004168354254796473,
+      "mean_abs_shap_eur_m": 0.22652837813968646,
+      "share_pct": 1.1605808053739655
+    },
+    {
+      "rank": 24,
+      "feature": "avg_min_per_app",
+      "display_name_tr": "Avg Min Per App",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.026130910563978486,
+      "mean_signed_shap": 0.012563319088066904,
+      "mean_abs_shap_eur_m": 0.22892826508908545,
+      "share_pct": 1.114285802682652
+    },
+    {
+      "rank": 25,
+      "feature": "age_from_pos_peak_sq",
+      "display_name_tr": "Mevki Zirve Yaş Farkı²",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.02383412186732003,
+      "mean_signed_shap": 0.0005844136895183405,
+      "mean_abs_shap_eur_m": 0.1601074678267415,
+      "share_pct": 1.0163451270149437
+    }
+  ],
+  "MID": [
+    {
+      "rank": 1,
+      "feature": "age_at_snapshot",
+      "display_name_tr": "Yaş",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.2918644843092118,
+      "mean_signed_shap": 0.047338427067685304,
+      "mean_abs_shap_eur_m": 2.7007723927706446,
+      "share_pct": 12.357694657941085
+    },
+    {
+      "rank": 2,
+      "feature": "club_loo_avg_ovr",
+      "display_name_tr": "Kulüp Takım Kalitesi (LOO OVR)",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.279670054574657,
+      "mean_signed_shap": -0.0061396890295124795,
+      "mean_abs_shap_eur_m": 2.7946920737498218,
+      "share_pct": 11.841376135857068
+    },
+    {
+      "rank": 3,
+      "feature": "ovr",
+      "display_name_tr": "Genel Yetenek (FC25 OVR)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.16549410594943975,
+      "mean_signed_shap": -0.002225437945424229,
+      "mean_abs_shap_eur_m": 1.7382012921702976,
+      "share_pct": 7.007106855952529
+    },
+    {
+      "rank": 4,
+      "feature": "age_from_pos_peak",
+      "display_name_tr": "Mevki Zirve Yaş Farkı",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.16470113504869557,
+      "mean_signed_shap": 0.01834864179060387,
+      "mean_abs_shap_eur_m": 1.5287807426786582,
+      "share_pct": 6.9735320539781736
+    },
+    {
+      "rank": 5,
+      "feature": "is_past_resale_cliff",
+      "display_name_tr": "Yeniden Satış Eşiği Üstü",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.07112150671765766,
+      "mean_signed_shap": -0.0005048419202174616,
+      "mean_abs_shap_eur_m": 0.6350897938744267,
+      "share_pct": 3.011321729362531
+    },
+    {
+      "rank": 6,
+      "feature": "composite_league_strength",
+      "display_name_tr": "Lig Rekabet Gücü",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.05662397136329327,
+      "mean_signed_shap": -0.0007087326722722247,
+      "mean_abs_shap_eur_m": 0.5400242897472016,
+      "share_pct": 2.397488512806671
+    },
+    {
+      "rank": 7,
+      "feature": "on_pitch_goal_diff_per90",
+      "display_name_tr": "On Pitch Goal Diff Per90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.04906971473301578,
+      "mean_signed_shap": -0.00010747057674554999,
+      "mean_abs_shap_eur_m": 0.45498010339523426,
+      "share_pct": 2.0776373427486026
+    },
+    {
+      "rank": 8,
+      "feature": "club_season_goal_diff_per_game",
+      "display_name_tr": "Kulüp Averaj / Maç",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.04806783503592286,
+      "mean_signed_shap": 0.003487534238696266,
+      "mean_abs_shap_eur_m": 0.48260604639805327,
+      "share_pct": 2.0352172332585146
+    },
+    {
+      "rank": 9,
+      "feature": "goals",
+      "display_name_tr": "Lig Golü",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.044281941216349,
+      "mean_signed_shap": -0.010672178011062475,
+      "mean_abs_shap_eur_m": 0.4955526987095554,
+      "share_pct": 1.8749205121949324
+    },
+    {
+      "rank": 10,
+      "feature": "minutes_played",
+      "display_name_tr": "Lig Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.044184976894134725,
+      "mean_signed_shap": -0.003971104604895265,
+      "mean_abs_shap_eur_m": 0.4273806499972377,
+      "share_pct": 1.8708149921640376
+    },
+    {
+      "rank": 11,
+      "feature": "prev_season_minutes",
+      "display_name_tr": "Önceki Sezon Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.04300595435161338,
+      "mean_signed_shap": -0.0007825498881099983,
+      "mean_abs_shap_eur_m": 0.3681174601998041,
+      "share_pct": 1.8208945621062573
+    },
+    {
+      "rank": 12,
+      "feature": "league_id",
+      "display_name_tr": "Lig",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.041294284912818266,
+      "mean_signed_shap": -0.001539037039067184,
+      "mean_abs_shap_eur_m": 0.38646010001241293,
+      "share_pct": 1.7484215843473399
+    },
+    {
+      "rank": 13,
+      "feature": "minutes_availability_share",
+      "display_name_tr": "Takım Dakika Payı",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.0408074236085252,
+      "mean_signed_shap": -0.003696276954723007,
+      "mean_abs_shap_eur_m": 0.3858396574352689,
+      "share_pct": 1.7278076225168673
+    },
+    {
+      "rank": 14,
+      "feature": "uefa_5yr_normalized",
+      "display_name_tr": "UEFA 5-Yıllık Lig Katsayısı",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.03812198430308709,
+      "mean_signed_shap": -0.0005978332036766049,
+      "mean_abs_shap_eur_m": 0.3746933004784067,
+      "share_pct": 1.614104720166202
+    },
+    {
+      "rank": 15,
+      "feature": "starts_proxy_count",
+      "display_name_tr": "Starts Proxy Count",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.03696666164698942,
+      "mean_signed_shap": -0.004266362960754302,
+      "mean_abs_shap_eur_m": 0.35466706629160016,
+      "share_pct": 1.5651877556741098
+    },
+    {
+      "rank": 16,
+      "feature": "nationality",
+      "display_name_tr": "Uyruk",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.03366404907705743,
+      "mean_signed_shap": 0.001605165354336518,
+      "mean_abs_shap_eur_m": 0.2821099558597149,
+      "share_pct": 1.4253534150578013
+    },
+    {
+      "rank": 17,
+      "feature": "team_goals_against_per90",
+      "display_name_tr": "Sahadayken Yenilen Gol / 90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.03286862331974625,
+      "mean_signed_shap": -0.00633510616053972,
+      "mean_abs_shap_eur_m": 0.3124949216579135,
+      "share_pct": 1.391674673174636
+    },
+    {
+      "rank": 18,
+      "feature": "log_minutes_played",
+      "display_name_tr": "Log(Lig Dakikası)",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.031324427201612125,
+      "mean_signed_shap": -0.0026735924390308167,
+      "mean_abs_shap_eur_m": 0.3035850674389393,
+      "share_pct": 1.326292603255973
+    },
+    {
+      "rank": 19,
+      "feature": "goals_per90",
+      "display_name_tr": "Gol / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.030517741088344087,
+      "mean_signed_shap": -0.002211395195109566,
+      "mean_abs_shap_eur_m": 0.2779858630775577,
+      "share_pct": 1.2921370920221826
+    },
+    {
+      "rank": 20,
+      "feature": "euro_cup_minutes",
+      "display_name_tr": "Avrupa Kupası Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.029242335523189344,
+      "mean_signed_shap": 0.0005153369619703827,
+      "mean_abs_shap_eur_m": 0.34381566776870304,
+      "share_pct": 1.2381357544612779
+    },
+    {
+      "rank": 21,
+      "feature": "goal_contrib_per90",
+      "display_name_tr": "Gol+Asist / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.02821537618653741,
+      "mean_signed_shap": -0.004356669135616232,
+      "mean_abs_shap_eur_m": 0.30038916359811385,
+      "share_pct": 1.194653759937336
+    },
+    {
+      "rank": 22,
+      "feature": "club_season_points_per_game",
+      "display_name_tr": "Kulüp Maç Başı Puan",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.027740193788982393,
+      "mean_signed_shap": -0.000566987938198775,
+      "mean_abs_shap_eur_m": 0.2789748390940278,
+      "share_pct": 1.1745342891161032
+    },
+    {
+      "rank": 23,
+      "feature": "composure",
+      "display_name_tr": "Soğukkanlılık (FC25)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.027732354308444285,
+      "mean_signed_shap": 0.011379365333429117,
+      "mean_abs_shap_eur_m": 0.2757607389352059,
+      "share_pct": 1.1742023614168626
+    },
+    {
+      "rank": 24,
+      "feature": "avg_min_per_app",
+      "display_name_tr": "Avg Min Per App",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.027714335867590558,
+      "mean_signed_shap": -0.00800578849096189,
+      "mean_abs_shap_eur_m": 0.2689671497366163,
+      "share_pct": 1.1734394512230804
+    },
+    {
+      "rank": 25,
+      "feature": "is_u23",
+      "display_name_tr": "23 Yaş Altı (U23)",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.024638505950035944,
+      "mean_signed_shap": 0.004001399052759413,
+      "mean_abs_shap_eur_m": 0.25906532493028017,
+      "share_pct": 1.0432072065192997
+    }
+  ],
+  "FWD": [
+    {
+      "rank": 1,
+      "feature": "age_at_snapshot",
+      "display_name_tr": "Yaş",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.29059013463555255,
+      "mean_signed_shap": 0.04715942186171861,
+      "mean_abs_shap_eur_m": 2.8608348545273055,
+      "share_pct": 11.795573903442163
+    },
+    {
+      "rank": 2,
+      "feature": "club_loo_avg_ovr",
+      "display_name_tr": "Kulüp Takım Kalitesi (LOO OVR)",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.2654821869027625,
+      "mean_signed_shap": -0.0007710161407886907,
+      "mean_abs_shap_eur_m": 3.013168742354729,
+      "share_pct": 10.77639734599528
+    },
+    {
+      "rank": 3,
+      "feature": "ovr",
+      "display_name_tr": "Genel Yetenek (FC25 OVR)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.16336681658804636,
+      "mean_signed_shap": 0.007981956238112,
+      "mean_abs_shap_eur_m": 1.9094810234861646,
+      "share_pct": 6.631351614366265
+    },
+    {
+      "rank": 4,
+      "feature": "age_from_pos_peak",
+      "display_name_tr": "Mevki Zirve Yaş Farkı",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.14752356743352132,
+      "mean_signed_shap": -0.03379058453047713,
+      "mean_abs_shap_eur_m": 1.3770274134790894,
+      "share_pct": 5.988245761831987
+    },
+    {
+      "rank": 5,
+      "feature": "goals",
+      "display_name_tr": "Lig Golü",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.09405150877978793,
+      "mean_signed_shap": 0.0763391733895376,
+      "mean_abs_shap_eur_m": 1.2495037689427377,
+      "share_pct": 3.817719152556868
+    },
+    {
+      "rank": 6,
+      "feature": "is_past_resale_cliff",
+      "display_name_tr": "Yeniden Satış Eşiği Üstü",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.0708184667205083,
+      "mean_signed_shap": -0.0042797132846368905,
+      "mean_abs_shap_eur_m": 0.6974006547126333,
+      "share_pct": 2.874648373654781
+    },
+    {
+      "rank": 7,
+      "feature": "goal_contrib_per90",
+      "display_name_tr": "Gol+Asist / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.058840412897191816,
+      "mean_signed_shap": 0.051350461338914306,
+      "mean_abs_shap_eur_m": 0.7730404227750175,
+      "share_pct": 2.3884377207379646
+    },
+    {
+      "rank": 8,
+      "feature": "goals_per90",
+      "display_name_tr": "Gol / 90 dk",
+      "economic_block": "attacking_production",
+      "economic_block_tr": "Saha İçi Hücum/Üretim",
+      "mean_abs_shap": 0.05308048436254612,
+      "mean_signed_shap": 0.04765920525152328,
+      "mean_abs_shap_eur_m": 0.5940300937488548,
+      "share_pct": 2.15463190763227
+    },
+    {
+      "rank": 9,
+      "feature": "composite_league_strength",
+      "display_name_tr": "Lig Rekabet Gücü",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.052703804282164174,
+      "mean_signed_shap": -0.003350793841354439,
+      "mean_abs_shap_eur_m": 0.5251656704029504,
+      "share_pct": 2.139341788675987
+    },
+    {
+      "rank": 10,
+      "feature": "on_pitch_goal_diff_per90",
+      "display_name_tr": "On Pitch Goal Diff Per90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.051150871937823486,
+      "mean_signed_shap": -0.0009989836826642257,
+      "mean_abs_shap_eur_m": 0.5189851620431637,
+      "share_pct": 2.0763054840963786
+    },
+    {
+      "rank": 11,
+      "feature": "club_season_goal_diff_per_game",
+      "display_name_tr": "Kulüp Averaj / Maç",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.047820743594298616,
+      "mean_signed_shap": 0.002981003126410708,
+      "mean_abs_shap_eur_m": 0.5423412531886915,
+      "share_pct": 1.9411296116144734
+    },
+    {
+      "rank": 12,
+      "feature": "minutes_played",
+      "display_name_tr": "Lig Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.04440290967245192,
+      "mean_signed_shap": -0.010121970423757624,
+      "mean_abs_shap_eur_m": 0.45766025171533525,
+      "share_pct": 1.8023936126604956
+    },
+    {
+      "rank": 13,
+      "feature": "prev_season_minutes",
+      "display_name_tr": "Önceki Sezon Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.041757633318738135,
+      "mean_signed_shap": -0.003868134483212569,
+      "mean_abs_shap_eur_m": 0.38749287591458764,
+      "share_pct": 1.6950171087595907
+    },
+    {
+      "rank": 14,
+      "feature": "league_id",
+      "display_name_tr": "Lig",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.04070793598667951,
+      "mean_signed_shap": -0.004939548682996968,
+      "mean_abs_shap_eur_m": 0.39894779534196606,
+      "share_pct": 1.652408014434787
+    },
+    {
+      "rank": 15,
+      "feature": "minutes_availability_share",
+      "display_name_tr": "Takım Dakika Payı",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.040631479179392894,
+      "mean_signed_shap": -0.00945265837191461,
+      "mean_abs_shap_eur_m": 0.41053030854970557,
+      "share_pct": 1.6493044957213883
+    },
+    {
+      "rank": 16,
+      "feature": "uefa_5yr_normalized",
+      "display_name_tr": "UEFA 5-Yıllık Lig Katsayısı",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.03761901496598683,
+      "mean_signed_shap": -0.002051418042783519,
+      "mean_abs_shap_eur_m": 0.3927440176182423,
+      "share_pct": 1.5270231790990223
+    },
+    {
+      "rank": 17,
+      "feature": "starts_proxy_count",
+      "display_name_tr": "Starts Proxy Count",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.03577782217772326,
+      "mean_signed_shap": -0.007126708961791898,
+      "mean_abs_shap_eur_m": 0.3820968715502866,
+      "share_pct": 1.4522858669336058
+    },
+    {
+      "rank": 18,
+      "feature": "nationality",
+      "display_name_tr": "Uyruk",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.03464936318927554,
+      "mean_signed_shap": 0.006072014487651409,
+      "mean_abs_shap_eur_m": 0.310162470001958,
+      "share_pct": 1.4064796959432089
+    },
+    {
+      "rank": 19,
+      "feature": "team_goals_against_per90",
+      "display_name_tr": "Sahadayken Yenilen Gol / 90",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.03407232949852444,
+      "mean_signed_shap": -0.013562295352458472,
+      "mean_abs_shap_eur_m": 0.33480947390150906,
+      "share_pct": 1.3830568651834276
+    },
+    {
+      "rank": 20,
+      "feature": "avg_min_per_app",
+      "display_name_tr": "Avg Min Per App",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.03248930182471991,
+      "mean_signed_shap": -0.018385569292114025,
+      "mean_abs_shap_eur_m": 0.3242323731197645,
+      "share_pct": 1.3187989372913669
+    },
+    {
+      "rank": 21,
+      "feature": "log_minutes_played",
+      "display_name_tr": "Log(Lig Dakikası)",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.030890852348876417,
+      "mean_signed_shap": -0.007504576512865657,
+      "mean_abs_shap_eur_m": 0.3190380065271872,
+      "share_pct": 1.2539150108398476
+    },
+    {
+      "rank": 22,
+      "feature": "euro_cup_minutes",
+      "display_name_tr": "Avrupa Kupası Dakikası",
+      "economic_block": "contract_playing_time",
+      "economic_block_tr": "Sözleşme & Süre",
+      "mean_abs_shap": 0.02879390465321921,
+      "mean_signed_shap": -0.00016519082926358015,
+      "mean_abs_shap_eur_m": 0.38225231176278873,
+      "share_pct": 1.168796149021642
+    },
+    {
+      "rank": 23,
+      "feature": "club_season_points_per_game",
+      "display_name_tr": "Kulüp Maç Başı Puan",
+      "economic_block": "league_club_context",
+      "economic_block_tr": "Lig & Rekabet Seviyesi",
+      "mean_abs_shap": 0.027987208056998853,
+      "mean_signed_shap": 0.0007107262848779817,
+      "mean_abs_shap_eur_m": 0.313872485356104,
+      "share_pct": 1.1360508896882295
+    },
+    {
+      "rank": 24,
+      "feature": "composure",
+      "display_name_tr": "Soğukkanlılık (FC25)",
+      "economic_block": "scouting_fc25",
+      "economic_block_tr": "Gözlemci Yetenek (FC25)",
+      "mean_abs_shap": 0.026973954313580798,
+      "mean_signed_shap": 0.0036338354448004376,
+      "mean_abs_shap_eur_m": 0.2899235977797381,
+      "share_pct": 1.0949211058832262
+    },
+    {
+      "rank": 25,
+      "feature": "age_from_pos_peak_sq",
+      "display_name_tr": "Mevki Zirve Yaş Farkı²",
+      "economic_block": "age_demographics",
+      "economic_block_tr": "Yaş & Demografi",
+      "mean_abs_shap": 0.02567335626679772,
+      "mean_signed_shap": -0.0028275164967753,
+      "mean_abs_shap_eur_m": 0.21071657158123486,
+      "share_pct": 1.0421275022781251
+    }
+  ],
+  "kruskal_wallis_blocks_across_positions": [
+    {
+      "block_key": "age_demographics",
+      "block_name_tr": "Yaş & Demografi",
+      "kruskal_H": 9.686808412415303,
+      "p_value": 0.021424869042931595
+    },
+    {
+      "block_key": "league_club_context",
+      "block_name_tr": "Lig & Rekabet Seviyesi",
+      "kruskal_H": 1.5397221671182706,
+      "p_value": 0.6731332811852935
+    },
+    {
+      "block_key": "attacking_production",
+      "block_name_tr": "Saha İçi Hücum/Üretim",
+      "kruskal_H": 341.00782237255044,
+      "p_value": 1.3203299277200057e-73
+    },
+    {
+      "block_key": "progression_defense",
+      "block_name_tr": "Oyun Kurulumu & Savunma",
+      "kruskal_H": 29.44296028096869,
+      "p_value": 1.807325578453511e-06
+    },
+    {
+      "block_key": "scouting_fc25",
+      "block_name_tr": "Gözlemci Yetenek (FC25)",
+      "kruskal_H": 0.749688099083869,
+      "p_value": 0.86145914073114
+    },
+    {
+      "block_key": "contract_playing_time",
+      "block_name_tr": "Sözleşme & Süre",
+      "kruskal_H": 23.68504464529633,
+      "p_value": 2.9062301683766104e-05
+    }
+  ],
+  "cross_position_importance_spearman": {
+    "GK_vs_DEF": 0.9100210584142098,
+    "GK_vs_MID": 0.9010197308185315,
+    "GK_vs_FWD": 0.9058036531770737,
+    "DEF_vs_MID": 0.989287676249771,
+    "DEF_vs_FWD": 0.9780031129829702,
+    "MID_vs_FWD": 0.9796969419520235
+  }
+}

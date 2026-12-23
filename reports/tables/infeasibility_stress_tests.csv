@@ -1,0 +1,5 @@
+stress_case,status,strict_feasible,selected_count,n_violations,violated_constraints,parity_passed,parity_abs_diff,diagnostics_tr
+Stress_01_UltraLowBudget_3M,OPTIMAL_WITH_SLACK,False,11,2,"budget, min_avg_perf",True,5.684341886080802e-14,"Bütçe kısıtı €0.34M aşıldı (Limit: €3.0M, Gereken: €3.35M). Bütçeyi en az €3.3M'ye yükseltmeniz önerilir. | Minimum performans tabanı -22.22 puan altında kaldı (Taban: 55.0, Gerçekleşen: 32.78)."
+Stress_02_ImpossibleAge_19yr,OPTIMAL_WITH_SLACK,False,11,2,"max_avg_age, min_avg_perf",True,0.0,"Yaş ortalaması sınırı +1.22 yıl aşıldı (Limit: 19.0, Gerçekleşen: 20.22). | Minimum performans tabanı -0.01 puan altında kaldı (Taban: 55.0, Gerçekleşen: 54.99)."
+Stress_03_ImpossiblePerf_98_5,OPTIMAL_WITH_SLACK,False,11,1,min_avg_perf,True,0.0,"Minimum performans tabanı -3.55 puan altında kaldı (Taban: 98.5, Gerçekleşen: 94.95)."
+Stress_04_ZeroForeign_Big5Only,OPTIMAL_WITH_SLACK,False,11,1,max_foreign,True,6.821210263296962e-13,"Yabancı oyuncu kontenjanı +11 oyuncu aşıldı (Limit: 0, Gerçekleşen: 11)."
