@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
 
@@ -11,6 +12,15 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import streamlit as st
+
+import app.tabs.tab_optimizer as _tab_optimizer_mod
+import app.tabs.tab_scouting as _tab_scouting_mod
+
+_EXPECTED_UI_REV = "2026-12-23-r2"
+if getattr(_tab_optimizer_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+    _tab_optimizer_mod = importlib.reload(_tab_optimizer_mod)
+if getattr(_tab_scouting_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+    _tab_scouting_mod = importlib.reload(_tab_scouting_mod)
 
 from app.data_loader import (
     LEAGUE_LABELS_TR,
@@ -26,11 +36,12 @@ from app.data_loader import (
 from app.styles import inject_global_css
 from app.tabs.tab_methodology import render_tab_methodology
 from app.tabs.tab_models_xai import render_tab_models_xai
-from app.tabs.tab_optimizer import render_tab_optimizer
-from app.tabs.tab_scouting import render_tab_scouting
 from app.tabs.tab_sensitivity import render_tab_sensitivity
 from src.optimization.schemas import SquadOptimizationRequest
 from src.optimization.tactical import get_club_archetypes, get_formation_blueprint, list_formations
+
+render_tab_optimizer = _tab_optimizer_mod.render_tab_optimizer
+render_tab_scouting = _tab_scouting_mod.render_tab_scouting
 
 
 def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
@@ -209,8 +220,10 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
                 }
                 inc_sel = st.multiselect("Kadroya Zorunlu Dahil Et (x_i = 1)", options=list(p_choices.keys()), max_selections=5)
                 exc_sel = st.multiselect("Havuzdan Hariç Tut (x_i = 0)", options=list(p_choices.keys()), max_selections=10)
-                include_ids = [p_choices[k] for k in inc_sel]
-                exclude_ids = [p_choices[k] for k in exc_sel if p_choices[k] not in include_ids]
+                include_ids = [p_choices[k] for k in inc_sel if k in p_choices]
+                exclude_ids = [
+                    p_choices[k] for k in exc_sel if k in p_choices and p_choices[k] not in include_ids
+                ]
 
             solver_choice = st.selectbox(
                 "0-1 ILP Çözücü Motoru",
@@ -260,6 +273,7 @@ def main() -> None:
         initial_sidebar_state="expanded",
     )
     inject_global_css()
+    st.session_state.pop("optimizer_inspected_player_idx", None)
 
     # Load primary artifacts cleanly (gracefully warns if Stage 2 is still running)
     scored_900 = load_scored_players("900min")
