@@ -14,24 +14,37 @@ if str(PROJECT_ROOT) not in sys.path:
 import streamlit as st
 
 import app.charts as _charts_mod
+import app.data_loader as _data_loader_mod
 import app.pitch_viz as _pitch_viz_mod
 import app.styles as _styles_mod
 import app.tabs.tab_optimizer as _tab_optimizer_mod
 import app.tabs.tab_scouting as _tab_scouting_mod
 import app.tabs.tab_squad_builder as _tab_squad_builder_mod
+import src.optimization.engine as _opt_engine_mod
+import src.optimization.schemas as _opt_schemas_mod
 
 _EXPECTED_UI_REV = "2026-12-23-r3"
+_EXPECTED_OPT_REV = "2026-12-24-r5"
+_opt_reloaded = False
+if getattr(_opt_schemas_mod, "_OPT_REV", None) != _EXPECTED_OPT_REV:
+    _opt_schemas_mod = importlib.reload(_opt_schemas_mod)
+    _opt_reloaded = True
+if getattr(_opt_engine_mod, "_OPT_REV", None) != _EXPECTED_OPT_REV or _opt_reloaded:
+    _opt_engine_mod = importlib.reload(_opt_engine_mod)
+    _data_loader_mod = importlib.reload(_data_loader_mod)
+    st.cache_resource.clear()
+    _opt_reloaded = True
 if getattr(_styles_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
     _styles_mod = importlib.reload(_styles_mod)
 if getattr(_pitch_viz_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
     _pitch_viz_mod = importlib.reload(_pitch_viz_mod)
 if getattr(_charts_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
     _charts_mod = importlib.reload(_charts_mod)
-if getattr(_tab_optimizer_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+if getattr(_tab_optimizer_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _opt_reloaded:
     _tab_optimizer_mod = importlib.reload(_tab_optimizer_mod)
 if getattr(_tab_scouting_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
     _tab_scouting_mod = importlib.reload(_tab_scouting_mod)
-if getattr(_tab_squad_builder_mod, "_UI_REV", None) != "2026-12-23-r4":
+if getattr(_tab_squad_builder_mod, "_UI_REV", None) != "2026-12-23-r4" or _opt_reloaded:
     _tab_squad_builder_mod = importlib.reload(_tab_squad_builder_mod)
 
 from app.data_loader import (
@@ -48,9 +61,9 @@ from app.data_loader import (
 from app.tabs.tab_methodology import render_tab_methodology
 from app.tabs.tab_models_xai import render_tab_models_xai
 from app.tabs.tab_sensitivity import render_tab_sensitivity
-from src.optimization.schemas import SquadOptimizationRequest
 from src.optimization.tactical import get_club_archetypes, get_formation_blueprint, list_formations
 
+SquadOptimizationRequest = _opt_schemas_mod.SquadOptimizationRequest
 inject_global_css = _styles_mod.inject_global_css
 render_tab_optimizer = _tab_optimizer_mod.render_tab_optimizer
 render_tab_scouting = _tab_scouting_mod.render_tab_scouting
@@ -120,7 +133,7 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
         elif selected_arch != "custom_manual" and bp.squad_size <= 5:
             def_budget = float(archetypes[selected_arch]["budget_transfer_pack_eur_m"])
         elif selected_arch == "custom_manual" and bp.squad_size == 25:
-            def_budget = 150.0
+            def_budget = 185.0
         elif selected_arch == "custom_manual" and bp.squad_size <= 5:
             def_budget = 25.0
 
@@ -170,21 +183,57 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
             w1_perf = st.slider("w₁ Performans Ağırlığı (w₂ = 1 − w₁)", 0.0, 1.0, def_w1, 0.05)
             w2_anomaly = round(1.0 - w1_perf, 4)
 
-        st.markdown("##### ⚙️ Sportif & TFF Kısıtları")
+        st.markdown("##### ⚙️ Sportif, Kalite & TFF Kısıtları")
         max_avg_age = st.slider("Maksimum Yaş Ortalaması (Ā_max)", 20.0, 32.0, def_age, 0.5)
         min_avg_perf = st.slider("Minimum Performans Tabanı (Q_min)", 40.0, 88.0, 62.0, 1.0)
+        is_tight_arch = selected_arch == "anadolu_kulubu"
         min_player_perf = st.slider(
             "Bireysel Min. Oyuncu Performansı (Barbell Koruması)",
             min_value=0.0,
-            max_value=65.0,
-            value=0.0,
+            max_value=75.0,
+            value=40.0 if is_tight_arch else 50.0,
             step=5.0,
             help=(
                 "Her bir seçilen oyuncu için bireysel minimum perf_score_0_100 tabanı. "
-                "45–50 bandına çekildiğinde kadro bütçesini dengelemek için tek slota düşük performanslı "
-                "dolgu oyuncu seçilmesini (barbell etkisi) tamamen engeller; 0 = devre dışı."
+                "Varsayılan 50 puan, bütçe açmak için düşük performanslı dolgu oyuncu seçilmesini "
+                "(barbell etkisi) engeller; 0 = devre dışı."
             ),
         )
+        min_mv_m = st.slider(
+            "Min. Oyuncu Piyasa Değeri (€M)",
+            min_value=0.0,
+            max_value=15.0,
+            value=0.0 if is_tight_arch else 1.0,
+            step=0.5,
+            format="€%.1fM",
+            help=(
+                "€50K–€800K bandındaki mikro değerli oyuncuların yüksek yüzdesel log-anomaliyle "
+                "ilk 11'e dolgu olarak girmesini önler; 0 = tüm piyasa değerleri."
+            ),
+        )
+        club_tier_opts = ["top_half", "no_relegation", "european_tier", "title_tier", "all"]
+        club_tier_labels = {
+            "top_half": "Ligin Üst Yarısı (İlk %50 · Önerilen)",
+            "no_relegation": "Küme Düşme Hattı Hariç (İlk %75)",
+            "european_tier": "Avrupa Kupaları Bandı (İlk %35)",
+            "title_tier": "Şampiyonluk Yarışı (İlk %20)",
+            "all": "Tüm Kulüpler (Alt Sıra Dâhil)",
+        }
+        club_tier_thresholds = {
+            "top_half": 0.50,
+            "no_relegation": 0.25,
+            "european_tier": 0.65,
+            "title_tier": 0.80,
+            "all": None,
+        }
+        club_tier = st.selectbox(
+            "Kulüp Lig Seviyesi Filtresi",
+            options=club_tier_opts,
+            index=1 if is_tight_arch else 0,
+            format_func=lambda k: club_tier_labels[k],
+            help="Küme düşme hattı veya alt sıra takımlarından gelen aşırı ucuz sapmaları filtreler.",
+        )
+        min_club_rank_pct = club_tier_thresholds[club_tier]
 
         preset_opts = [
             "TFF_2025_26_12_PLUS_2",
@@ -269,6 +318,8 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
         leagues=leagues if leagues else None,
         min_minutes=900 if cohort == "900min" else 500,
         max_contract_months=12.0 if bosman_only else None,
+        min_player_market_value_eur=min_mv_m * 1_000_000.0 if min_mv_m > 0.0 else None,
+        min_club_rank_pct=min_club_rank_pct,
         include_player_ids=include_ids,
         exclude_player_ids=exclude_ids,
         min_anomaly_only=min_anom_only,

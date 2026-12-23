@@ -171,6 +171,10 @@ def test_streamlit_apptest_full_5_tabs_and_slack_banner() -> None:
     assert opt_res.status == "OPTIMAL"
     assert len(opt_res.selected_players) == 11
     assert opt_res.parity_report is not None and opt_res.parity_report.parity_passed
+    # Verify default Barbell + min market value + top-half club quality filters are enforced
+    assert all(p.perf_score_0_100 >= 50.0 for p in opt_res.selected_players)
+    assert all(p.market_value_eur >= 1_000_000.0 for p in opt_res.selected_players)
+    assert all(p.club_name not in {"Adana Demirspor", "Girona FC", "Getafe CF", "Southampton FC"} for p in opt_res.selected_players)
 
     # Interactive stress test: set ultra-tight infeasible constraints (Budget=€5M, Age<=20.5, Perf>=85)
     # Slider indices in sidebar: 0=budget_m, 1=w1_perf, 2=max_avg_age, 3=min_avg_perf

@@ -6,6 +6,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+_OPT_REV = "2026-12-24-r5"
+
 CostMode = Literal["transfer_only", "transfer_plus_wage"]
 ObjectiveMode = Literal["composite", "pure_anomaly"]
 PerfMetricMode = Literal["position_calibrated", "baseline_xg_xa"]
@@ -99,6 +101,17 @@ class SquadOptimizationRequest(BaseModel):
     )
     max_player_cost_eur: float | None = Field(
         default=None, gt=0.0, description="Optional per-player cost cap"
+    )
+    min_player_market_value_eur: float | None = Field(
+        default=None,
+        ge=0.0,
+        description="Optional minimum Transfermarkt market value floor (filters micro-value percentage outliers)",
+    )
+    min_club_rank_pct: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description="Optional minimum club league standing percentile (0=bottom/relegated, 1=champion)",
     )
     include_player_ids: list[int] = Field(default_factory=list)
     exclude_player_ids: list[int] = Field(default_factory=list)

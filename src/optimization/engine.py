@@ -27,6 +27,7 @@ from src.optimization.tactical import (
 )
 
 PARITY_TOLERANCE: float = 1e-5
+_OPT_REV = "2026-12-24-r5"
 
 
 def _resolve_col(df: pd.DataFrame, candidates: tuple[str, ...], default: Any = None) -> pd.Series:
@@ -137,6 +138,13 @@ class SquadOptimizer:
             mask &= df["minutes_played"] >= req.min_minutes
         if req.min_player_perf > 0.0:
             mask &= df["perf_score_0_100"] >= req.min_player_perf
+        min_mv = getattr(req, "min_player_market_value_eur", None)
+        if min_mv is not None and min_mv > 0.0:
+            mask &= df["market_value_eur"] >= min_mv
+        min_rank = getattr(req, "min_club_rank_pct", None)
+        if min_rank is not None and min_rank > 0.0 and "club_league_rank_pct" in df.columns:
+            rank_s = pd.to_numeric(df["club_league_rank_pct"], errors="coerce")
+            mask &= rank_s.notna() & (rank_s >= min_rank)
         if req.max_contract_months is not None and "contract_months_remaining" in df.columns:
             cm = pd.to_numeric(df["contract_months_remaining"], errors="coerce")
             mask &= cm.notna() & (cm <= req.max_contract_months)
