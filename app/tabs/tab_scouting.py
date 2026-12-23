@@ -219,6 +219,8 @@ def render_tab_scouting(
         index=list(names_map.keys()).index(default_label),
         key="scout_player_search",
     )
+    if chosen_lbl not in names_map:
+        chosen_lbl = default_label
     chosen_pid = names_map[chosen_lbl]
     p_row = search_pool[search_pool["player_id"] == chosen_pid].iloc[0]
 
@@ -233,13 +235,23 @@ def render_tab_scouting(
     with sc2:
         loc_shap = extract_player_local_shap(shap_pool, chosen_pid, top_n=10)
         if loc_shap is not None:
+            ci_lo = (
+                float(p_row["fair_value_ci90_low"])
+                if "fair_value_ci90_low" in p_row.index and pd.notna(p_row["fair_value_ci90_low"])
+                else None
+            )
+            ci_hi = (
+                float(p_row["fair_value_ci90_high"])
+                if "fair_value_ci90_high" in p_row.index and pd.notna(p_row["fair_value_ci90_high"])
+                else None
+            )
             st.plotly_chart(
                 build_local_shap_chart(
                     local_shap=loc_shap,
                     player_name=str(p_row["player_name"]),
                     actual_mv_eur=float(p_row["market_value_eur"]),
-                    ci_low_eur=float(p_row["fair_value_ci90_low"]) if "fair_value_ci90_low" in p_row.index else None,
-                    ci_high_eur=float(p_row["fair_value_ci90_high"]) if "fair_value_ci90_high" in p_row.index else None,
+                    ci_low_eur=ci_lo,
+                    ci_high_eur=ci_hi,
                 ),
                 width="stretch",
                 config={"displayModeBar": False},

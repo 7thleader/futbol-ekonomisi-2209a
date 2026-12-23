@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -139,18 +140,26 @@ def render_tab_optimizer(
     ]
     pid_list = [p.player_id for p in result.selected_players]
 
+    if not slot_options:
+        st.info("Bu kısıtlarla görüntülenecek seçili oyuncu bulunamadı.")
+        return
+
+    squad_sig = hashlib.md5("\n".join(slot_options).encode("utf-8")).hexdigest()[:12]
+    prev_pid = st.session_state.get("optimizer_last_inspected_pid")
+    default_idx = pid_list.index(prev_pid) if prev_pid in pid_list else 0
+
     with col_inspect:
         st.markdown("#### 🔍 Oyuncu Derin Analizi (Radar & Yerel SHAP)")
-        if st.session_state.get("optimizer_inspected_player_idx", 0) >= len(slot_options):
-            st.session_state["optimizer_inspected_player_idx"] = 0
-        sel_idx = st.selectbox(
+        sel_label = st.selectbox(
             "Sahadan veya kadrodan bir oyuncu seçin:",
-            options=list(range(len(slot_options))),
-            format_func=lambda idx: slot_options[idx],
-            key="optimizer_inspected_player_idx",
+            options=slot_options,
+            index=default_idx,
+            key=f"optimizer_inspected_player_{squad_sig}",
         )
+        sel_idx = slot_options.index(sel_label) if sel_label in slot_options else default_idx
         inspected_slot = result.selected_players[sel_idx]
         inspected_pid = pid_list[sel_idx]
+        st.session_state["optimizer_last_inspected_pid"] = inspected_pid
 
         # Pull full player row from scored_df
         p_rows = scored_df[scored_df["player_id"] == inspected_pid]

@@ -194,3 +194,23 @@ def test_streamlit_apptest_full_5_tabs_and_slack_banner() -> None:
     res25 = at.session_state["last_opt_result"]
     assert res25.status == "OPTIMAL"
     assert len(res25.selected_players) == 25
+
+    # Regression test: toggle cost_mode, budget, objective_mode, and shrink squad 25 -> 3 -> 11
+    # (Verifies Streamlit 1.50+ SelectboxSerde never throws TypeError when slot_options labels change)
+    at.sidebar.radio[1].set_value("transfer_only")
+    at.sidebar.slider[0].set_value(95.0)
+    at.run()
+    assert len(at.exception) == 0, f"Uncaught exception after cost_mode/budget change: {at.exception}"
+
+    at.sidebar.selectbox[1].set_value("transfer-pack-3")
+    at.sidebar.radio[1].set_value("transfer_plus_wage")
+    at.sidebar.selectbox[2].set_value("pure_anomaly")
+    at.run()
+    assert len(at.exception) == 0, f"Uncaught exception shrinking to transfer-pack-3 + pure_anomaly: {at.exception}"
+    assert len(at.session_state["last_opt_result"].selected_players) == 3
+
+    at.sidebar.selectbox[1].set_value("4-3-3")
+    at.sidebar.selectbox[2].set_value("composite_calibrated")
+    at.run()
+    assert len(at.exception) == 0, f"Uncaught exception returning to 4-3-3: {at.exception}"
+    assert len(at.session_state["last_opt_result"].selected_players) == 11
