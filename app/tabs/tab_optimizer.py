@@ -14,7 +14,7 @@ from app.pitch_viz import render_tactical_pitch
 from app.styles import fmt_eur_m, fmt_pct, render_kpi_cards
 from src.optimization.schemas import SquadOptimizationRequest, SquadOptimizationResult
 
-_UI_REV = "2026-12-23-r2"
+_UI_REV = "2026-12-23-r3"
 
 
 def render_tab_optimizer(

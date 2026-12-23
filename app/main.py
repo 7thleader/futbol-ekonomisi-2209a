@@ -13,14 +13,26 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import streamlit as st
 
+import app.charts as _charts_mod
+import app.pitch_viz as _pitch_viz_mod
+import app.styles as _styles_mod
 import app.tabs.tab_optimizer as _tab_optimizer_mod
 import app.tabs.tab_scouting as _tab_scouting_mod
+import app.tabs.tab_squad_builder as _tab_squad_builder_mod
 
-_EXPECTED_UI_REV = "2026-12-23-r2"
+_EXPECTED_UI_REV = "2026-12-23-r3"
+if getattr(_styles_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+    _styles_mod = importlib.reload(_styles_mod)
+if getattr(_pitch_viz_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+    _pitch_viz_mod = importlib.reload(_pitch_viz_mod)
+if getattr(_charts_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+    _charts_mod = importlib.reload(_charts_mod)
 if getattr(_tab_optimizer_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
     _tab_optimizer_mod = importlib.reload(_tab_optimizer_mod)
 if getattr(_tab_scouting_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
     _tab_scouting_mod = importlib.reload(_tab_scouting_mod)
+if getattr(_tab_squad_builder_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+    _tab_squad_builder_mod = importlib.reload(_tab_squad_builder_mod)
 
 from app.data_loader import (
     LEAGUE_LABELS_TR,
@@ -33,15 +45,16 @@ from app.data_loader import (
     load_scored_players,
     load_shap_matrix,
 )
-from app.styles import inject_global_css
 from app.tabs.tab_methodology import render_tab_methodology
 from app.tabs.tab_models_xai import render_tab_models_xai
 from app.tabs.tab_sensitivity import render_tab_sensitivity
 from src.optimization.schemas import SquadOptimizationRequest
 from src.optimization.tactical import get_club_archetypes, get_formation_blueprint, list_formations
 
+inject_global_css = _styles_mod.inject_global_css
 render_tab_optimizer = _tab_optimizer_mod.render_tab_optimizer
 render_tab_scouting = _tab_scouting_mod.render_tab_scouting
+render_tab_squad_builder = _tab_squad_builder_mod.render_tab_squad_builder
 
 
 def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
@@ -350,9 +363,10 @@ def main() -> None:
 
     opt_result = st.session_state["last_opt_result"]
 
-    tab1, tab2, tab3, tab4, tab5 = st.tabs(
+    tab1, tab_builder, tab2, tab3, tab4, tab5 = st.tabs(
         [
             "⚽ Optimum Kadro & Saha (Slayt 17)",
+            "🧩 Kendi Kadronu Kur & Puanla",
             "💎 Finansal Anomali & Vaka Analizi",
             "🧠 Model, SHAP XAI & Backtest",
             "📈 Duyarlılık, Pareto & TFF",
@@ -362,6 +376,16 @@ def main() -> None:
 
     with tab1:
         render_tab_optimizer(active_scored, active_shap, opt_result, req)
+    with tab_builder:
+        render_tab_squad_builder(
+            scored_900=scored_900 if scored_900 is not None else active_scored,
+            scored_500=scored_500,
+            shap_900=shap_900,
+            shap_500=shap_500,
+            opt_result=opt_result,
+            optimizer=optimizer,
+            base_req=req,
+        )
     with tab2:
         render_tab_scouting(
             scored_900=scored_900 if scored_900 is not None else active_scored,

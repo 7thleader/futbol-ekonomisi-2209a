@@ -21,6 +21,8 @@ from app.styles import (
     TEXT_SECONDARY,
 )
 
+_UI_REV = "2026-12-23-r3"
+
 
 def _apply_dark_layout(fig: go.Figure, height: int = 380, title: str | None = None) -> go.Figure:
     fig.update_layout(
@@ -603,4 +605,36 @@ def build_objective_ablation_chart(ablation_df: pd.DataFrame) -> go.Figure:
 
     _apply_dark_layout(fig, height=370, title="Amaç Fonksiyonu Ablasyonu: Mevkilere Göre Kalite Dengesi (0–100)")
     fig.update_layout(barmode="group", yaxis=dict(range=[0, 110], title="Ort. Kalibre Performans (0–100)"))
+    return fig
+
+
+def build_custom_squad_score_chart(eval_report: dict[str, Any]) -> go.Figure:
+    """Horizontal pillar breakdown chart for the Custom Squad Builder Overall Score (0-100)."""
+    pillars = eval_report.get("pillars", [])
+    if not pillars:
+        return go.Figure()
+
+    labels = [f"{p['label_tr']} (%{int(round(p['weight'] * 100))})" for p in reversed(pillars)]
+    scores = [float(p["score"]) for p in reversed(pillars)]
+    colors = [
+        ACCENT_EMERALD if s >= 72.0 else (ACCENT_GOLD if s >= 52.0 else ACCENT_CORAL)
+        for s in scores
+    ]
+
+    fig = go.Figure(
+        go.Bar(
+            x=scores,
+            y=labels,
+            orientation="h",
+            marker=dict(color=colors, line=dict(width=0)),
+            text=[f"{s:.1f} / 100" for s in scores],
+            textposition="outside",
+            textfont=dict(color=TEXT_PRIMARY, size=10.5),
+            hovertemplate="<b>%{y}</b><br>Puan: %{x:.1f} / 100<extra></extra>",
+        )
+    )
+    fig.add_vline(x=70.0, line_dash="dash", line_color=ACCENT_CYAN, line_width=1.2)
+    _apply_dark_layout(fig, height=285, title="Overall Kadro Skoru — 5 Boyutlu Kırılım (0–100)")
+    fig.update_xaxes(range=[0, 115], title="Puan (0–100)")
+    fig.update_layout(margin=dict(l=10, r=55, t=42, b=24))
     return fig

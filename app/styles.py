@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import streamlit as st
 
+_UI_REV = "2026-12-23-r3"
+
 # ---------------------------------------------------------------------------
 # Color Palette Tokens (Canva Slide 17 Executive Dark Slate + Emerald)
 # ---------------------------------------------------------------------------
@@ -205,6 +207,55 @@ def inject_global_css() -> None:
             border-radius: 12px;
             padding: 1rem 1.2rem;
             margin-bottom: 1rem;
+        }}
+
+        /* Custom Squad Builder Overall Scoreboard & Pitch Pad */
+        .overall-hero {{
+            background: linear-gradient(135deg, rgba(15,23,42,0.98) 0%, rgba(20,73,42,0.38) 100%);
+            border: 1px solid {BORDER_SUBTLE};
+            border-radius: 14px;
+            padding: 1.05rem 1.35rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }}
+        .overall-grade-box {{
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }}
+        .overall-score-circle {{
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #0B1120;
+            border: 3px solid {ACCENT_EMERALD};
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+        }}
+        .pitch-pad-header {{
+            background: linear-gradient(180deg, rgba(20,73,42,0.55) 0%, rgba(15,23,42,0.92) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 12px;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.55rem;
+            font-size: 0.85rem;
+            color: {TEXT_SECONDARY};
+        }}
+        .risk-alert-card {{
+            background: rgba(239, 68, 68, 0.10);
+            border: 1px solid rgba(239, 68, 68, 0.55);
+            border-left: 4px solid {ACCENT_CORAL};
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            margin: 0.7rem 0 1rem 0;
+            color: {TEXT_PRIMARY};
         }}
 
         /* Primary CTA Button */

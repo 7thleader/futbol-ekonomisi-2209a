@@ -20,7 +20,7 @@ from app.data_loader import (
 )
 from app.styles import fmt_eur_m, fmt_pct
 
-_UI_REV = "2026-12-23-r2"
+_UI_REV = "2026-12-23-r3"
 
 
 def render_tab_scouting(

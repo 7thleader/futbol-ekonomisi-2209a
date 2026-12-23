@@ -14,6 +14,7 @@ from app.charts import (
     build_4pos_shap_block_chart,
     build_anomaly_scatter_chart,
     build_case_study_trajectory_chart,
+    build_custom_squad_score_chart,
     build_local_shap_chart,
     build_modality_ablation_chart,
     build_model_benchmark_chart,
@@ -34,9 +35,11 @@ from app.data_loader import (
     load_scored_players,
     load_shap_matrix,
 )
-from app.pitch_viz import render_tactical_pitch
+from app.pitch_viz import render_custom_builder_pitch, render_tactical_pitch
+from app.tabs.tab_squad_builder import BUILDER_FORMATIONS, _build_preset_squad, evaluate_custom_squad
 from src.optimization.engine import SquadOptimizer
 from src.optimization.schemas import SquadOptimizationRequest
+from src.optimization.tactical import get_formation_blueprint
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -214,3 +217,71 @@ def test_streamlit_apptest_full_5_tabs_and_slack_banner() -> None:
     at.run()
     assert len(at.exception) == 0, f"Uncaught exception returning to 4-3-3: {at.exception}"
     assert len(at.session_state["last_opt_result"].selected_players) == 11
+
+
+def test_custom_squad_builder_scoring_pitch_and_ui() -> None:
+    """Verify Custom Squad Builder evaluator, '+' pitch renderer, score chart, presets & AppTest interactions."""
+    s500 = load_scored_players("500min")
+    assert s500 is not None and len(s500) == 2229
+
+    # 1. Empty squad pitch renders '+' markers cleanly
+    bp_default = get_formation_blueprint("4-2-3-1")
+    empty_ev = evaluate_custom_squad("4-2-3-1", {}, s500)
+    assert empty_ev["filled_count"] == 0 and empty_ev["overall_score"] == 0.0
+    fig_empty = render_custom_builder_pitch(bp_default, empty_ev["slot_evaluations"])
+    buf_e = io.BytesIO()
+    fig_empty.savefig(buf_e, format="png", dpi=120)
+    plt.close(fig_empty)
+    assert buf_e.tell() > 20_000
+
+    # 2. Partial squad with 1 Undervalued + 1 Overvalued + 1 Out-of-Position check
+    under_st = int(s500[(s500["position_group"] == "FWD") & (s500["anomaly_class"] == "Undervalued")].iloc[0]["player_id"])
+    over_gk = int(s500[(s500["position_group"] == "GK") & (s500["anomaly_class"] == "Overvalued")].iloc[0]["player_id"])
+    oop_cb_at_rw = int(s500[s500["canonical_sub_pos"] == "CB"].iloc[0]["player_id"])
+    part_ev = evaluate_custom_squad("4-2-3-1", {"ST": under_st, "GK": over_gk, "RW": oop_cb_at_rw}, s500)
+    assert part_ev["filled_count"] == 3
+    assert part_ev["counts"]["undervalued"] >= 1
+    assert part_ev["counts"]["overvalued"] >= 1
+    assert part_ev["counts"]["out_of_position"] == 1
+    assert len(part_ev["flagged_players"]) >= 2
+
+    # 3. Full 11/11 preset + pitch + pillar score chart across all 5 formations
+    for form in BUILDER_FORMATIONS:
+        preset = _build_preset_squad(form, s500, league_filter="TR1")
+        assert len(preset) == 11 and len(set(preset.values())) == 11
+        ev = evaluate_custom_squad(form, preset, s500)
+        assert ev["is_complete"] and 0.0 < ev["overall_score"] <= 100.0
+        assert len(ev["pillars"]) == 5
+        ch = build_custom_squad_score_chart(ev)
+        assert len(ch.data) == 1 and len(ch.to_json()) > 200
+        fig_f = render_custom_builder_pitch(
+            get_formation_blueprint(form),
+            ev["slot_evaluations"],
+            overall_score=ev["overall_score"],
+            grade=ev["grade"],
+        )
+        buf_f = io.BytesIO()
+        fig_f.savefig(buf_f, format="png", dpi=120)
+        plt.close(fig_f)
+        assert buf_f.tell() > 25_000
+
+    # 4. Headless AppTest interaction: load TR1 11 preset -> run AI duel -> load ILP 11 -> clear
+    at = AppTest.from_file(str(PROJECT_ROOT / "app" / "main.py"), default_timeout=90)
+    at.run()
+    assert len(at.exception) == 0
+
+    at.button(key="btn_load_tr1_preset").click().run()
+    assert len(at.exception) == 0, f"Exception loading TR1 preset: {at.exception}"
+    assert len(at.session_state["custom_squad_slots"]) == 11
+
+    at.button(key="btn_ai_duel_custom").click().run()
+    assert len(at.exception) == 0, f"Exception running AI duel: {at.exception}"
+    assert "custom_squad_ai_duel" in at.session_state
+
+    at.button(key="btn_load_ilp_preset").click().run()
+    assert len(at.exception) == 0, f"Exception loading ILP preset: {at.exception}"
+    assert len(at.session_state["custom_squad_slots"]) == 11
+
+    at.button(key="btn_clear_custom_squad").click().run()
+    assert len(at.exception) == 0, f"Exception clearing custom squad: {at.exception}"
+    assert len(at.session_state["custom_squad_slots"]) == 0
