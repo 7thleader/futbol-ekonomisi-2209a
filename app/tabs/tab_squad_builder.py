@@ -39,7 +39,7 @@ from src.optimization.tactical import (
     player_role_compatibility_score,
 )
 
-_UI_REV = "2026-12-23-r3"
+_UI_REV = "2026-12-23-r4"
 
 BUILDER_FORMATIONS: tuple[str, ...] = ("4-2-3-1", "4-3-3", "3-5-2", "4-4-2", "3-4-3")
 
@@ -653,49 +653,47 @@ def render_tab_squad_builder(
     assignments: dict[str, int] = dict(st.session_state.get("custom_squad_slots", {}))
     eval_rep = evaluate_custom_squad(formation, assignments, active_pool)
 
-    # 1. Overall Squad Score Hero Banner
+    # 1. Overall Squad Score Hero Banner (zero blank lines / zero 4-space indents so CommonMark never opens <pre>)
     score_val = eval_rep["overall_score"]
     grade = eval_rep["grade"]
     g_col = eval_rep["grade_color"]
     counts = eval_rep["counts"]
     totals = eval_rep["totals"]
-
-    st.markdown(
-        f"""
-        <div class="overall-hero">
-            <div class="overall-grade-box">
-                <div class="overall-score-circle" style="border-color:{g_col};">
-                    <div style="font-size:1.55rem;font-weight:900;color:{g_col};line-height:1.05;">{score_val:.0f}</div>
-                    <div style="font-size:0.68rem;color:#94A3B8;font-weight:700;">/ 100 · {grade}</div>
-                </div>
-                <div>
-                    <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:#94A3B8;font-weight:700;">
-                        OVERALL KADRO SKORU ({eval_rep['filled_count']}/{eval_rep['target_count']} MEVKİ)
-                    </div>
-                    <div style="font-size:1.18rem;font-weight:800;color:#F8FAFC;margin-top:0.15rem;">
-                        {eval_rep['verdict_tr']}
-                    </div>
-                    <div style="margin-top:0.35rem;">
-                        <span class="badge-emerald">🟢 {counts['undervalued']} Fırsat (Sağlıklı)</span> &nbsp;
-                        <span class="badge-gold">🟡 {counts['fair']} Adil Değer</span> &nbsp;
-                        <span class="badge-coral">🔴 {counts['overvalued']} Şişkin (Sıkıntılı)</span>
-                        {f' &nbsp; <span class="badge-coral">⚠ {counts["out_of_position"]} Mevki Dışı</span>' if counts['out_of_position'] else ''}
-                    </div>
-                </div>
-            </div>
-            <div style="text-align:right;">
-                <div style="font-size:0.75rem;color:#94A3B8;text-transform:uppercase;letter-spacing:0.05em;">Net Finansal Fırsat / Risk (∑ΔV)</div>
-                <div style="font-size:1.55rem;font-weight:900;color:{ACCENT_EMERALD if totals['delta_v_eur'] >= 0 else ACCENT_CORAL};">
-                    {fmt_eur_m(totals['delta_v_eur'], signed=True)}
-                </div>
-                <div style="font-size:0.78rem;color:#CBD5E1;">
-                    Piyasa ∑V: {fmt_eur_m(totals['market_value_eur'])} · Adil ∑V̂: {fmt_eur_m(totals['fair_value_eur'])}
-                </div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    oop_badge = (
+        f' &nbsp; <span class="badge-coral">⚠ {counts["out_of_position"]} Mevki Dışı</span>'
+        if counts["out_of_position"]
+        else ""
     )
+    dv_color = ACCENT_EMERALD if totals["delta_v_eur"] >= 0 else ACCENT_CORAL
+
+    hero_html = (
+        '<div class="overall-hero">'
+        '<div class="overall-grade-box">'
+        f'<div class="overall-score-circle" style="border-color:{g_col};">'
+        f'<div style="font-size:1.55rem;font-weight:900;color:{g_col};line-height:1.05;">{score_val:.0f}</div>'
+        f'<div style="font-size:0.68rem;color:#94A3B8;font-weight:700;">/ 100 · {grade}</div>'
+        "</div>"
+        "<div>"
+        '<div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:#94A3B8;font-weight:700;">'
+        f"OVERALL KADRO SKORU ({eval_rep['filled_count']}/{eval_rep['target_count']} MEVKİ)"
+        "</div>"
+        f'<div style="font-size:1.18rem;font-weight:800;color:#F8FAFC;margin-top:0.15rem;">{eval_rep["verdict_tr"]}</div>'
+        '<div style="margin-top:0.35rem;">'
+        f'<span class="badge-emerald">🟢 {counts["undervalued"]} Fırsat (Sağlıklı)</span> &nbsp; '
+        f'<span class="badge-gold">🟡 {counts["fair"]} Adil Değer</span> &nbsp; '
+        f'<span class="badge-coral">🔴 {counts["overvalued"]} Şişkin (Sıkıntılı)</span>'
+        f"{oop_badge}"
+        "</div>"
+        "</div>"
+        "</div>"
+        '<div style="text-align:right;">'
+        '<div style="font-size:0.75rem;color:#94A3B8;text-transform:uppercase;letter-spacing:0.05em;">Net Finansal Fırsat / Risk (∑ΔV)</div>'
+        f'<div style="font-size:1.55rem;font-weight:900;color:{dv_color};">{fmt_eur_m(totals["delta_v_eur"], signed=True)}</div>'
+        f'<div style="font-size:0.78rem;color:#CBD5E1;">Piyasa ∑V: {fmt_eur_m(totals["market_value_eur"])} · Adil ∑V̂: {fmt_eur_m(totals["fair_value_eur"])}</div>'
+        "</div>"
+        "</div>"
+    )
+    st.markdown(hero_html, unsafe_allow_html=True)
 
     # 2. Compact 4-Card KPI Strip (shown once >= 1 player selected)
     if eval_rep["filled_count"] > 0:

@@ -31,7 +31,7 @@ if getattr(_tab_optimizer_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
     _tab_optimizer_mod = importlib.reload(_tab_optimizer_mod)
 if getattr(_tab_scouting_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
     _tab_scouting_mod = importlib.reload(_tab_scouting_mod)
-if getattr(_tab_squad_builder_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+if getattr(_tab_squad_builder_mod, "_UI_REV", None) != "2026-12-23-r4":
     _tab_squad_builder_mod = importlib.reload(_tab_squad_builder_mod)
 
 from app.data_loader import (
