@@ -1,4 +1,4 @@
-"""Interactive Plotly dark-theme visualization library for the Streamlit Decision Support System."""
+"""Unified StatsBomb/Linear Dark Plotly visualization library for the Streamlit DSS."""
 
 from __future__ import annotations
 
@@ -21,25 +21,53 @@ from app.styles import (
     TEXT_SECONDARY,
 )
 
-_UI_REV = "2026-12-23-r3"
+_UI_REV = "2026-12-26-ux1"
+
+_PLOT_BG = "rgba(13, 21, 38, 0.72)"
+_GRID_COLOR = "rgba(148, 163, 184, 0.10)"
+_ZERO_COLOR = "rgba(148, 163, 184, 0.28)"
+_SANS_FAMILY = "Plus Jakarta Sans, Inter, Segoe UI, sans-serif"
+_MONO_FAMILY = "JetBrains Mono, Consolas, monospace"
 
 
 def _apply_dark_layout(fig: go.Figure, height: int = 380, title: str | None = None) -> go.Figure:
     fig.update_layout(
-        title=dict(text=title, font=dict(size=14, color=TEXT_PRIMARY), x=0.01) if title else None,
+        title=dict(
+            text=title,
+            font=dict(size=13.5, color=TEXT_PRIMARY, family=_SANS_FAMILY),
+            x=0.01,
+            y=0.97,
+        )
+        if title
+        else None,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(15, 23, 42, 0.55)",
-        font=dict(color=TEXT_SECONDARY, family="Inter, Segoe UI, sans-serif", size=11.5),
+        plot_bgcolor=_PLOT_BG,
+        font=dict(color=TEXT_SECONDARY, family=_SANS_FAMILY, size=11.5),
         height=height,
-        margin=dict(l=20, r=20, t=42 if title else 22, b=28),
-        legend=dict(
-            bgcolor="rgba(15, 23, 42, 0.65)",
-            bordercolor=BORDER_SUBTLE,
-            borderwidth=1,
-            font=dict(size=10.5, color=TEXT_PRIMARY),
+        margin=dict(l=22, r=32, t=48 if title else 24, b=32),
+        hoverlabel=dict(
+            bgcolor="#0B1120",
+            bordercolor="#334155",
+            font=dict(family=_MONO_FAMILY, size=11.5, color=TEXT_PRIMARY),
         ),
-        xaxis=dict(gridcolor="rgba(51,65,85,0.45)", zerolinecolor=BORDER_SUBTLE),
-        yaxis=dict(gridcolor="rgba(51,65,85,0.45)", zerolinecolor=BORDER_SUBTLE),
+        legend=dict(
+            bgcolor="rgba(11, 17, 32, 0.72)",
+            bordercolor="rgba(148, 163, 184, 0.22)",
+            borderwidth=1,
+            font=dict(size=10.5, color=TEXT_PRIMARY, family=_SANS_FAMILY),
+        ),
+        xaxis=dict(
+            gridcolor=_GRID_COLOR,
+            zerolinecolor=_ZERO_COLOR,
+            tickfont=dict(family=_MONO_FAMILY, size=10.5, color=TEXT_MUTED),
+            title_font=dict(family=_SANS_FAMILY, size=11.5, color=TEXT_SECONDARY),
+        ),
+        yaxis=dict(
+            gridcolor=_GRID_COLOR,
+            zerolinecolor=_ZERO_COLOR,
+            tickfont=dict(family=_SANS_FAMILY, size=10.5, color=TEXT_SECONDARY),
+            title_font=dict(family=_SANS_FAMILY, size=11.5, color=TEXT_SECONDARY),
+        ),
     )
     return fig
 
@@ -61,8 +89,9 @@ def build_player_radar_chart(
             theta=labels,
             fill="toself",
             name=f"{pos} Havuz Medyanı",
-            line=dict(color=TEXT_MUTED, width=1.6, dash="dot"),
-            fillcolor="rgba(148, 163, 184, 0.14)",
+            line=dict(color="#94A3B8", width=1.6, dash="dot"),
+            fillcolor="rgba(148, 163, 184, 0.12)",
+            hovertemplate="<b>%{theta}</b><br>Medyan: %{r:.1f}/100<extra></extra>",
         )
     )
     fig.add_trace(
@@ -71,43 +100,50 @@ def build_player_radar_chart(
             theta=labels,
             fill="toself",
             name=player_name,
-            line=dict(color=ACCENT_EMERALD, width=2.5),
-            fillcolor="rgba(16, 185, 129, 0.28)",
-            marker=dict(size=6, color=ACCENT_EMERALD),
+            line=dict(color=ACCENT_EMERALD, width=2.6),
+            fillcolor="rgba(16, 185, 129, 0.24)",
+            marker=dict(size=6.5, color="#34D399", line=dict(width=1.2, color="#060A13")),
+            hovertemplate="<b>%{theta}</b><br>Oyuncu: %{r:.1f}/100<extra></extra>",
         )
     )
     fig.update_layout(
         title=dict(
-            text=f"Oyuncu Profili vs. {pos} Medyanı",
-            font=dict(size=13.5, color=TEXT_PRIMARY),
+            text=f"6 Eksenli Profil vs. {pos} Medyanı",
+            font=dict(size=13.0, color=TEXT_PRIMARY, family=_SANS_FAMILY),
             x=0.02,
         ),
         paper_bgcolor="rgba(0,0,0,0)",
+        hoverlabel=dict(
+            bgcolor="#0B1120",
+            bordercolor="#334155",
+            font=dict(family=_MONO_FAMILY, size=11, color=TEXT_PRIMARY),
+        ),
         polar=dict(
-            bgcolor="rgba(15,23,42,0.55)",
+            bgcolor=_PLOT_BG,
             radialaxis=dict(
                 visible=True,
                 range=[0, 100],
-                tickfont=dict(size=9, color=TEXT_MUTED),
-                gridcolor="rgba(51,65,85,0.65)",
+                tickvals=[25, 50, 75, 100],
+                tickfont=dict(size=9, color=TEXT_MUTED, family=_MONO_FAMILY),
+                gridcolor="rgba(148, 163, 184, 0.16)",
                 linecolor=BORDER_SUBTLE,
             ),
             angularaxis=dict(
-                tickfont=dict(size=10.5, color=TEXT_PRIMARY),
-                gridcolor="rgba(51,65,85,0.55)",
+                tickfont=dict(size=10.5, color=TEXT_PRIMARY, family=_SANS_FAMILY),
+                gridcolor="rgba(148, 163, 184, 0.14)",
                 linecolor=BORDER_SUBTLE,
             ),
         ),
         height=315,
-        margin=dict(l=35, r=35, t=42, b=24),
+        margin=dict(l=38, r=38, t=44, b=28),
         legend=dict(
             orientation="h",
             yanchor="bottom",
-            y=-0.16,
+            y=-0.18,
             xanchor="center",
             x=0.5,
             bgcolor="rgba(0,0,0,0)",
-            font=dict(size=10.5, color=TEXT_PRIMARY),
+            font=dict(size=10.5, color=TEXT_PRIMARY, family=_SANS_FAMILY),
         ),
     )
     return fig
@@ -120,7 +156,7 @@ def build_local_shap_chart(
     ci_low_eur: float | None = None,
     ci_high_eur: float | None = None,
 ) -> go.Figure:
-    """Horizontal diverging LMDI €M SHAP chart faithful to Canva Slides 13 & 17."""
+    """Horizontal diverging LMDI €M SHAP chart with generous headroom so labels never clip."""
     feats = list(reversed(local_shap["top_features"]))
     labels = [f["label_tr"] for f in feats]
     vals_m = [f["shap_eur_m"] for f in feats]
@@ -144,14 +180,15 @@ def build_local_shap_chart(
             marker=dict(color=colors, line=dict(width=0)),
             text=texts,
             textposition="outside",
-            textfont=dict(size=10.5, color=TEXT_PRIMARY),
-            hovertemplate="<b>%{y}</b><br>LMDI Etki: %{text}<extra></extra>",
+            cliponaxis=False,
+            textfont=dict(size=10.5, color=TEXT_PRIMARY, family=_MONO_FAMILY),
+            hovertemplate="<b>%{y}</b><br>LMDI Katkı: %{text}<extra></extra>",
         )
     )
-    fig.add_vline(x=0.0, line_width=1.3, line_color=TEXT_MUTED)
+    fig.add_vline(x=0.0, line_width=1.4, line_color="rgba(148,163,184,0.45)")
     _apply_dark_layout(
         fig,
-        height=355,
+        height=360,
         title=(
             f"SHAP Değerleme Açıklaması — {player_name}<br>"
             f"<span style='font-size:10.5px;color:{TEXT_MUTED}'>"
@@ -159,9 +196,14 @@ def build_local_shap_chart(
             f"</span>"
         ),
     )
+
+    # Smart horizontal padding so positive & negative outside bar labels never clip
+    max_abs = max((abs(v) for v in vals_m), default=1.0)
+    lo_x = min(0.0, min(vals_m, default=0.0)) - max_abs * 0.28
+    hi_x = max(0.0, max(vals_m, default=0.0)) + max_abs * 0.28
+    fig.update_xaxes(range=[lo_x, hi_x], title="Adil Piyasa Değerine Katkı (Milyon €, LMDI)")
     fig.update_layout(
-        margin=dict(l=10, r=55, t=58, b=26),
-        xaxis_title="Adil Piyasa Değerine Katkı (Milyon €, LMDI)",
+        margin=dict(l=12, r=58, t=60, b=30),
         yaxis_title="",
     )
     return fig
@@ -181,11 +223,11 @@ def build_anomaly_scatter_chart(
     color_map = {
         "Yüksek Fırsat": ACCENT_EMERALD,
         "Fırsat": "#34D399",
-        "Adil Değer": TEXT_MUTED,
+        "Adil Değer": "#64748B",
         "Şişkin Değerli": "#FB7185",
         "Aşırı Şişkin": ACCENT_CORAL,
         "Undervalued": ACCENT_EMERALD,
-        "Fairly Valued": TEXT_MUTED,
+        "Fairly Valued": "#64748B",
         "Overvalued": ACCENT_CORAL,
     }
 
@@ -198,7 +240,7 @@ def build_anomaly_scatter_chart(
                 y=grp["fv_m"],
                 mode="markers",
                 name=str(lbl),
-                marker=dict(size=6.5, color=c, opacity=0.72, line=dict(width=0.3, color=BG_DARK)),
+                marker=dict(size=6.8, color=c, opacity=0.76, line=dict(width=0.4, color=BG_DARK)),
                 customdata=np.stack(
                     [
                         grp["player_name"],
@@ -220,16 +262,15 @@ def build_anomaly_scatter_chart(
             )
         )
 
-    # 45-degree fair pricing diagonal
     lo = max(0.05, float(min(sub["mv_m"].min(), sub["fv_m"].min())))
-    hi = float(max(sub["mv_m"].max(), sub["fv_m"].max())) * 1.1
+    hi = float(max(sub["mv_m"].max(), sub["fv_m"].max())) * 1.12
     fig.add_trace(
         go.Scatter(
             x=[lo, hi],
             y=[lo, hi],
             mode="lines",
             name="Adil Fiyatlama (V = V̂)",
-            line=dict(color=ACCENT_GOLD, width=1.6, dash="dash"),
+            line=dict(color=ACCENT_GOLD, width=1.8, dash="dash"),
         )
     )
 
@@ -244,12 +285,12 @@ def build_anomaly_scatter_chart(
                     name="Vaka Çalışmaları",
                     text=hl["player_name"],
                     textposition="top center",
-                    textfont=dict(size=10, color=ACCENT_GOLD),
-                    marker=dict(size=12, color=ACCENT_GOLD, symbol="star", line=dict(width=1.2, color=BG_DARK)),
+                    textfont=dict(size=10.5, color=ACCENT_GOLD, family=_SANS_FAMILY),
+                    marker=dict(size=13, color=ACCENT_GOLD, symbol="star", line=dict(width=1.2, color=BG_DARK)),
                 )
             )
 
-    _apply_dark_layout(fig, height=460, title="Güncel Piyasa Değeri vs. ML Adil Değeri (Log-Log Ölçek)")
+    _apply_dark_layout(fig, height=465, title="Güncel Piyasa Değeri vs. ML Adil Değeri (Log-Log Ölçek)")
     fig.update_xaxes(type="log", title="Güncel Transfermarkt Değeri V_i (€M, Log)")
     fig.update_yaxes(type="log", title="Duan-Düzeltmeli ML Adil Değeri V̂_i (€M, Log)")
     return fig
@@ -258,14 +299,17 @@ def build_anomaly_scatter_chart(
 def build_case_study_trajectory_chart(traj_df: pd.DataFrame, player_name: str) -> go.Figure:
     """Dual-axis 2023-26 market value & domestic minutes chart for Canva Slide 12 cases."""
     t = traj_df.sort_values("season")
+    max_mv = float((t["market_value_eur"] / 1e6).max()) if not t.empty else 10.0
+
     fig = go.Figure()
     fig.add_trace(
         go.Bar(
             x=t["season_label"],
             y=t["domestic_minutes"],
             name="Lig Dakikası",
-            marker=dict(color="rgba(56, 189, 248, 0.35)", line=dict(color=ACCENT_CYAN, width=1.2)),
+            marker=dict(color="rgba(56, 189, 248, 0.28)", line=dict(color=ACCENT_CYAN, width=1.1)),
             yaxis="y2",
+            hovertemplate="<b>%{x}</b><br>Lig Dakikası: %{y:,} dk<extra></extra>",
         )
     )
     fig.add_trace(
@@ -276,22 +320,30 @@ def build_case_study_trajectory_chart(traj_df: pd.DataFrame, player_name: str) -
             name="Piyasa Değeri (€M)",
             text=[f"€{v/1e6:.1f}M" for v in t["market_value_eur"]],
             textposition="top center",
-            textfont=dict(color=ACCENT_GOLD, size=11),
-            line=dict(color=ACCENT_GOLD, width=3.0),
-            marker=dict(size=9, color=ACCENT_GOLD),
+            textfont=dict(color=ACCENT_GOLD, size=10.5, family=_MONO_FAMILY),
+            line=dict(color=ACCENT_GOLD, width=2.8),
+            marker=dict(size=8.5, color=ACCENT_GOLD, line=dict(width=1.2, color="#060A13")),
+            hovertemplate="<b>%{x}</b><br>Piyasa Değeri: €%{y:.1f}M<extra></extra>",
         )
     )
-    _apply_dark_layout(fig, height=280, title=f"{player_name} — 2023–2026 Değerleme ve Süre Seyri")
+    _apply_dark_layout(fig, height=265, title=f"{player_name} — 2023–2026 Değer & Süre")
     fig.update_layout(
-        yaxis=dict(title="Piyasa Değeri (€M)", gridcolor="rgba(51,65,85,0.45)"),
+        margin=dict(l=18, r=24, t=42, b=36),
+        yaxis=dict(
+            title="€M",
+            gridcolor=_GRID_COLOR,
+            range=[0, max(5.0, max_mv * 1.28)],
+            tickfont=dict(family=_MONO_FAMILY, size=10, color=TEXT_MUTED),
+        ),
         yaxis2=dict(
-            title="Lig Dakikası",
+            title="Dk",
             overlaying="y",
             side="right",
             showgrid=False,
             rangemode="tozero",
+            tickfont=dict(family=_MONO_FAMILY, size=10, color=ACCENT_CYAN),
         ),
-        legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center"),
+        legend=dict(orientation="h", y=-0.26, x=0.5, xanchor="center", bgcolor="rgba(0,0,0,0)", borderwidth=0),
     )
     return fig
 
@@ -315,7 +367,7 @@ def build_model_benchmark_chart(bench_json: dict[str, Any]) -> go.Figure:
         elif mname in ("CatBoost", "XGBoost", "LightGBM", "Stacking_SLSQP_Convex", "Stacking_NNLS_Ridge"):
             colors.append(ACCENT_CYAN)
         else:
-            colors.append(TEXT_MUTED)
+            colors.append("#64748B")
 
     order = np.argsort(r2s)
     fig = go.Figure(
@@ -334,19 +386,22 @@ def build_model_benchmark_chart(bench_json: dict[str, Any]) -> go.Figure:
             ),
             text=[f"{r2s[i]:.4f}" for i in order],
             textposition="outside",
-            textfont=dict(color=TEXT_PRIMARY, size=10.5),
+            cliponaxis=False,
+            textfont=dict(color=TEXT_PRIMARY, size=10.5, family=_MONO_FAMILY),
+            hovertemplate="<b>%{y}</b><br>Test R²: %{x:.4f}<extra></extra>",
         )
     )
     fig.add_vline(
         x=0.80,
         line_dash="dash",
         line_color=ACCENT_GOLD,
-        annotation_text="TÜBİTAK Hedefi (R² = 0.80)",
+        annotation_text="TÜBİTAK Hedefi (0.80)",
         annotation_position="top right",
-        annotation_font=dict(color=ACCENT_GOLD, size=10.5),
+        annotation_font=dict(color=ACCENT_GOLD, size=10.5, family=_SANS_FAMILY),
     )
-    _apply_dark_layout(fig, height=390, title="Holdout Test R² Kıyaslaması (%95 Bootstrap Güven Aralığı)")
-    fig.update_xaxes(range=[max(0.4, min(r2s) - 0.08), min(1.0, max(r2s) + 0.06)], title="Test R² (Log Ölçek)")
+    _apply_dark_layout(fig, height=395, title="Holdout Test R² Kıyaslaması (%95 Bootstrap Güven Aralığı)")
+    fig.update_xaxes(range=[max(0.4, min(r2s) - 0.08), min(1.04, max(r2s) + 0.09)], title="Test R² (Log Ölçek)")
+    fig.update_layout(margin=dict(l=16, r=52, t=50, b=32))
     return fig
 
 
@@ -369,15 +424,18 @@ def build_modality_ablation_chart(bench_json: dict[str, Any]) -> go.Figure:
         go.Bar(
             x=labels,
             y=r2s,
-            marker=dict(color=[TEXT_MUTED, ACCENT_CYAN, ACCENT_PURPLE, ACCENT_EMERALD][: len(labels)]),
+            marker=dict(color=["#64748B", ACCENT_CYAN, ACCENT_PURPLE, ACCENT_EMERALD][: len(labels)]),
             text=[f"R²={v:.4f}<br>({nf} öz.)" for v, nf in zip(r2s, n_feats)],
             textposition="outside",
-            textfont=dict(color=TEXT_PRIMARY, size=10.5),
+            cliponaxis=False,
+            textfont=dict(color=TEXT_PRIMARY, size=10.5, family=_MONO_FAMILY),
+            hovertemplate="<b>%{x}</b><br>Test R²: %{y:.4f}<extra></extra>",
         )
     )
     fig.add_hline(y=0.80, line_dash="dash", line_color=ACCENT_GOLD)
-    _apply_dark_layout(fig, height=350, title="4 Aşamalı Veri Katmanı Ablasyonu (6 Lig — Test R²)")
-    fig.update_yaxes(range=[0.0, min(1.02, max(r2s) + 0.12)], title="Holdout Test R²")
+    _apply_dark_layout(fig, height=395, title="4 Aşamalı Veri Katmanı Ablasyonu (6 Lig — Test R²)")
+    fig.update_yaxes(range=[0.0, min(1.08, max(r2s) + 0.16)], title="Holdout Test R²")
+    fig.update_layout(margin=dict(l=22, r=24, t=54, b=34))
     return fig
 
 
@@ -398,7 +456,6 @@ def build_4pos_shap_block_chart(shap_global: dict[str, Any]) -> go.Figure:
     if not by_pos:
         return go.Figure()
 
-    # Collect unique blocks
     first_pos = next(iter(by_pos.values()))
     block_order = [(b["block_key"], b["block_name_tr"]) for b in first_pos]
 
@@ -416,12 +473,18 @@ def build_4pos_shap_block_chart(shap_global: dict[str, Any]) -> go.Figure:
                 marker=dict(color=block_colors.get(bkey, ACCENT_CYAN)),
                 text=[f"{v:.1f}%" if v >= 7.0 else "" for v in ys],
                 textposition="inside",
-                textfont=dict(color=BG_DARK, size=10, weight="bold"),
+                textfont=dict(color=BG_DARK, size=10, family=_MONO_FAMILY, weight="bold"),
+                hovertemplate="<b>%{x}</b><br>" + blabel + ": %{y:.1f}%<extra></extra>",
             )
         )
 
-    _apply_dark_layout(fig, height=385, title="4 Ana Mevkide 6 Ekonomik SHAP Bloğunun Göreli Ağırlığı (%)")
-    fig.update_layout(barmode="stack", yaxis_title="SHAP Payı (%)", legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center"))
+    _apply_dark_layout(fig, height=395, title="4 Ana Mevkide 6 Ekonomik SHAP Bloğunun Göreli Ağırlığı (%)")
+    fig.update_layout(
+        barmode="stack",
+        yaxis_title="SHAP Payı (%)",
+        margin=dict(l=22, r=20, t=50, b=52),
+        legend=dict(orientation="h", y=-0.24, x=0.5, xanchor="center", bgcolor="rgba(0,0,0,0)", borderwidth=0),
+    )
     return fig
 
 
@@ -455,19 +518,24 @@ def build_temporal_decile_chart(bt_cohort: dict[str, Any], title: str) -> go.Fig
             marker=dict(color=colors),
             text=[f"{v:+.1f}%" for v in ys],
             textposition="outside",
-            textfont=dict(color=TEXT_PRIMARY, size=10),
+            cliponaxis=False,
+            textfont=dict(color=TEXT_PRIMARY, size=10, family=_MONO_FAMILY),
+            hovertemplate="<b>%{x}</b><br>12 Aylık Getiri: %{y:+.1f}%<extra></extra>",
         )
     )
-    fig.add_hline(y=0.0, line_color=TEXT_MUTED, line_width=1.2)
+    fig.add_hline(y=0.0, line_color=_ZERO_COLOR, line_width=1.2)
     _apply_dark_layout(
         fig,
-        height=370,
+        height=375,
         title=(
             f"{title}<br>"
             f"<span style='font-size:10.5px;color:{TEXT_MUTED}'>{stat_sub}</span>"
         ),
     )
-    fig.update_layout(margin=dict(l=20, r=20, t=58, b=28), yaxis_title="Gerçekleşen 12 Aylık Değer Değişimi (%)")
+    y_lo = min(0.0, min(ys)) - max(abs(min(ys)), 10.0) * 0.22
+    y_hi = max(0.0, max(ys)) + max(abs(max(ys)), 10.0) * 0.22
+    fig.update_yaxes(range=[y_lo, y_hi], title="Gerçekleşen 12 Aylık Değer Değişimi (%)")
+    fig.update_layout(margin=dict(l=22, r=20, t=60, b=30))
     return fig
 
 
@@ -481,7 +549,8 @@ def build_pareto_frontier_chart(pareto_df: pd.DataFrame) -> go.Figure:
             mode="lines+markers",
             name="0-1 ILP Küresel Optimum",
             line=dict(color=ACCENT_EMERALD, width=3.0),
-            marker=dict(size=8, color=ACCENT_EMERALD),
+            marker=dict(size=8, color=ACCENT_EMERALD, line=dict(width=1.2, color="#060A13")),
+            hovertemplate="Bütçe: €%{x:.0f}M<br>0-1 ILP Z*: %{y:.3f}<extra></extra>",
         )
     )
     if "greedy_objective" in pareto_df.columns:
@@ -493,6 +562,7 @@ def build_pareto_frontier_chart(pareto_df: pd.DataFrame) -> go.Figure:
                 name="Açgözlü: Değer/€ Oranı",
                 line=dict(color=ACCENT_GOLD, width=2.2, dash="dash"),
                 marker=dict(size=7, symbol="diamond", color=ACCENT_GOLD),
+                hovertemplate="Bütçe: €%{x:.0f}M<br>Açgözlü Z: %{y:.3f}<extra></extra>",
             )
         )
     if "greedy_top_objective" in pareto_df.columns:
@@ -504,11 +574,13 @@ def build_pareto_frontier_chart(pareto_df: pd.DataFrame) -> go.Figure:
                 name="Açgözlü: Yıldız Önce (Slayt 14)",
                 line=dict(color=ACCENT_CORAL, width=2.0, dash="dot"),
                 marker=dict(size=6.5, symbol="x", color=ACCENT_CORAL),
+                hovertemplate="Bütçe: €%{x:.0f}M<br>Yıldız Önce Z: %{y:.3f}<extra></extra>",
             )
         )
-    _apply_dark_layout(fig, height=370, title="Bütçe Pareto Etkin Sınırı: 0-1 ILP vs. Açgözlü (Greedy) Sezgisel")
+    _apply_dark_layout(fig, height=375, title="Bütçe Pareto Etkin Sınırı: 0-1 ILP vs. Açgözlü (Greedy)")
     fig.update_xaxes(title="Maksimum Bütçe B_max (€M)")
     fig.update_yaxes(title="Toplam Amaç Fonksiyonu Değeri (Z*)")
+    fig.update_layout(legend=dict(orientation="h", y=-0.24, x=0.5, xanchor="center", bgcolor="rgba(0,0,0,0)", borderwidth=0), margin=dict(l=22, r=24, t=48, b=52))
     return fig
 
 
@@ -522,7 +594,8 @@ def build_weight_tradeoff_chart(weight_df: pd.DataFrame) -> go.Figure:
             mode="lines+markers",
             name="Kadro Ort. Performans Skoru (0–100)",
             line=dict(color=ACCENT_CYAN, width=2.8),
-            marker=dict(size=7),
+            marker=dict(size=7.5, color=ACCENT_CYAN, line=dict(width=1.0, color="#060A13")),
+            hovertemplate="w₁=%{x:.2f}<br>Ort. Perf: %{y:.1f}<extra></extra>",
         )
     )
     fig.add_trace(
@@ -532,16 +605,18 @@ def build_weight_tradeoff_chart(weight_df: pd.DataFrame) -> go.Figure:
             mode="lines+markers",
             name="Toplam Finansal Fırsat ∑ΔV (€M)",
             line=dict(color=ACCENT_EMERALD, width=2.8, dash="dot"),
-            marker=dict(size=7, symbol="square"),
+            marker=dict(size=7.5, symbol="square", color=ACCENT_EMERALD),
             yaxis="y2",
+            hovertemplate="w₁=%{x:.2f}<br>∑ΔV: €%{y:+.1f}M<extra></extra>",
         )
     )
-    _apply_dark_layout(fig, height=360, title="Amaç Ağırlık Duyarlılığı (w₁ Performans ↔ w₂ = 1−w₁ Fırsat)")
+    _apply_dark_layout(fig, height=375, title="Amaç Ağırlık Duyarlılığı (w₁ Performans ↔ w₂ = 1−w₁ Fırsat)")
     fig.update_layout(
         xaxis_title="Performans Ağırlığı (w₁)",
-        yaxis=dict(title="Ort. Performans (0–100)", gridcolor="rgba(51,65,85,0.45)"),
-        yaxis2=dict(title="Toplam Net Fırsat ∑ΔV (€M)", overlaying="y", side="right", showgrid=False),
-        legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center"),
+        yaxis=dict(title="Ort. Performans (0–100)", gridcolor=_GRID_COLOR, tickfont=dict(family=_MONO_FAMILY, size=10.5, color=TEXT_MUTED)),
+        yaxis2=dict(title="Toplam Net Fırsat ∑ΔV (€M)", overlaying="y", side="right", showgrid=False, tickfont=dict(family=_MONO_FAMILY, size=10.5, color=ACCENT_EMERALD)),
+        legend=dict(orientation="h", y=-0.24, x=0.5, xanchor="center", bgcolor="rgba(0,0,0,0)", borderwidth=0),
+        margin=dict(l=22, r=36, t=48, b=52),
     )
     return fig
 
@@ -565,11 +640,14 @@ def build_tff_policy_chart(tff_df: pd.DataFrame) -> go.Figure:
             marker=dict(color=[ACCENT_EMERALD, ACCENT_CYAN, ACCENT_GOLD, ACCENT_CORAL][: len(xs)]),
             text=[f"Z={v:.3f}<br>({p:+.1f}%)" for v, p in zip(ys, pcts)],
             textposition="outside",
-            textfont=dict(color=TEXT_PRIMARY, size=10.5),
+            cliponaxis=False,
+            textfont=dict(color=TEXT_PRIMARY, size=10.5, family=_MONO_FAMILY),
+            hovertemplate="<b>%{x}</b><br>Z*: %{y:.3f}<extra></extra>",
         )
     )
-    _apply_dark_layout(fig, height=360, title="TFF Yabancı Kontenjanı Karşı-Olgusal Gölge Maliyeti")
-    fig.update_yaxes(title="Optimal Amaç Değeri (Z*)", range=[0, max(ys) * 1.18 if ys else 10])
+    _apply_dark_layout(fig, height=375, title="TFF Yabancı Kontenjanı Karşı-Olgusal Gölge Maliyeti")
+    fig.update_yaxes(title="Optimal Amaç Değeri (Z*)", range=[0, max(ys) * 1.24 if ys else 10])
+    fig.update_layout(margin=dict(l=22, r=20, t=54, b=36))
     return fig
 
 
@@ -599,12 +677,19 @@ def build_objective_ablation_chart(ablation_df: pd.DataFrame) -> go.Figure:
                 marker=dict(color=mode_colors[idx % len(mode_colors)]),
                 text=[f"{float(row[p[0]]):.1f}" for p in pos_cols],
                 textposition="outside",
-                textfont=dict(color=TEXT_PRIMARY, size=10),
+                cliponaxis=False,
+                textfont=dict(color=TEXT_PRIMARY, size=10, family=_MONO_FAMILY),
+                hovertemplate="<b>%{x}</b><br>" + lbl + ": %{y:.1f}/100<extra></extra>",
             )
         )
 
-    _apply_dark_layout(fig, height=370, title="Amaç Fonksiyonu Ablasyonu: Mevkilere Göre Kalite Dengesi (0–100)")
-    fig.update_layout(barmode="group", yaxis=dict(range=[0, 110], title="Ort. Kalibre Performans (0–100)"))
+    _apply_dark_layout(fig, height=375, title="Amaç Fonksiyonu Ablasyonu: Mevkilere Göre Kalite Dengesi (0–100)")
+    fig.update_layout(
+        barmode="group",
+        yaxis=dict(range=[0, 114], title="Ort. Kalibre Performans (0–100)"),
+        legend=dict(orientation="h", y=-0.24, x=0.5, xanchor="center", bgcolor="rgba(0,0,0,0)", borderwidth=0),
+        margin=dict(l=22, r=20, t=50, b=52),
+    )
     return fig
 
 
@@ -629,12 +714,21 @@ def build_custom_squad_score_chart(eval_report: dict[str, Any]) -> go.Figure:
             marker=dict(color=colors, line=dict(width=0)),
             text=[f"{s:.1f} / 100" for s in scores],
             textposition="outside",
-            textfont=dict(color=TEXT_PRIMARY, size=10.5),
+            cliponaxis=False,
+            textfont=dict(color=TEXT_PRIMARY, size=10.5, family=_MONO_FAMILY),
             hovertemplate="<b>%{y}</b><br>Puan: %{x:.1f} / 100<extra></extra>",
         )
     )
-    fig.add_vline(x=70.0, line_dash="dash", line_color=ACCENT_CYAN, line_width=1.2)
-    _apply_dark_layout(fig, height=285, title="Overall Kadro Skoru — 5 Boyutlu Kırılım (0–100)")
-    fig.update_xaxes(range=[0, 115], title="Puan (0–100)")
-    fig.update_layout(margin=dict(l=10, r=55, t=42, b=24))
+    fig.add_vline(
+        x=70.0,
+        line_dash="dash",
+        line_color=ACCENT_CYAN,
+        line_width=1.3,
+        annotation_text="Hedef 70",
+        annotation_position="top right",
+        annotation_font=dict(color=ACCENT_CYAN, size=9.5, family=_MONO_FAMILY),
+    )
+    _apply_dark_layout(fig, height=280, title="Overall Kadro Skoru — 5 Boyutlu Kırılım (0–100)")
+    fig.update_xaxes(range=[0, 122], title="Puan (0–100)")
+    fig.update_layout(margin=dict(l=10, r=62, t=44, b=28))
     return fig

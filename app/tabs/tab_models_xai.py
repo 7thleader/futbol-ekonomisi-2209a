@@ -1,4 +1,4 @@
-"""Tab 3: Model Kıyaslama, 4-Mevki SHAP XAI & Zamansal Moneyball Backtest Laboratuvarı."""
+"""Tab 4: Model Kıyaslama, 4-Mevki SHAP XAI & Zamansal Moneyball Backtest Laboratuvarı."""
 
 from __future__ import annotations
 
@@ -13,7 +13,9 @@ from app.charts import (
     build_model_benchmark_chart,
     build_temporal_decile_chart,
 )
-from app.styles import render_kpi_cards
+from app.styles import render_kpi_cards, render_section_header
+
+_UI_REV = "2026-12-26-ux1"
 
 
 def render_tab_models_xai(
@@ -44,145 +46,192 @@ def render_tab_models_xai(
                 "value": champ.replace("_", " "),
                 "sub": f"Özellik Sayısı: {meta.get('n_features_primary_strict_causal', '—')} (Sıfır Sızıntı)",
                 "tone": "pos",
+                "accent": "pos",
             },
             {
                 "label": "Holdout Test R² (Hedef ≥ 0.80)",
                 "value": f"{champ_test_r2:.4f}",
                 "sub": f"5-Fold CV R²: {champ_cv_r2:.4f} | Fark: {gap:.4f} (≤ 0.04)",
                 "tone": "pos" if champ_test_r2 >= 0.80 else "neg",
+                "accent": "pos" if champ_test_r2 >= 0.80 else "neg",
             },
             {
                 "label": "10-Katlı OOF Tutarlılık & Conformal",
                 "value": f"{oof10.get('oof10_r2_log', 0.0):.4f}",
                 "sub": f"%90 Conformal Kapsam: {oof10.get('oof10_conformal_coverage', 0.0)*100:.1f}%",
                 "tone": "pos",
+                "accent": "cyan",
             },
             {
                 "label": "Doğrusal Referansa Üstünlük",
                 "value": f"p = {sig_lin.get('wilcoxon_p', sig_lin.get('wilcoxon_abs_p', 0.0)):.2e}" if sig_lin else "—",
                 "sub": f"Wilcoxon & DM-MAE (p={sig_lin.get('dm_hln_mae_p', 0.0):.3f}) vs. {meta.get('best_linear_baseline', 'ElasticNet')}",
                 "tone": "pos",
+                "accent": "gold",
             },
         ]
     )
 
-    # 1. Model Ladder + 4-Stage Modality Ablation
-    c1, c2 = st.columns([1.2, 1.0], gap="large")
-    with c1:
-        st.plotly_chart(build_model_benchmark_chart(bench_json), width="stretch")
-    with c2:
-        st.plotly_chart(build_modality_ablation_chart(bench_json), width="stretch")
-
-    # Full Model Benchmark Table
-    models = bench_json.get("models", {})
-    rows = []
-    for mname, md in models.items():
-        cv = md.get("cv_5fold", {})
-        te = md.get("holdout_test_bootstrap95", {})
-        rows.append(
-            {
-                "Model": mname,
-                "5-Fold CV R²": round(float(cv.get("r2_log", 0.0)), 4),
-                "Test R² (Log)": round(float(te.get("r2_log", {}).get("point", 0.0)), 4),
-                "Test R² %95 GA": f"[{te.get('r2_log',{}).get('ci95_low',0):.3f}, {te.get('r2_log',{}).get('ci95_high',0):.3f}]",
-                "Test RMSE (Log)": round(float(te.get("rmse_log", {}).get("point", 0.0)), 4),
-                "Test MAE (Log)": round(float(te.get("mae_log", {}).get("point", 0.0)), 4),
-                "Euro MdAPE (%)": round(float(te.get("mdape_pct", {}).get("point", 0.0)), 1),
-                "Spearman ρ": round(float(te.get("spearman_rho", {}).get("point", 0.0)), 4),
-                "Euro MCR": round(float(te.get("mcr_eur", {}).get("point", 0.0)), 3),
-            }
+    # 1. Model Ladder + 4-Stage Modality Ablation inside bordered analytical panel
+    with st.container(border=True):
+        render_section_header(
+            title="🏆 Model Kıyaslama & 4 Aşamalı Veri Katmanı Ablasyonu",
+            eyebrow="AŞAMA 2 · BİLİMSEL DOĞRULAMA",
         )
-    st.markdown("#### 📋 Tüm Modellerin Holdout Test & 1.000-Bootstrap %95 GA Tablosu")
-    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+        c1, c2 = st.columns([1.2, 1.0], gap="large")
+        with c1:
+            st.plotly_chart(build_model_benchmark_chart(bench_json), width="stretch")
+        with c2:
+            st.plotly_chart(build_modality_ablation_chart(bench_json), width="stretch")
 
-    # 2. 4-Position TreeSHAP XAI
-    st.divider()
-    st.markdown("### 🧠 4 Ana Mevki Bazında Açıklanabilir Yapay Zeka (TreeSHAP & LMDI)")
-    if shap_global is not None:
-        audit = shap_global.get("additivity_audit", {})
-        st.caption(
-            f"TreeSHAP Tam Toplamsallık Denetimi: Maks. Log Hatası = `{audit.get('max_abs_log_error', 0):.2e}` · "
-            f"LMDI Euro Toplamsallık Maks. Hatası = `€{audit.get('max_abs_eur_error', 0):.4f}` (Birebir Kesin)."
-        )
-        sh_left, sh_right = st.columns([1.15, 1.0], gap="large")
-        with sh_left:
-            st.plotly_chart(build_4pos_shap_block_chart(shap_global), width="stretch")
-        with sh_right:
-            pos_sel = st.radio(
-                "Mevki Bazlı En Etkili 12 Öznitelik:",
-                options=["overall", "GK", "DEF", "MID", "FWD"],
-                format_func=lambda k: {
-                    "overall": "Tüm Havuz",
-                    "GK": "Kaleci (GK)",
-                    "DEF": "Defans (DEF)",
-                    "MID": "Orta Saha (MID)",
-                    "FWD": "Forvet (FWD)",
-                }[k],
-                horizontal=True,
-                key="shap_pos_radio",
+        models = bench_json.get("models", {})
+        rows = []
+        for mname, md in models.items():
+            cv = md.get("cv_5fold", {})
+            te = md.get("holdout_test_bootstrap95", {})
+            rows.append(
+                {
+                    "Model": mname,
+                    "5-Fold CV R²": round(float(cv.get("r2_log", 0.0)), 4),
+                    "Test R² (Log)": round(float(te.get("r2_log", {}).get("point", 0.0)), 4),
+                    "Test R² %95 GA": f"[{te.get('r2_log',{}).get('ci95_low',0):.3f}, {te.get('r2_log',{}).get('ci95_high',0):.3f}]",
+                    "Test RMSE (Log)": round(float(te.get("rmse_log", {}).get("point", 0.0)), 4),
+                    "Test MAE (Log)": round(float(te.get("mae_log", {}).get("point", 0.0)), 4),
+                    "Euro MdAPE (%)": round(float(te.get("mdape_pct", {}).get("point", 0.0)), 1),
+                    "Spearman ρ": round(float(te.get("spearman_rho", {}).get("point", 0.0)), 4),
+                    "Euro MCR": round(float(te.get("mcr_eur", {}).get("point", 0.0)), 3),
+                }
             )
-            top_items = shap_global.get(pos_sel, [])[:12]
-            if top_items:
-                st.dataframe(
-                    pd.DataFrame(
-                        [
-                            {
-                                "Sıra": it["rank"],
-                                "Öznitelik": it["display_name_tr"],
-                                "Ekonomik Blok": it["economic_block_tr"],
-                                "Ort. |SHAP| (Log)": round(float(it["mean_abs_shap"]), 4),
-                                "Ort. |SHAP| (€M)": round(float(it["mean_abs_shap_eur_m"]), 2),
-                                "Pay (%)": round(float(it["share_pct"]), 2),
-                            }
-                            for it in top_items
-                        ]
-                    ),
-                    width="stretch",
-                    hide_index=True,
-                )
-    else:
-        st.info("4-mevki SHAP özeti henüz oluşturulmadı.")
+        st.markdown("##### 📋 Tüm Modellerin Holdout Test & 1.000-Bootstrap %95 GA Tablosu")
+        st.dataframe(
+            pd.DataFrame(rows),
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "5-Fold CV R²": st.column_config.NumberColumn("5-Fold CV R²", format="%.4f"),
+                "Test R² (Log)": st.column_config.ProgressColumn(
+                    "Test R² (Log)", min_value=0.0, max_value=1.0, format="%.4f"
+                ),
+                "Test RMSE (Log)": st.column_config.NumberColumn("Test RMSE (Log)", format="%.4f"),
+                "Test MAE (Log)": st.column_config.NumberColumn("Test MAE (Log)", format="%.4f"),
+                "Euro MdAPE (%)": st.column_config.NumberColumn("Euro MdAPE (%)", format="%.1f%%"),
+                "Spearman ρ": st.column_config.NumberColumn("Spearman ρ", format="%.4f"),
+                "Euro MCR": st.column_config.NumberColumn("Euro MCR", format="%.3f"),
+            },
+        )
 
-    # 3. Out-of-Time Temporal Moneyball Backtest
-    st.divider()
-    st.markdown("### ⏳ Zamansal Moneyball Geriye Dönük Doğrulaması (Out-of-Time Backtest)")
-    if backtest_json is not None:
-        b1, b2 = st.columns(2, gap="large")
-        hist_pooled = backtest_json.get("historical_causal_panel_2021_2023", {}).get("pooled_oof_results")
-        prosp = backtest_json.get("prospective_champion_2024_2025_to_2026")
+    # 2. 4-Position TreeSHAP XAI inside bordered analytical panel
+    with st.container(border=True):
+        render_section_header(
+            title="🧠 4 Ana Mevki Bazında Açıklanabilir Yapay Zeka (TreeSHAP & LMDI)",
+            eyebrow="MEVKİ BAZLI EKONOMİK DEĞER SÜRÜCÜLERİ",
+        )
+        if shap_global is not None:
+            audit = shap_global.get("additivity_audit", {})
+            st.markdown(
+                f'<div class="telemetry-bar">'
+                f'<span class="badge-emerald mono-num">✓ TreeSHAP Maks. Log Hatası: {audit.get("max_abs_log_error", 0):.2e}</span>'
+                f'<span class="badge-cyan mono-num">✓ LMDI Euro Maks. Hata: €{audit.get("max_abs_eur_error", 0):.4f}</span>'
+                '<span class="badge-slate">Birebir Kesin Toplamsallık</span>'
+                "</div>",
+                unsafe_allow_html=True,
+            )
+            sh_left, sh_right = st.columns([1.15, 1.0], gap="large")
+            with sh_left:
+                st.plotly_chart(build_4pos_shap_block_chart(shap_global), width="stretch")
+            with sh_right:
+                pos_sel = st.radio(
+                    "Mevki Bazlı En Etkili 12 Öznitelik:",
+                    options=["overall", "GK", "DEF", "MID", "FWD"],
+                    format_func=lambda k: {
+                        "overall": "Tüm Havuz",
+                        "GK": "Kaleci (GK)",
+                        "DEF": "Defans (DEF)",
+                        "MID": "Orta Saha (MID)",
+                        "FWD": "Forvet (FWD)",
+                    }[k],
+                    horizontal=True,
+                    key="shap_pos_radio",
+                )
+                top_items = shap_global.get(pos_sel, [])[:12]
+                if top_items:
+                    max_share = max(float(it["share_pct"]) for it in top_items) if top_items else 50.0
+                    st.dataframe(
+                        pd.DataFrame(
+                            [
+                                {
+                                    "Sıra": it["rank"],
+                                    "Öznitelik": it["display_name_tr"],
+                                    "Ekonomik Blok": it["economic_block_tr"],
+                                    "Ort. |SHAP| (Log)": round(float(it["mean_abs_shap"]), 4),
+                                    "Ort. |SHAP| (€M)": round(float(it["mean_abs_shap_eur_m"]), 2),
+                                    "Pay (%)": round(float(it["share_pct"]), 2),
+                                }
+                                for it in top_items
+                            ]
+                        ),
+                        width="stretch",
+                        hide_index=True,
+                        column_config={
+                            "Ort. |SHAP| (Log)": st.column_config.NumberColumn("Ort. |SHAP| (Log)", format="%.4f"),
+                            "Ort. |SHAP| (€M)": st.column_config.NumberColumn("Ort. |SHAP| (€M)", format="€%.2fM"),
+                            "Pay (%)": st.column_config.ProgressColumn(
+                                "Pay (%)", min_value=0.0, max_value=max(20.0, round(max_share + 5.0)), format="%.2f%%"
+                            ),
+                        },
+                    )
+        else:
+            st.info("4-mevki SHAP özeti henüz oluşturulmadı.")
 
-        with b1:
-            if hist_pooled:
-                st.plotly_chart(
-                    build_temporal_decile_chart(
-                        hist_pooled,
-                        "Tarihsel Nedensel Panel (2021–2023 → t+1, N=5.406)",
-                    ),
-                    width="stretch",
-                )
-                q5q1 = hist_pooled.get("q5_vs_q1_test", {})
-                st.caption(
-                    f"Q5 (Fırsat) vs Q1 (Şişkin) Uzun-Kısa Spread: **{q5q1.get('long_short_equal_weighted_pct_spread', 0):+.1f}%** · "
-                    f"Mann-Whitney p = `{q5q1.get('mann_whitney_p', 1):.2e}` · "
-                    f"Cliff's δ = `{q5q1.get('effects_bootstrap95', {}).get('cliffs_delta', {}).get('point', 0):.3f}`"
-                )
-        with b2:
-            if prosp:
-                st.plotly_chart(
-                    build_temporal_decile_chart(
-                        prosp,
-                        "İleriye Dönük Şampiyon Doğrulama (2024–25 → 2026)",
-                    ),
-                    width="stretch",
-                )
-                q5q1_p = prosp.get("q5_vs_q1_test", {})
-                st.caption(
-                    f"Q5 (Fırsat) vs Q1 (Şişkin) Spread: **{q5q1_p.get('long_short_equal_weighted_pct_spread', 0):+.1f}%** · "
-                    f"Mann-Whitney p = `{q5q1_p.get('mann_whitney_p', 1):.2e}` · "
-                    f"Cliff's δ = `{q5q1_p.get('effects_bootstrap95', {}).get('cliffs_delta', {}).get('point', 0):.3f}`"
-                )
-    else:
-        st.info("Zamansal backtest raporu henüz oluşturulmadı.")
+    # 3. Out-of-Time Temporal Moneyball Backtest inside bordered analytical panel
+    with st.container(border=True):
+        render_section_header(
+            title="⏳ Zamansal Moneyball Geriye Dönük Doğrulaması (Out-of-Time Backtest)",
+            eyebrow="PİYASA HATA-DÜZELTME VE MONOTONLUK KANITI",
+        )
+        if backtest_json is not None:
+            b1, b2 = st.columns(2, gap="large")
+            hist_pooled = backtest_json.get("historical_causal_panel_2021_2023", {}).get("pooled_oof_results")
+            prosp = backtest_json.get("prospective_champion_2024_2025_to_2026")
+
+            with b1:
+                if hist_pooled:
+                    st.plotly_chart(
+                        build_temporal_decile_chart(
+                            hist_pooled,
+                            "Tarihsel Nedensel Panel (2021–2023 → t+1, N=5.406)",
+                        ),
+                        width="stretch",
+                    )
+                    q5q1 = hist_pooled.get("q5_vs_q1_test", {})
+                    st.markdown(
+                        f'<div class="telemetry-bar">'
+                        f'<span class="badge-emerald mono-num">Q5–Q1 Spread: {q5q1.get("long_short_equal_weighted_pct_spread", 0):+.1f}%</span>'
+                        f'<span class="badge-cyan mono-num">MW p = {q5q1.get("mann_whitney_p", 1):.2e}</span>'
+                        f'<span class="badge-slate mono-num">Cliff\'s δ = {q5q1.get("effects_bootstrap95", {}).get("cliffs_delta", {}).get("point", 0):.3f}</span>'
+                        "</div>",
+                        unsafe_allow_html=True,
+                    )
+            with b2:
+                if prosp:
+                    st.plotly_chart(
+                        build_temporal_decile_chart(
+                            prosp,
+                            "İleriye Dönük Şampiyon Doğrulama (2024–25 → 2026)",
+                        ),
+                        width="stretch",
+                    )
+                    q5q1_p = prosp.get("q5_vs_q1_test", {})
+                    st.markdown(
+                        f'<div class="telemetry-bar">'
+                        f'<span class="badge-emerald mono-num">Q5–Q1 Spread: {q5q1_p.get("long_short_equal_weighted_pct_spread", 0):+.1f}%</span>'
+                        f'<span class="badge-cyan mono-num">MW p = {q5q1_p.get("mann_whitney_p", 1):.2e}</span>'
+                        f'<span class="badge-slate mono-num">Cliff\'s δ = {q5q1_p.get("effects_bootstrap95", {}).get("cliffs_delta", {}).get("point", 0):.3f}</span>'
+                        "</div>",
+                        unsafe_allow_html=True,
+                    )
+        else:
+            st.info("Zamansal backtest raporu henüz oluşturulmadı.")
 
     # 4. Imputation Benchmark, Duan Smearing & TR1 Calibration Parity Audit
     with st.expander("🔬 İstatistiksel Tanılar: İmputasyon Deneyi, Duan Smearing, TR1 Kalibrasyonu & Anlamlılık Testleri"):

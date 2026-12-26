@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import importlib
 import sys
 from pathlib import Path
@@ -17,14 +18,18 @@ import app.charts as _charts_mod
 import app.data_loader as _data_loader_mod
 import app.pitch_viz as _pitch_viz_mod
 import app.styles as _styles_mod
+import app.tabs.tab_methodology as _tab_methodology_mod
+import app.tabs.tab_models_xai as _tab_models_xai_mod
 import app.tabs.tab_optimizer as _tab_optimizer_mod
 import app.tabs.tab_scouting as _tab_scouting_mod
+import app.tabs.tab_sensitivity as _tab_sensitivity_mod
 import app.tabs.tab_squad_builder as _tab_squad_builder_mod
 import src.optimization.engine as _opt_engine_mod
 import src.optimization.schemas as _opt_schemas_mod
 
-_EXPECTED_UI_REV = "2026-12-23-r3"
+_EXPECTED_UI_REV = "2026-12-26-ux1"
 _EXPECTED_OPT_REV = "2026-12-24-r5"
+
 _opt_reloaded = False
 if getattr(_opt_schemas_mod, "_OPT_REV", None) != _EXPECTED_OPT_REV:
     _opt_schemas_mod = importlib.reload(_opt_schemas_mod)
@@ -34,18 +39,28 @@ if getattr(_opt_engine_mod, "_OPT_REV", None) != _EXPECTED_OPT_REV or _opt_reloa
     _data_loader_mod = importlib.reload(_data_loader_mod)
     st.cache_resource.clear()
     _opt_reloaded = True
+
+# Bottom-up UI hot-reload so Streamlit Community Cloud picks up every module without manual reboot
+_styles_reloaded = False
 if getattr(_styles_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
     _styles_mod = importlib.reload(_styles_mod)
-if getattr(_pitch_viz_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+    _styles_reloaded = True
+if getattr(_pitch_viz_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _styles_reloaded:
     _pitch_viz_mod = importlib.reload(_pitch_viz_mod)
-if getattr(_charts_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
+if getattr(_charts_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _styles_reloaded:
     _charts_mod = importlib.reload(_charts_mod)
-if getattr(_tab_optimizer_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _opt_reloaded:
+if getattr(_tab_optimizer_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _styles_reloaded or _opt_reloaded:
     _tab_optimizer_mod = importlib.reload(_tab_optimizer_mod)
-if getattr(_tab_scouting_mod, "_UI_REV", None) != _EXPECTED_UI_REV:
-    _tab_scouting_mod = importlib.reload(_tab_scouting_mod)
-if getattr(_tab_squad_builder_mod, "_UI_REV", None) != "2026-12-23-r4" or _opt_reloaded:
+if getattr(_tab_squad_builder_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _styles_reloaded or _opt_reloaded:
     _tab_squad_builder_mod = importlib.reload(_tab_squad_builder_mod)
+if getattr(_tab_scouting_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _styles_reloaded:
+    _tab_scouting_mod = importlib.reload(_tab_scouting_mod)
+if getattr(_tab_models_xai_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _styles_reloaded:
+    _tab_models_xai_mod = importlib.reload(_tab_models_xai_mod)
+if getattr(_tab_sensitivity_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _styles_reloaded or _opt_reloaded:
+    _tab_sensitivity_mod = importlib.reload(_tab_sensitivity_mod)
+if getattr(_tab_methodology_mod, "_UI_REV", None) != _EXPECTED_UI_REV or _styles_reloaded:
+    _tab_methodology_mod = importlib.reload(_tab_methodology_mod)
 
 from app.data_loader import (
     LEAGUE_LABELS_TR,
@@ -58,28 +73,29 @@ from app.data_loader import (
     load_scored_players,
     load_shap_matrix,
 )
-from app.tabs.tab_methodology import render_tab_methodology
-from app.tabs.tab_models_xai import render_tab_models_xai
-from app.tabs.tab_sensitivity import render_tab_sensitivity
 from src.optimization.tactical import get_club_archetypes, get_formation_blueprint, list_formations
 
 SquadOptimizationRequest = _opt_schemas_mod.SquadOptimizationRequest
 inject_global_css = _styles_mod.inject_global_css
 render_tab_optimizer = _tab_optimizer_mod.render_tab_optimizer
-render_tab_scouting = _tab_scouting_mod.render_tab_scouting
 render_tab_squad_builder = _tab_squad_builder_mod.render_tab_squad_builder
+render_tab_scouting = _tab_scouting_mod.render_tab_scouting
+render_tab_models_xai = _tab_models_xai_mod.render_tab_models_xai
+render_tab_sensitivity = _tab_sensitivity_mod.render_tab_sensitivity
+render_tab_methodology = _tab_methodology_mod.render_tab_methodology
 
 
 def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
-    """Render Canva Slide 17 executive control panel in the left sidebar."""
+    """Render executive sports-analytics control center in the left sidebar."""
     with st.sidebar:
         st.markdown(
-            """
-            <div style="padding:0.2rem 0 0.7rem 0; border-bottom:1px solid #334155; margin-bottom:0.8rem;">
-                <div style="font-size:1.05rem; font-weight:800; color:#10B981;">⚽ DEÜ FOOTBALL ECONOMICS</div>
-                <div style="font-size:0.74rem; color:#94A3B8;">TÜBİTAK 2209-A · 0-1 ILP & XAI Karar Destek</div>
-            </div>
-            """,
+            '<div class="sb-brand">'
+            '<div class="sb-emblem">⚽</div>'
+            "<div>"
+            '<div class="sb-title">DEÜ FOOTBALL ECONOMICS</div>'
+            '<div class="sb-sub">TÜBİTAK 2209-A · 0-1 ILP &amp; XAI</div>'
+            "</div>"
+            "</div>",
             unsafe_allow_html=True,
         )
 
@@ -118,7 +134,7 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
             horizontal=True,
         )
 
-        st.markdown("##### 💰 Bütçe & Maliyet Modeli")
+        st.markdown('<div class="sb-eyebrow">💰 BÜTÇE &amp; MALİYET MODELİ</div>', unsafe_allow_html=True)
         formations = list_formations()
         form_idx = formations.index(def_form) if def_form in formations else 0
         formation = st.selectbox(
@@ -158,7 +174,7 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
             help="*Tahmini Yıllık Maaş: UEFA Lig-Bazlı Tahmini Brüt Yıllık Maaş Proksisi (COND-G1-04).",
         )
 
-        st.markdown("##### 🎯 Amaç Fonksiyonu & Ağırlıklar")
+        st.markdown('<div class="sb-eyebrow">🎯 AMAÇ FONKSİYONU &amp; AĞIRLIKLAR</div>', unsafe_allow_html=True)
         obj_choice = st.selectbox(
             "Optimizasyon Amaç Modu",
             options=["composite_calibrated", "pure_anomaly", "composite_xg_xa"],
@@ -183,7 +199,7 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
             w1_perf = st.slider("w₁ Performans Ağırlığı (w₂ = 1 − w₁)", 0.0, 1.0, def_w1, 0.05)
             w2_anomaly = round(1.0 - w1_perf, 4)
 
-        st.markdown("##### ⚙️ Sportif, Kalite & TFF Kısıtları")
+        st.markdown('<div class="sb-eyebrow">⚙️ SPORTİF, KALİTE &amp; TFF KISITLARI</div>', unsafe_allow_html=True)
         max_avg_age = st.slider("Maksimum Yaş Ortalaması (Ā_max)", 20.0, 32.0, def_age, 0.5)
         min_avg_perf = st.slider("Minimum Performans Tabanı (Q_min)", 40.0, 88.0, 62.0, 1.0)
         is_tight_arch = selected_arch == "anadolu_kulubu"
@@ -298,6 +314,7 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
             )
             include_greedy = st.checkbox("Açgözlü (Greedy) Kıyaslamasını Hesapla", value=True)
 
+        st.markdown('<div style="height:0.35rem;"></div>', unsafe_allow_html=True)
         clicked = st.button("⚡ KADROYU OPTİMİZE ET", type="primary", width="stretch")
 
     req = SquadOptimizationRequest(
@@ -339,7 +356,7 @@ def main() -> None:
     inject_global_css()
     st.session_state.pop("optimizer_inspected_player_idx", None)
 
-    # Load primary artifacts cleanly (gracefully warns if Stage 2 is still running)
+    # Load primary artifacts cleanly
     scored_900 = load_scored_players("900min")
     scored_500 = load_scored_players("500min")
     shap_900 = load_shap_matrix("900min")
@@ -359,35 +376,42 @@ def main() -> None:
 
     cohort, req, clicked = _render_sidebar(scored_900)
 
-    # Top Executive Hero Header
+    # Top Executive Hero Bar (zero-indent single-line HTML)
     champ_name = (
         bench_json.get("run_metadata", {}).get("champion_model", "Stacking GBDT")
         if bench_json
         else "Stage 2 Bekleniyor"
     )
     champ_r2 = (
-        bench_json.get("run_metadata", {}).get("champion_test_r2_log", 0.0)
+        float(bench_json.get("run_metadata", {}).get("champion_test_r2_log", 0.0))
         if bench_json
         else 0.0
     )
-    st.markdown(
-        f"""
-        <div class="deu-hero">
-            <div>
-                <div class="deu-hero-title">⚽ Futbol Ekonomisinde Sürdürülebilirlik — Akıllı Kadro & Anomali Karar Destek Sistemi</div>
-                <div class="deu-hero-sub">
-                    Dokuz Eylül Üniversitesi · TÜBİTAK 2209-A · Önce Tahmin Et, Sonra Optimize Et (XAI TreeSHAP + 0-1 ILP)
-                </div>
-            </div>
-            <div>
-                <span class="badge-emerald">Şampiyon: {champ_name.replace('_', ' ')} (Test R² = {champ_r2:.4f})</span>
-                &nbsp;
-                <span class="badge-cyan">6 Lig · Big-5 + Trendyol Süper Lig</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    n_900 = len(scored_900) if scored_900 is not None else 0
+    n_500 = len(scored_500) if scored_500 is not None else 0
+    universe_txt = (
+        f"6 Lig · {n_900:,} / {n_500:,} Oyuncu".replace(",", ".")
+        if (n_900 and n_500)
+        else "6 Lig · Big-5 + Trendyol Süper Lig"
     )
+
+    hero_html = (
+        '<div class="deu-hero">'
+        '<div class="deu-hero-left">'
+        '<div class="deu-hero-emblem">⚽</div>'
+        "<div>"
+        '<div class="deu-hero-title">Futbol Ekonomisinde Sürdürülebilirlik — Akıllı Kadro &amp; Anomali Karar Destek Sistemi</div>'
+        '<div class="deu-hero-sub">Dokuz Eylül Üniversitesi · TÜBİTAK 2209-A · Önce Tahmin Et, Sonra Optimize Et</div>'
+        "</div>"
+        "</div>"
+        '<div class="deu-hero-pills">'
+        f'<span class="badge-emerald mono-num">Şampiyon: {html.escape(champ_name.replace("_", " "))} (Test R² = {champ_r2:.4f})</span>'
+        f'<span class="badge-cyan mono-num">{html.escape(universe_txt)}</span>'
+        '<span class="badge-gold">0-1 ILP + TreeSHAP</span>'
+        "</div>"
+        "</div>"
+    )
+    st.markdown(hero_html, unsafe_allow_html=True)
 
     active_scored = scored_900 if cohort == "900min" else (scored_500 if scored_500 is not None else scored_900)
     active_shap = shap_900 if cohort == "900min" else (shap_500 if shap_500 is not None else shap_900)
@@ -405,7 +429,7 @@ def main() -> None:
     optimizer = load_optimizer(cohort)
     assert optimizer is not None
 
-    # Cache last optimization result in session_state; re-solve when CTA clicked or first load or request changed
+    # Cache last optimization result in session_state; re-solve when CTA clicked or request changed
     req_sig = (cohort, req.model_dump_json())
     if clicked or "last_opt_result" not in st.session_state or st.session_state.get("last_opt_sig") != req_sig:
         with st.spinner("0-1 Tamsayılı Doğrusal Programlama çözücüsü en uygun kadroyu hesaplıyor..."):

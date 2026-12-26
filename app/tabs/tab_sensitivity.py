@@ -1,7 +1,8 @@
-"""Tab 4: Duyarlılık Analizi, Bütçe Pareto Sınırı & TFF Politika Laboratuvarı."""
+"""Tab 5: Duyarlılık Analizi, Bütçe Pareto Sınırı & TFF Politika Laboratuvarı."""
 
 from __future__ import annotations
 
+import html
 from typing import Any
 
 import pandas as pd
@@ -13,6 +14,7 @@ from app.charts import (
     build_tff_policy_chart,
     build_weight_tradeoff_chart,
 )
+from app.styles import render_section_header
 from src.optimization.engine import SquadOptimizer
 from src.optimization.schemas import SquadOptimizationRequest
 from src.optimization.sensitivity import (
@@ -22,6 +24,8 @@ from src.optimization.sensitivity import (
     run_weight_tradeoff_sweep,
 )
 
+_UI_REV = "2026-12-26-ux1"
+
 
 def render_tab_sensitivity(
     optimizer: SquadOptimizer,
@@ -29,22 +33,41 @@ def render_tab_sensitivity(
     precomputed_json: dict[str, Any] | None,
 ) -> None:
     """Render Pareto budget frontier, w1/w2 trade-off, TFF policy counterfactual, and xG+xA ablation."""
-    st.markdown("### 📈 Duyarlılık, Bütçe Pareto Etkin Sınırı & TFF Politika Analizi")
-    st.caption(
-        "Aşağıdaki analizler ön-hesaplanmış standart senaryoları anında yükler; isterseniz soldaki "
-        "mevcut diziliş, lig ve kısıt ayarlarınızla **canlı olarak** yeniden hesaplatabilirsiniz."
+    render_section_header(
+        title="📈 Duyarlılık, Bütçe Pareto Etkin Sınırı & TFF Politika Analizi",
+        eyebrow="AŞAMA 3 · KARŞI-OLGUSAL & PARETO LABORATUVARI",
+        subtitle=(
+            "Aşağıdaki analizler ön-hesaplanmış standart senaryoları anında yükler; isterseniz soldaki "
+            "mevcut diziliş, lig ve kısıt ayarlarınızla <b>canlı olarak</b> yeniden hesaplatabilirsiniz."
+        ),
     )
 
-    col_btn, col_info = st.columns([1.2, 3.0])
-    with col_btn:
-        run_live = st.button(
-            "🔄 Mevcut Ayarlarla Canlı Duyarlılık Çalıştır",
-            width="stretch",
-            key="btn_live_sensitivity",
-        )
-    with col_info:
-        if run_live:
-            st.caption(f"Canlı hesaplama dizilişi: `{base_request.formation}` · Ligler: `{base_request.leagues or 'Tümü (6 Lig)'}`")
+    # Clean bordered toolbar header
+    with st.container(border=True):
+        col_btn, col_info = st.columns([1.25, 2.75], vertical_alignment="center")
+        with col_btn:
+            run_live = st.button(
+                "🔄 Mevcut Ayarlarla Canlı Duyarlılık Çalıştır",
+                type="primary",
+                width="stretch",
+                key="btn_live_sensitivity",
+            )
+        with col_info:
+            leagues_lbl = ", ".join(base_request.leagues) if base_request.leagues else "Tümü (6 Lig)"
+            src_lbl = (
+                st.session_state["live_sensitivity_bundle"]["label"]
+                if "live_sensitivity_bundle" in st.session_state and not run_live
+                else "Ön-Hesaplanmış Standart Senaryo"
+            )
+            toolbar_html = (
+                '<div style="display:flex;flex-wrap:wrap;gap:0.42rem;align-items:center;">'
+                f'<span class="badge-cyan">Diziliş: {html.escape(base_request.formation)}</span>'
+                f'<span class="badge-gold mono-num">Bütçe: €{base_request.budget_eur/1e6:.0f}M</span>'
+                f'<span class="badge-slate">Ligler: {html.escape(leagues_lbl)}</span>'
+                f'<span class="badge-emerald">{html.escape(src_lbl)}</span>'
+                "</div>"
+            )
+            st.markdown(toolbar_html, unsafe_allow_html=True)
 
     # Determine data source: live calculation (stored in session_state) OR precomputed Stage 3 JSON
     if run_live:
@@ -91,38 +114,61 @@ def render_tab_sensitivity(
         )
         return
 
-    # 1. Row 1: Budget Pareto Frontier (ILP vs Greedy) + Weight Trade-Off Sweep
+    # 1. Row 1: Budget Pareto Frontier + Weight Trade-Off Sweep in bordered analytical cards
     r1_l, r1_r = st.columns(2, gap="large")
     with r1_l:
-        if not pareto_df.empty:
-            st.plotly_chart(build_pareto_frontier_chart(pareto_df), width="stretch")
-            with st.expander("Pareto Bütçe Tablosunu Göster"):
-                st.dataframe(pareto_df, width="stretch", hide_index=True)
+        with st.container(border=True):
+            render_section_header(
+                title="Bütçe Pareto Etkin Sınırı",
+                eyebrow="0-1 ILP VS. AÇGÖZLÜ (GREEDY)",
+            )
+            if not pareto_df.empty:
+                st.plotly_chart(build_pareto_frontier_chart(pareto_df), width="stretch")
+                with st.expander("Pareto Bütçe Tablosunu Göster"):
+                    st.dataframe(pareto_df, width="stretch", hide_index=True)
     with r1_r:
-        if not weight_df.empty:
-            st.plotly_chart(build_weight_tradeoff_chart(weight_df), width="stretch")
-            with st.expander("Ağırlık Tarama Tablosunu Göster"):
-                st.dataframe(weight_df, width="stretch", hide_index=True)
+        with st.container(border=True):
+            render_section_header(
+                title="Amaç Ağırlık Ödünleşim Eğrisi",
+                eyebrow="PERFORMANS (w₁) ↔ FIRSAT (w₂)",
+            )
+            if not weight_df.empty:
+                st.plotly_chart(build_weight_tradeoff_chart(weight_df), width="stretch")
+                with st.expander("Ağırlık Tarama Tablosunu Göster"):
+                    st.dataframe(weight_df, width="stretch", hide_index=True)
 
-    # 2. Row 2: TFF Policy Counterfactual + xG+xA Objective Ablation
+    # 2. Row 2: TFF Policy Counterfactual + xG+xA Objective Ablation in bordered analytical cards
     r2_l, r2_r = st.columns(2, gap="large")
     with r2_l:
-        if not tff_df.empty:
-            st.plotly_chart(build_tff_policy_chart(tff_df), width="stretch")
-            with st.expander("TFF Politika Gölge Maliyeti Tablosu"):
-                st.dataframe(tff_df, width="stretch", hide_index=True)
+        with st.container(border=True):
+            render_section_header(
+                title="TFF Yabancı Kontenjanı Karşı-Olgusal Analizi",
+                eyebrow="REGÜLASYON GÖLGE MALİYETİ",
+            )
+            if not tff_df.empty:
+                st.plotly_chart(build_tff_policy_chart(tff_df), width="stretch")
+                with st.expander("TFF Politika Gölge Maliyeti Tablosu"):
+                    st.dataframe(tff_df, width="stretch", hide_index=True)
     with r2_r:
-        if not ablation_df.empty:
-            st.plotly_chart(build_objective_ablation_chart(ablation_df), width="stretch")
-            with st.expander("Amaç Fonksiyonu Ablasyonu Tablosu (perf_score_0_100 vs xG+xA)"):
-                st.dataframe(ablation_df, width="stretch", hide_index=True)
+        with st.container(border=True):
+            render_section_header(
+                title="Amaç Fonksiyonu Ablasyonu (Kalibre vs. xG+xA)",
+                eyebrow="MEVKİ KALİTE DENGESİ KANITI",
+            )
+            if not ablation_df.empty:
+                st.plotly_chart(build_objective_ablation_chart(ablation_df), width="stretch")
+                with st.expander("Amaç Fonksiyonu Ablasyonu Tablosu (perf_score_0_100 vs xG+xA)"):
+                    st.dataframe(ablation_df, width="stretch", hide_index=True)
 
     # 3. Dual-Solver Equivalence Matrix (PuLP COIN-OR CBC vs Google OR-Tools)
     if not eq_df.empty:
-        st.divider()
-        st.markdown("#### ⚖️ İkili Çözücü Eşdeğerlik Doğrulaması (PuLP COIN-OR CBC vs. Google OR-Tools)")
-        st.caption(
-            "Tüm standart senaryolarda PuLP (COIN-OR CBC) ve Google OR-Tools çözücülerinin aynı matematiksel "
-            "formülasyonda |Z_PuLP − Z_OR-Tools| ≤ 10⁻⁵ toleransı içinde birebir aynı küresel optimuma ulaştığı doğrulanmıştır."
-        )
-        st.dataframe(eq_df, width="stretch", hide_index=True)
+        with st.container(border=True):
+            render_section_header(
+                title="⚖️ İkili Çözücü Eşdeğerlik Doğrulaması (PuLP COIN-OR CBC vs. Google OR-Tools)",
+                eyebrow="KÜRESEL OPTİMALİTE TEYİDİ",
+                subtitle=(
+                    "Tüm standart senaryolarda PuLP (COIN-OR CBC) ve Google OR-Tools çözücülerinin aynı matematiksel "
+                    "formülasyonda <b>|Z_PuLP − Z_OR-Tools| ≤ 10⁻⁵</b> toleransı içinde birebir aynı küresel optimuma ulaştığı doğrulanmıştır."
+                ),
+            )
+            st.dataframe(eq_df, width="stretch", hide_index=True)
