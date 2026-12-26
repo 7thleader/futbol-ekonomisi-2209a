@@ -1,4 +1,4 @@
-"""Tab 1: Optimum Kadro & Saha Planlayıcısı — Broadcast Sports-Analytics Decision Workspace."""
+"""Tab 1: Optimum Kadro & Saha Planlayıcısı — Institutional Decision Workspace."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
-from app.charts import build_local_shap_chart, build_player_radar_chart
+from app.charts import PLOTLY_CONFIG, build_local_shap_chart, build_player_radar_chart
 from app.data_loader import compute_player_radar_profile, extract_player_local_shap
 from app.pitch_viz import render_tactical_pitch
 from app.styles import (
@@ -21,16 +21,16 @@ from app.styles import (
 )
 from src.optimization.schemas import SquadOptimizationRequest, SquadOptimizationResult
 
-_UI_REV = "2026-12-26-ux1"
+_UI_REV = "2026-12-27-pro1"
 
 
 def _active_filter_summary(req: SquadOptimizationRequest) -> str:
-    """Build compact telemetry summary of active quality & realism filters."""
+    """Build concise telemetry summary of active quality & realism filters."""
     parts: list[str] = []
     if req.min_player_perf > 0:
-        parts.append(f"Barbell ≥{req.min_player_perf:.0f}")
+        parts.append(f"Taban ≥{req.min_player_perf:.0f}")
     else:
-        parts.append("Barbell Kapalı")
+        parts.append("Taban Kapalı")
 
     if req.min_player_market_value_eur and req.min_player_market_value_eur > 0:
         parts.append(f"Min €{req.min_player_market_value_eur / 1e6:.1f}M")
@@ -54,42 +54,48 @@ def render_tab_optimizer(
     result: SquadOptimizationResult,
     request: SquadOptimizationRequest,
 ) -> None:
-    """Render Tab 1 hero dashboard: Telemetry bar, KPI strip, broadcast pitch, Player Dossier & Squad Tables."""
-    # 1. Active Constraints & Solver Verification Telemetry Ribbon
-    badge_html: list[str] = []
+    """Render Tab 1: Solver status line, unified KPI strip, pitch, player dossier, and squad tables."""
+    # 1. Quiet Hairline Solver & Constraint Status Strip
+    items: list[str] = []
     if result.status == "OPTIMAL":
-        badge_html.append('<span class="badge-emerald">✓ KÜRESEL OPTİMUM (SLACK = 0)</span>')
+        items.append('<span class="tag-pos"><span class="dot dot-pos"></span>Optimal · Slack = 0</span>')
     elif result.status == "OPTIMAL_WITH_SLACK":
-        badge_html.append('<span class="badge-coral">⚠ ESNEK SLACK ÇÖZÜMÜ (KISIT GEVŞETİLDİ)</span>')
+        items.append('<span class="tag-neg"><span class="dot dot-neg"></span>ESNEK SLACK · Kısıt Gevşetildi</span>')
     else:
-        badge_html.append('<span class="badge-coral">✕ ÇÖZÜMSÜZ (INFEASIBLE)</span>')
+        items.append('<span class="tag-neg"><span class="dot dot-neg"></span>Çözümsüz</span>')
 
-    badge_html.append(
-        f'<span class="badge-cyan mono-num">Çözücü: {html.escape(str(result.solver_used))} · {result.solve_time_ms:.0f} ms</span>'
+    items.append(
+        f'<span class="meta-item"><span class="meta-key">Çözücü</span>'
+        f'<span class="meta-val mono-num">{html.escape(str(result.solver_used))} ({result.solve_time_ms:.0f} ms)</span></span>'
     )
     if result.parity_report is not None:
         pr = result.parity_report
-        p_cls = "badge-emerald" if pr.parity_passed else "badge-coral"
-        badge_html.append(
-            f'<span class="{p_cls} mono-num">PuLP ↔ OR-Tools: {pr.abs_diff:.1e} '
-            f'(Jaccard {pr.jaccard_squad_overlap:.2f})</span>'
+        dot_cls = "dot-pos" if pr.parity_passed else "dot-neg"
+        items.append(
+            f'<span class="meta-item"><span class="dot {dot_cls}"></span>'
+            f'<span class="meta-key">PuLP/OR-Tools</span>'
+            f'<span class="meta-val mono-num">{pr.abs_diff:.1e} · J={pr.jaccard_squad_overlap:.2f}</span></span>'
         )
     mode_lbl = (
-        "Mod A: Saf Anomali (Slayt 15)"
+        "Mod A · Saf Anomali"
         if result.objective_mode == "pure_anomaly"
         else (
-            f"Mod B: Birleşik (w₁={request.w1_perf:.2f}, w₂={request.w2_anomaly:.2f})"
+            f"Mod B · w₁={request.w1_perf:.2f} / w₂={request.w2_anomaly:.2f}"
             if result.perf_metric_mode == "position_calibrated"
-            else "Mod B0: Ham xG+xA Ablasyonu"
+            else "Mod B0 · Ham xG+xA"
         )
     )
-    badge_html.append(f'<span class="badge-gold">{html.escape(mode_lbl)}</span>')
-    badge_html.append(
-        f'<span class="badge-slate">Filtre: {html.escape(_active_filter_summary(request))}</span>'
+    items.append(
+        f'<span class="meta-item"><span class="meta-key">Amaç</span>'
+        f'<span class="meta-val mono-num">{html.escape(mode_lbl)}</span></span>'
     )
-    st.markdown(f'<div class="telemetry-bar">{"".join(badge_html)}</div>', unsafe_allow_html=True)
+    items.append(
+        f'<span class="meta-item"><span class="meta-key">Filtre</span>'
+        f'<span class="meta-val">{html.escape(_active_filter_summary(request))}</span></span>'
+    )
+    st.markdown(f'<div class="meta-strip">{"".join(items)}</div>', unsafe_allow_html=True)
 
-    # 2. Infeasibility / Slack Warning Banner (if triggered)
+    # 2. Infeasibility / Slack Notice (if triggered)
     if result.status == "INFEASIBLE":
         st.error(f"**Kadro Kurulamadı:** {result.diagnostics_message}")
         return
@@ -99,18 +105,17 @@ def render_tab_optimizer(
             f"<li>{html.escape(str(v.turkish_message))}</li>" for v in result.slack_violations
         )
         slack_html = (
-            '<div class="slack-banner">'
-            "<strong>⚠ Sıkı Kısıt Uyarısı — Ceza Terimli Gevşek (Slack) B Planı Devrede</strong>"
-            '<p style="margin:0.35rem 0 0.3rem 0;font-size:0.85rem;">'
-            "Girdiğiniz kısıtlar aynı anda katı olarak sağlanamadı. Sistem çökmeden minimum sapmayla "
-            "en yakın geçerli kadroyu üretti:"
-            "</p>"
-            f'<ul style="margin:0;padding-left:1.25rem;font-size:0.85rem;">{bullet_lines}</ul>'
+            '<div class="notice-neg">'
+            '<div class="notice-title">Sıkı Kısıt Uyarısı — Ceza Terimli Gevşek (Slack) Çözüm Devrede</div>'
+            '<div style="margin:0.28rem 0 0.32rem 0;">'
+            "Girilen kısıtlar aynı anda katı olarak sağlanamadı; çözücü minimum sapmayla en yakın geçerli kadroyu üretti:"
+            "</div>"
+            f'<ul style="margin:0;padding-left:1.2rem;">{bullet_lines}</ul>'
             "</div>"
         )
         st.markdown(slack_html, unsafe_allow_html=True)
 
-    # 3. Executive 5-Card KPI Strip
+    # 3. Unified 5-Cell Hairline KPI Strip (2-col on mobile)
     cost_desc = (
         "Bonservis + UEFA Maaş Proksisi"
         if request.cost_mode == "transfer_plus_wage"
@@ -118,67 +123,64 @@ def render_tab_optimizer(
     )
     budget_ok = result.total_cost_eur <= result.budget_eur + 1.0
     age_ok = result.avg_age <= request.max_avg_age + 0.01
+    dv_pos = result.total_delta_v_eur >= 0
     render_kpi_cards(
         [
             {
-                "label": "Toplam Maliyet & Bütçe",
+                "label": "Toplam Maliyet",
                 "value": fmt_eur_m(result.total_cost_eur),
-                "sub": f"Limit: {fmt_eur_m(result.budget_eur)} ({result.budget_utilization_pct:.1f}%) · {cost_desc}",
-                "tone": "pos" if budget_ok else "neg",
-                "accent": "pos" if budget_ok else "neg",
+                "sub": f"Limit {fmt_eur_m(result.budget_eur)} ({result.budget_utilization_pct:.1f}%) · {cost_desc}",
+                "tone": "muted" if budget_ok else "neg",
             },
             {
-                "label": "Toplam ML Adil Değer (∑V̂)",
+                "label": "ML Adil Değer (∑V̂)",
                 "value": fmt_eur_m(result.total_fair_value_eur),
-                "sub": f"Güncel Piyasa ∑V: {fmt_eur_m(result.total_market_value_eur)}",
+                "sub": f"Transfermarkt ∑V: {fmt_eur_m(result.total_market_value_eur)}",
                 "tone": "muted",
-                "accent": "cyan",
             },
             {
-                "label": "Net Finansal Fırsat (∑ΔV)",
+                "label": "Net Fırsat (∑ΔV)",
                 "value": fmt_eur_m(result.total_delta_v_eur, signed=True),
+                "value_tone": "pos" if dv_pos else "neg",
                 "sub": f"Ort. Log Fark: {result.avg_fark_log:+.3f} · Havuz: {result.candidate_pool_size:,}",
-                "tone": "pos" if result.total_delta_v_eur >= 0 else "neg",
-                "accent": "pos" if result.total_delta_v_eur >= 0 else "neg",
+                "tone": "muted",
             },
             {
-                "label": "Performans & Yaş Profili",
+                "label": "Performans & Yaş",
                 "value": f"{result.avg_perf_score:.1f} / 100",
                 "sub": f"Ort. Yaş: {result.avg_age:.2f} (Limit ≤ {request.max_avg_age:.1f})",
-                "tone": "pos" if age_ok else "neg",
-                "accent": "pos" if age_ok else "neg",
+                "tone": "muted" if age_ok else "neg",
             },
             {
-                "label": "Yabancı & Yerli Dengesi",
+                "label": "Kontenjan Dengesi",
                 "value": f"{result.foreign_count} Yabancı / {result.turkish_domestic_count} TR",
                 "sub": f"23+ Yabancı: {result.foreign_over_23_count} · Kadro: {len(result.selected_players)} oyuncu",
                 "tone": "muted",
-                "accent": "gold",
             },
         ]
     )
 
-    # 4. ILP vs Greedy Optimality Lift Banner
+    # 4. Understated ILP vs Greedy Comparison Notice
     if result.greedy_comparison is not None:
         gc = result.greedy_comparison
         lift_html = (
-            '<div class="lift-banner">'
-            "<strong>🏆 Matematiksel Optimizasyon Kazancı (0-1 ILP vs. Açgözlü / Greedy Sezgisel):</strong> "
-            f'0-1 ILP amaç değeri <b class="mono-num">{gc.ilp_objective:.3f}</b>, '
-            f'değer/maliyet yoğunluklu Açgözlü sezgisel <b class="mono-num">{gc.greedy_objective:.3f}</b> '
-            f'({gc.greedy_selected_count} oyuncu, durum: <code>{html.escape(str(gc.greedy_status))}</code>) → '
-            f'<b class="mono-num" style="color:#34D399;">{gc.pct_lift:+.1f}% optimizasyon artışı</b> '
+            '<div class="notice-pos">'
+            '<span class="notice-title">Optimizasyon Kazancı (0-1 ILP vs. Açgözlü Sezgisel):</span> '
+            f'0-1 ILP amaç değeri <span class="mono-num" style="color:#F4F4F5;">{gc.ilp_objective:.3f}</span>, '
+            f'değer/maliyet yoğunluklu açgözlü sezgisel <span class="mono-num" style="color:#F4F4F5;">{gc.greedy_objective:.3f}</span> '
+            f'({gc.greedy_selected_count} oyuncu, {html.escape(str(gc.greedy_status))}) — '
+            f'<span class="mono-num" style="color:#22C55E;font-weight:600;">{gc.pct_lift:+.1f}% artış</span> '
             f'(Net ΔV: <span class="mono-num">{fmt_eur_m(result.total_delta_v_eur, True)}</span> vs. '
             f'<span class="mono-num">{fmt_eur_m(gc.greedy_total_delta_v_eur, True)}</span>).'
             "</div>"
         )
         st.markdown(lift_html, unsafe_allow_html=True)
 
-    # 5. Main Split Hero: Left = Broadcast Stadium Pitch, Right = Bordered Player Dossier Inspector
+    # 5. Main Split: Pitch + Player Dossier Inspector
     col_pitch, col_inspect = st.columns([1.22, 1.0], gap="large")
 
     slot_options = [
-        f"{p.assigned_slot_label} — {p.player_name} ({p.club_name}) | ΔV: {fmt_eur_m(p.delta_v_eur, True, 1)}"
+        f"{p.assigned_slot_label} — {p.player_name} ({p.club_name}) · ΔV {fmt_eur_m(p.delta_v_eur, True, 1)}"
         for p in result.selected_players
     ]
     pid_list = [p.player_id for p in result.selected_players]
@@ -194,11 +196,11 @@ def render_tab_optimizer(
     with col_inspect:
         with st.container(border=True):
             render_section_header(
-                title="🔍 Oyuncu Derin Analizi",
-                eyebrow="YEREL XAI & 6 EKSENLİ RADAR",
+                title="Oyuncu Derin Analizi",
+                eyebrow="YEREL XAI · 6 EKSENLİ RADAR",
             )
             sel_label = st.selectbox(
-                "Sahadan veya kadrodan bir oyuncu seçin:",
+                "Kadroda incelenecek oyuncu",
                 options=slot_options,
                 index=default_idx,
                 key=f"optimizer_inspected_player_{squad_sig}",
@@ -247,14 +249,14 @@ def render_tab_optimizer(
                 c3.metric(
                     "Performans & OVR",
                     f"{inspected_slot.perf_score_0_100:.1f}",
-                    f"FC25 OVR: {inspected_slot.ovr:.0f}" if inspected_slot.ovr else "FC25 Eşleşmedi",
+                    f"OVR {inspected_slot.ovr:.0f}" if inspected_slot.ovr else "FC25 Yok",
                 )
 
                 radar_prof = compute_player_radar_profile(scored_df, p_row)
                 st.plotly_chart(
                     build_player_radar_chart(inspected_slot.player_name, radar_prof),
                     width="stretch",
-                    config={"displayModeBar": False},
+                    config=PLOTLY_CONFIG,
                 )
 
                 local_shap = extract_player_local_shap(shap_df, inspected_pid, top_n=8)
@@ -268,10 +270,10 @@ def render_tab_optimizer(
                             ci_high_eur=ci_hi,
                         ),
                         width="stretch",
-                        config={"displayModeBar": False},
+                        config=PLOTLY_CONFIG,
                     )
                 else:
-                    st.info("Bu oyuncu için yerel SHAP matrisi henüz yüklenmedi.")
+                    st.info("Bu oyuncu için yerel SHAP matrisi mevcut değil.")
 
     with col_pitch:
         with st.container(border=True):
@@ -286,8 +288,8 @@ def render_tab_optimizer(
                 plt.close(fig_pitch)
             else:
                 st.info(
-                    f"**{result.formation}** şablonu transfer paketi / özel kadro modundadır; "
-                    "seçilen oyuncular aşağıdaki detaylı kadro tablosunda listelenmektedir."
+                    f"{result.formation} şablonu transfer paketi modundadır; "
+                    "seçilen oyuncular aşağıdaki kadro tablosunda listelenmektedir."
                 )
 
     # 6. 25-Man Bench View (if squad_size == 25)
@@ -295,8 +297,8 @@ def render_tab_optimizer(
     if bench_players:
         with st.container(border=True):
             render_section_header(
-                title="🪑 25 Kişilik Kadro — Yedek Kulübesi & Rotasyon (14 Oyuncu)",
-                eyebrow="ROTASYON DERİNLİĞİ",
+                title="Yedek Kulübesi ve Rotasyon (14 Oyuncu)",
+                eyebrow="25 KİŞİLİK KADRO DERİNLİĞİ",
             )
             bench_df = pd.DataFrame(
                 [
@@ -334,8 +336,8 @@ def render_tab_optimizer(
     # 7. Complete Optimal Squad Breakdown Table + Exports
     with st.container(border=True):
         render_section_header(
-            title="📋 Optimum Kadro Finansal & Taktik Dökümü",
-            eyebrow="TAM KADRO DENETİMİ & DIŞA AKTARIM",
+            title="Optimum Kadro Finansal ve Taktik Dökümü",
+            eyebrow="KADRO DENETİMİ · DIŞA AKTARIM",
         )
         squad_table = pd.DataFrame(
             [
@@ -381,13 +383,13 @@ def render_tab_optimizer(
         )
         st.caption(
             "*Tahmini Maaş: UEFA Lig-Bazlı Tahmini Brüt Yıllık Maaş Proksisi (yalnızca ILP maliyet hesabında kullanılır; "
-            "değerleme ML eğitiminde kesinlikle yer almaz)."
+            "değerleme ML eğitiminde yer almaz)."
         )
 
-        exp1, exp2, _ = st.columns([1.15, 1.45, 2.4])
+        exp1, exp2 = st.columns(2, gap="small")
         with exp1:
             st.download_button(
-                "⬇ Kadroyu CSV İndir",
+                "Kadroyu CSV İndir",
                 data=squad_table.to_csv(index=False).encode("utf-8-sig"),
                 file_name=f"optimum_kadro_{result.formation}_{int(result.budget_eur/1e6)}M.csv",
                 mime="text/csv",
@@ -395,7 +397,7 @@ def render_tab_optimizer(
             )
         with exp2:
             st.download_button(
-                "⬇ Tam Çözüm Raporunu JSON İndir",
+                "Çözüm Raporunu JSON İndir",
                 data=json.dumps(result.model_dump(), indent=2, ensure_ascii=False).encode("utf-8"),
                 file_name=f"optimum_kadro_{result.formation}_{int(result.budget_eur/1e6)}M.json",
                 mime="application/json",

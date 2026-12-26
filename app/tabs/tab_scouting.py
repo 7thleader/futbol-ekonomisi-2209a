@@ -1,4 +1,4 @@
-"""Tab 3: Finansal Anomali Tarayıcısı & Canva Slayt 12 Vaka Analizi (Grealish, Ünder, En-Nesyri)."""
+"""Tab 3: Finansal Anomali Tarayıcısı ve Referans Vaka Denetimleri (Grealish, Ünder, En-Nesyri)."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from app.charts import (
+    PLOTLY_CONFIG,
     build_anomaly_scatter_chart,
     build_case_study_trajectory_chart,
     build_local_shap_chart,
@@ -29,7 +30,7 @@ from app.styles import (
     render_section_header,
 )
 
-_UI_REV = "2026-12-26-ux1"
+_UI_REV = "2026-12-27-pro1"
 
 
 def render_tab_scouting(
@@ -40,22 +41,22 @@ def render_tab_scouting(
     case_studies_long: pd.DataFrame | None,
     case_studies_json: dict[str, Any] | None,
 ) -> None:
-    """Render Moneyball financial anomaly explorer and real-data Canva Slide 12 case study audits."""
+    """Render reference case study audits, financial anomaly explorer, and player XAI search."""
     render_section_header(
-        title="🎯 Canva Slayt 12 Referans Vaka Denetimleri",
-        eyebrow="GERÇEK OOF + LMDI SHAP VAKA DOSYALARI",
+        title="Referans Vaka Denetimleri",
+        eyebrow="OOF DEĞERLEME · 2023–2026 TARİHSEL SERİ",
         subtitle=(
-            "Sunumdaki üç referans vaka (Jack Grealish, Cengiz Ünder, Youssef En-Nesyri) sabit sayılar yerine "
-            "doğrudan sıfır-sızıntılı 10-Katlı Out-of-Fold ML tahminleri, %90 Conformal aralıkları ve 2023–2026 "
-            "gerçek Transfermarkt tarihçesiyle denetlenmektedir."
+            "Üç referans vaka (Jack Grealish, Cengiz Ünder, Youssef En-Nesyri) sıfır-sızıntılı "
+            "10-katlı Out-of-Fold ML tahminleri, %90 Conformal güven aralıkları ve 2023–2026 "
+            "gerçek Transfermarkt değer serileriyle denetlenmektedir."
         ),
     )
 
     slide12 = (case_studies_json or {}).get("canva_slide12_cases", {})
     case_specs = [
-        ("jack_grealish", 203460, "Jack Grealish", "İngiliz Primi & İtibar Histerezisi"),
-        ("cengiz_under", 341647, "Cengiz Ünder", "Çöken Yerli Kıtlık Primi & Süreklilik"),
-        ("youssef_en_nesyri", 433049, "Youssef En-Nesyri", "Saf Gol Verimliliği vs. Süper Lig İskontosu"),
+        ("jack_grealish", 203460, "Jack Grealish", "İngiliz primi ve itibar histerezisi"),
+        ("cengiz_under", 341647, "Cengiz Ünder", "Yerli kıtlık primi ve süreklilik kaybı"),
+        ("youssef_en_nesyri", 433049, "Youssef En-Nesyri", "Gol verimliliği ve Süper Lig iskontosu"),
     ]
 
     cols = st.columns(3, gap="medium")
@@ -71,21 +72,21 @@ def render_tab_scouting(
                     dv = float(card["delta_v_eur"])
                     z = float(card.get("anomaly_z_score", 0.0))
                     cls = str(card.get("anomaly_class", ""))
-                    badge_cls = "badge-emerald" if dv >= 0 else "badge-coral"
-                    badge_txt = f"{cls} (z={z:+.2f})"
-                    accent_bar = ACCENT_EMERALD if dv >= 0 else ACCENT_CORAL
+                    tag_cls = "tag-pos" if dv >= 0 else "tag-neg"
+                    dot_cls = "dot-pos" if dv >= 0 else "dot-neg"
+                    tag_txt = f"{cls} (z={z:+.2f})"
                 else:
-                    badge_cls = "badge-gold"
-                    badge_txt = "2024–25: 30 Dk · 2023–24 OOF"
-                    accent_bar = ACCENT_GOLD
+                    tag_cls = "tag-warn"
+                    dot_cls = "dot-warn"
+                    tag_txt = "2024–25: 30 dk · 2023–24 OOF"
 
                 head_html = (
-                    f'<div style="border-top:2.5px solid {accent_bar};padding-top:0.5rem;margin-bottom:0.55rem;">'
+                    '<div style="padding-bottom:0.5rem;margin-bottom:0.55rem;border-bottom:1px solid #1E2128;">'
                     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.4rem;flex-wrap:wrap;">'
-                    f'<div style="font-size:1.06rem;font-weight:800;color:#F8FAFC;">{html.escape(pname)}</div>'
-                    f'<span class="{badge_cls} mono-num">{html.escape(badge_txt)}</span>'
+                    f'<div style="font-size:1.0rem;font-weight:600;color:#F4F4F5;">{html.escape(pname)}</div>'
+                    f'<span class="{tag_cls} mono-num"><span class="dot {dot_cls}"></span>{html.escape(tag_txt)}</span>'
                     "</div>"
-                    f'<div style="font-size:0.78rem;color:#94A3B8;margin-top:0.2rem;">{html.escape(subtitle)}</div>'
+                    f'<div style="font-size:0.76rem;color:#71717A;margin-top:0.18rem;">{html.escape(subtitle)}</div>'
                     "</div>"
                 )
                 st.markdown(head_html, unsafe_allow_html=True)
@@ -107,8 +108,8 @@ def render_tab_scouting(
                         ret_col = ACCENT_EMERALD if ret_val >= 0 else ACCENT_CORAL
                         shift_html = (
                             '<div class="case-shift-box">'
-                            '<span style="color:#94A3B8;font-weight:700;">2024–25 → 2026 Gerçekleşen</span>'
-                            f'<span class="mono-num" style="font-weight:800;color:{ret_col};">'
+                            '<span style="color:#71717A;">2024–25 → 2026 Gerçekleşen</span>'
+                            f'<span class="mono-num" style="font-weight:600;color:{ret_col};">'
                             f'{fmt_eur_m(card["future_market_value_eur"])} ({fmt_pct(ret_val, signed=True)})'
                             "</span>"
                             "</div>"
@@ -117,8 +118,8 @@ def render_tab_scouting(
                     else:
                         st.markdown(
                             '<div class="case-shift-box">'
-                            '<span style="color:#94A3B8;font-weight:700;">2026 İzleme</span>'
-                            '<span class="mono-num" style="color:#CBD5E1;">Tarihsel seri aşağıda</span>'
+                            '<span style="color:#71717A;">2026 İzleme</span>'
+                            '<span class="mono-num" style="color:#A1A1AA;">Tarihsel seri aşağıda</span>'
                             "</div>",
                             unsafe_allow_html=True,
                         )
@@ -128,20 +129,20 @@ def render_tab_scouting(
                         last_h = hist[-1]
                         m1, m2 = st.columns(2, gap="small")
                         m1.metric(
-                            f"{last_h['season_t']}–{str(last_h['season_t']+1)[-2:]} Gerçek TM",
+                            f"{last_h['season_t']}–{str(last_h['season_t']+1)[-2:]} TM",
                             fmt_eur_m(last_h["market_value_t"]),
                         )
                         m2.metric(
                             "Nedensel OOF (V̂)",
                             fmt_eur_m(last_h["fair_value_oof_causal_median"]),
-                            f"Fark: {last_h['fark_log_t']:+.2f}",
+                            f"Fark {last_h['fark_log_t']:+.2f}",
                         )
                     if card.get("note"):
                         st.caption(str(card["note"])[:145] + ("…" if len(str(card["note"])) > 145 else ""))
                     st.markdown(
                         '<div class="case-shift-box">'
-                        '<span style="color:#94A3B8;font-weight:700;">2024–25 → 2026 Dönüşüm</span>'
-                        '<span class="mono-num" style="font-weight:700;color:#F59E0B;">30 dk eşik altı · Düşüş teyitli</span>'
+                        '<span style="color:#71717A;">2024–25 → 2026 Dönüşüm</span>'
+                        f'<span class="mono-num" style="font-weight:600;color:{ACCENT_GOLD};">30 dk eşik altı · Düşüş teyitli</span>'
                         "</div>",
                         unsafe_allow_html=True,
                     )
@@ -152,16 +153,16 @@ def render_tab_scouting(
                         st.plotly_chart(
                             build_case_study_trajectory_chart(traj, pname),
                             width="stretch",
-                            config={"displayModeBar": False},
+                            config=PLOTLY_CONFIG,
                         )
 
-    # 2. Interactive Moneyball Scatter & Scout Explorer
+    # 2. Interactive Anomaly Scatter & Scout Explorer
     render_section_header(
-        title="📊 Küresel Finansal Anomali Haritası & Fırsat Tarayıcısı (6 Lig)",
-        eyebrow="LOG-LOG MONEYBALL TARAYICI",
+        title="Küresel Finansal Anomali Haritası (6 Lig)",
+        eyebrow="LOG-LOG DEĞERLEME TARAYICISI",
     )
     with st.container(border=True):
-        f1, f2, f3, f4 = st.columns([1.45, 1.0, 0.95, 1.15], vertical_alignment="bottom")
+        f1, f2 = st.columns([1.35, 1.0], gap="small")
         with f1:
             sel_leagues = st.multiselect(
                 "Lig Filtresi",
@@ -177,10 +178,12 @@ def render_tab_scouting(
                 default=["GK", "DEF", "MID", "FWD"],
                 key="scout_pos",
             )
+
+        f3, f4 = st.columns(2, gap="small")
         with f3:
-            max_age_f = st.slider("Maks. Yaş", 18, 38, 34, key="scout_age")
+            max_age_f = st.slider("Maksimum Yaş", 18, 38, 34, key="scout_age")
         with f4:
-            max_mv_f = st.slider("Maks. Piyasa Değeri (€M)", 1, 200, 120, key="scout_mv")
+            max_mv_f = st.slider("Maksimum Piyasa Değeri (€M)", 1, 200, 120, key="scout_mv")
 
         filtered = scored_900[
             scored_900["league_id"].isin(sel_leagues)
@@ -196,16 +199,17 @@ def render_tab_scouting(
         n_under_f = int((filtered["delta_v_eur"] > 0).sum())
         n_over_f = int((filtered["delta_v_eur"] < 0).sum())
         st.markdown(
-            f'<div class="telemetry-bar" style="margin-top:0.35rem;margin-bottom:0.4rem;">'
-            f'<span class="badge-cyan mono-num">{len(filtered):,} / {len(scored_900):,} oyuncu</span>'
-            f'<span class="badge-emerald mono-num">ΔV &gt; 0: {n_under_f:,}</span>'
-            f'<span class="badge-coral mono-num">ΔV &lt; 0: {n_over_f:,}</span>'
+            '<div class="meta-strip" style="margin-top:0.35rem;margin-bottom:0.45rem;">'
+            f'<span class="meta-item"><span class="meta-key">Kapsam</span><span class="meta-val mono-num">{len(filtered):,} / {len(scored_900):,}</span></span>'
+            f'<span class="meta-item"><span class="dot dot-pos"></span><span class="meta-val mono-num">ΔV &gt; 0: {n_under_f:,}</span></span>'
+            f'<span class="meta-item"><span class="dot dot-neg"></span><span class="meta-val mono-num">ΔV &lt; 0: {n_over_f:,}</span></span>'
             "</div>",
             unsafe_allow_html=True,
         )
         st.plotly_chart(
             build_anomaly_scatter_chart(filtered, highlight_ids=[433049, 203460]),
             width="stretch",
+            config=PLOTLY_CONFIG,
         )
 
     # Top Undervalued vs Overvalued side-by-side tables
@@ -270,8 +274,8 @@ def render_tab_scouting(
     with t_left:
         with st.container(border=True):
             render_section_header(
-                title="💎 En Yüksek Fırsat (Undervalued) 20 Oyuncu",
-                eyebrow="POZİTİF ANOMALİ LİDERLERİ",
+                title="En Yüksek Pozitif Fırsat — İlk 20",
+                eyebrow="UNDERVALUED LİSTESİ",
             )
             top_u = filtered.sort_values("delta_v_eur", ascending=False).head(20)
             st.dataframe(_fmt_scout_table(top_u), width="stretch", hide_index=True, column_config=scout_col_cfg)
@@ -279,8 +283,8 @@ def render_tab_scouting(
     with t_right:
         with st.container(border=True):
             render_section_header(
-                title="🚩 En Şişkin Değerli (Overvalued) 20 Oyuncu",
-                eyebrow="NEGATİF ANOMALİ RİSK LİSTESİ",
+                title="En Yüksek Değerleme Primi — İlk 20",
+                eyebrow="OVERVALUED RİSK LİSTESİ",
             )
             top_o = filtered.sort_values("delta_v_eur", ascending=True).head(20)
             st.dataframe(_fmt_scout_table(top_o), width="stretch", hide_index=True, column_config=scout_col_cfg)
@@ -288,21 +292,21 @@ def render_tab_scouting(
     # 3. Interactive Single-Player Search + Radar + LMDI SHAP Inspector
     with st.container(border=True):
         render_section_header(
-            title="🔎 Bireysel Oyuncu Arama & Yerel SHAP XAI İnceleyici",
-            eyebrow="TÜM 500+ DK HAVUZU · ANLIK XAI DOSYASI",
+            title="Bireysel Oyuncu Arama ve Yerel SHAP Analizi",
+            eyebrow="500+ DK HAVUZU · XAI DOSYASI",
         )
         search_pool = scored_500 if scored_500 is not None else scored_900
         shap_pool = shap_500 if (scored_500 is not None and shap_500 is not None) else shap_900
 
         names_map = {
-            f"{r.player_name} ({r.club_name} · {r.league_id} · {r.canonical_sub_pos} · V={fmt_eur_m(r.market_value_eur, False, 1)})": int(
+            f"{r.player_name} ({r.club_name} · {r.league_id} · {r.canonical_sub_pos} · V {fmt_eur_m(r.market_value_eur, False, 1)})": int(
                 r.player_id
             )
             for r in search_pool.sort_values("market_value_eur", ascending=False).itertuples(index=False)
         }
         default_label = next((k for k in names_map if "En-Nesyri" in k), next(iter(names_map)))
         chosen_lbl = st.selectbox(
-            "İncelemek istediğiniz oyuncuyu arayın (500+ dk tüm havuz, Grealish & En-Nesyri dahil):",
+            "Oyuncu ara (500+ dk havuzu, Grealish ve En-Nesyri dahil)",
             options=list(names_map.keys()),
             index=list(names_map.keys()).index(default_label),
             key="scout_player_search",
@@ -341,7 +345,7 @@ def render_tab_scouting(
             st.plotly_chart(
                 build_player_radar_chart(str(p_row["player_name"]), r_prof),
                 width="stretch",
-                config={"displayModeBar": False},
+                config=PLOTLY_CONFIG,
             )
         with sc2:
             loc_shap = extract_player_local_shap(shap_pool, chosen_pid, top_n=10)
@@ -355,7 +359,7 @@ def render_tab_scouting(
                         ci_high_eur=ci_hi,
                     ),
                     width="stretch",
-                    config={"displayModeBar": False},
+                    config=PLOTLY_CONFIG,
                 )
             else:
                 st.info("Bu oyuncu için yerel SHAP matrisi mevcut değil.")

@@ -27,7 +27,7 @@ import app.tabs.tab_squad_builder as _tab_squad_builder_mod
 import src.optimization.engine as _opt_engine_mod
 import src.optimization.schemas as _opt_schemas_mod
 
-_EXPECTED_UI_REV = "2026-12-26-ux1"
+_EXPECTED_UI_REV = "2026-12-27-pro1"
 _EXPECTED_OPT_REV = "2026-12-24-r5"
 
 _opt_reloaded = False
@@ -84,15 +84,34 @@ render_tab_models_xai = _tab_models_xai_mod.render_tab_models_xai
 render_tab_sensitivity = _tab_sensitivity_mod.render_tab_sensitivity
 render_tab_methodology = _tab_methodology_mod.render_tab_methodology
 
+_FOREIGN_SHORT_LABELS: dict[str, str] = {
+    "TFF_2025_26_12_PLUS_2": "TFF 12+2",
+    "TFF_2024_25_STANDARD": "TFF 14",
+    "TFF_LEGACY_8_PLUS_3": "TFF 8+3",
+    "OPEN_MONEYBALL": "Serbest",
+    "CUSTOM": "Özel Limit",
+}
+
+
+def _mobile_scenario_summary(req: SquadOptimizationRequest) -> str:
+    """Build compact single-line scenario string for the mobile-only top bar."""
+    tier_txt = (
+        f"İlk %{int(round((1.0 - float(req.min_club_rank_pct)) * 100))}"
+        if req.min_club_rank_pct is not None
+        else "Tüm Kulüpler"
+    )
+    tff_txt = _FOREIGN_SHORT_LABELS.get(str(req.foreign_rule_preset), str(req.foreign_rule_preset))
+    return f"{req.formation} · €{req.budget_eur / 1e6:.0f}M · {tier_txt} · {tff_txt}"
+
 
 def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
-    """Render executive sports-analytics control center in the left sidebar."""
+    """Render institutional control sidebar with zero emojis and preserved widget indices."""
     with st.sidebar:
         st.markdown(
             '<div class="sb-brand">'
-            '<div class="sb-emblem">⚽</div>'
+            '<div class="sb-monogram">DEÜ</div>'
             "<div>"
-            '<div class="sb-title">DEÜ FOOTBALL ECONOMICS</div>'
+            '<div class="sb-title">Football Economics</div>'
             '<div class="sb-sub">TÜBİTAK 2209-A · 0-1 ILP &amp; XAI</div>'
             "</div>"
             "</div>",
@@ -106,7 +125,7 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
             k: v["label_tr"] for k, v in archetypes.items()
         }
         selected_arch = st.selectbox(
-            "🏛️ Kulüp Bütçe Arketipi (Hızlı Ön Ayar)",
+            "Kulüp Bütçe Arketipi",
             options=arch_keys,
             format_func=lambda k: arch_labels[k],
             index=0,
@@ -128,13 +147,13 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
             def_w1 = 0.50
 
         cohort = st.radio(
-            "📊 Veri Havuzu (Dakika Eşiği)",
+            "Veri Havuzu (Dakika Eşiği)",
             options=["900min", "500min"],
             format_func=lambda c: "Birincil (≥900 dk)" if c == "900min" else "Duyarlılık (≥500 dk)",
             horizontal=True,
         )
 
-        st.markdown('<div class="sb-eyebrow">💰 BÜTÇE &amp; MALİYET MODELİ</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sb-eyebrow">BÜTÇE VE MALİYET</div>', unsafe_allow_html=True)
         formations = list_formations()
         form_idx = formations.index(def_form) if def_form in formations else 0
         formation = st.selectbox(
@@ -155,7 +174,7 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
 
         max_budget_slider = 400.0 if bp.squad_size == 25 else 250.0
         budget_m = st.slider(
-            "Maksimum Bütçe (B_max, Milyon €)",
+            "Maksimum Bütçe (B_max, €M)",
             min_value=5.0,
             max_value=max_budget_slider,
             value=min(def_budget, max_budget_slider),
@@ -174,14 +193,14 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
             help="*Tahmini Yıllık Maaş: UEFA Lig-Bazlı Tahmini Brüt Yıllık Maaş Proksisi (COND-G1-04).",
         )
 
-        st.markdown('<div class="sb-eyebrow">🎯 AMAÇ FONKSİYONU &amp; AĞIRLIKLAR</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sb-eyebrow">AMAÇ FONKSİYONU</div>', unsafe_allow_html=True)
         obj_choice = st.selectbox(
             "Optimizasyon Amaç Modu",
             options=["composite_calibrated", "pure_anomaly", "composite_xg_xa"],
             format_func=lambda x: {
-                "composite_calibrated": "Mod B: Birleşik (Perf_0_100 + Fark) — Önerilen",
-                "pure_anomaly": "Mod A: Saf Finansal Anomali (∑ΔV — Slayt 15)",
-                "composite_xg_xa": "Mod B0: Ham xG+xA + Fark (TÜBİTAK Ablasyonu)",
+                "composite_calibrated": "Mod B: Birleşik (Perf + Fark) · Önerilen",
+                "pure_anomaly": "Mod A: Saf Finansal Anomali (∑ΔV)",
+                "composite_xg_xa": "Mod B0: Ham xG+xA + Fark (Ablasyon)",
             }[x],
         )
         if obj_choice == "pure_anomaly":
@@ -199,18 +218,18 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
             w1_perf = st.slider("w₁ Performans Ağırlığı (w₂ = 1 − w₁)", 0.0, 1.0, def_w1, 0.05)
             w2_anomaly = round(1.0 - w1_perf, 4)
 
-        st.markdown('<div class="sb-eyebrow">⚙️ SPORTİF, KALİTE &amp; TFF KISITLARI</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sb-eyebrow">SPORTİF VE TFF KISITLARI</div>', unsafe_allow_html=True)
         max_avg_age = st.slider("Maksimum Yaş Ortalaması (Ā_max)", 20.0, 32.0, def_age, 0.5)
         min_avg_perf = st.slider("Minimum Performans Tabanı (Q_min)", 40.0, 88.0, 62.0, 1.0)
         is_tight_arch = selected_arch == "anadolu_kulubu"
         min_player_perf = st.slider(
-            "Bireysel Min. Oyuncu Performansı (Barbell Koruması)",
+            "Bireysel Min. Oyuncu Performansı",
             min_value=0.0,
             max_value=75.0,
             value=40.0 if is_tight_arch else 50.0,
             step=5.0,
             help=(
-                "Her bir seçilen oyuncu için bireysel minimum perf_score_0_100 tabanı. "
+                "Her seçilen oyuncu için bireysel minimum perf_score_0_100 tabanı. "
                 "Varsayılan 50 puan, bütçe açmak için düşük performanslı dolgu oyuncu seçilmesini "
                 "(barbell etkisi) engeller; 0 = devre dışı."
             ),
@@ -279,7 +298,7 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
         strict_sub_pos = st.checkbox("Alt Mevki Taktik Gerçekçiliği (LB/RB/CB/DM/ST)", value=True)
         allow_slack = st.checkbox("Çözümsüzlükte Esnek Slack B Planı", value=True)
 
-        with st.expander("🔍 Lig, Sözleşme, Oyuncu Sabitleme & Çözücü"):
+        with st.expander("Lig, Sözleşme, Oyuncu Sabitleme ve Çözücü"):
             leagues = st.multiselect(
                 "Aday Lig Havuzu",
                 options=list(LEAGUE_LABELS_TR.keys()),
@@ -308,14 +327,14 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
                 options=["both_verify", "pulp", "ortools"],
                 format_func=lambda s: {
                     "both_verify": "İkili Doğrulama (PuLP CBC + OR-Tools)",
-                    "pulp": "PuLP 4.3.1 (COIN-OR CBC)",
+                    "pulp": "PuLP (COIN-OR CBC)",
                     "ortools": "Google OR-Tools (CBC)",
                 }[s],
             )
             include_greedy = st.checkbox("Açgözlü (Greedy) Kıyaslamasını Hesapla", value=True)
 
-        st.markdown('<div style="height:0.35rem;"></div>', unsafe_allow_html=True)
-        clicked = st.button("⚡ KADROYU OPTİMİZE ET", type="primary", width="stretch")
+        st.markdown('<div style="height:0.3rem;"></div>', unsafe_allow_html=True)
+        clicked = st.button("Kadroyu Optimize Et", type="primary", width="stretch")
 
     req = SquadOptimizationRequest(
         budget_eur=budget_m * 1_000_000.0,
@@ -349,9 +368,9 @@ def _render_sidebar(scored_df) -> tuple[str, SquadOptimizationRequest, bool]:
 def main() -> None:
     st.set_page_config(
         page_title="TÜBİTAK 2209-A | Futbol Ekonomisi Karar Destek Sistemi",
-        page_icon="⚽",
+        page_icon="◈",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="auto",
     )
     inject_global_css()
     st.session_state.pop("optimizer_inspected_player_idx", None)
@@ -376,7 +395,7 @@ def main() -> None:
 
     cohort, req, clicked = _render_sidebar(scored_900)
 
-    # Top Executive Hero Bar (zero-indent single-line HTML)
+    # Flat Institutional Masthead (zero gradients, zero emojis, zero neon pills)
     champ_name = (
         bench_json.get("run_metadata", {}).get("champion_model", "Stacking GBDT")
         if bench_json
@@ -390,28 +409,39 @@ def main() -> None:
     n_900 = len(scored_900) if scored_900 is not None else 0
     n_500 = len(scored_500) if scored_500 is not None else 0
     universe_txt = (
-        f"6 Lig · {n_900:,} / {n_500:,} Oyuncu".replace(",", ".")
+        f"6 Lig ({n_900:,} / {n_500:,})".replace(",", ".")
         if (n_900 and n_500)
-        else "6 Lig · Big-5 + Trendyol Süper Lig"
+        else "6 Lig · 2024–25"
     )
 
-    hero_html = (
-        '<div class="deu-hero">'
-        '<div class="deu-hero-left">'
-        '<div class="deu-hero-emblem">⚽</div>'
+    masthead_html = (
+        '<div class="masthead">'
         "<div>"
-        '<div class="deu-hero-title">Futbol Ekonomisinde Sürdürülebilirlik — Akıllı Kadro &amp; Anomali Karar Destek Sistemi</div>'
-        '<div class="deu-hero-sub">Dokuz Eylül Üniversitesi · TÜBİTAK 2209-A · Önce Tahmin Et, Sonra Optimize Et</div>'
+        '<div class="masthead-kicker">DEÜ FOOTBALL ECONOMICS · TÜBİTAK 2209-A · KARAR DESTEK SİSTEMİ</div>'
+        '<div class="masthead-title">Futbol Ekonomisinde Sürdürülebilirlik ve Kadro Optimizasyonu</div>'
         "</div>"
-        "</div>"
-        '<div class="deu-hero-pills">'
-        f'<span class="badge-emerald mono-num">Şampiyon: {html.escape(champ_name.replace("_", " "))} (Test R² = {champ_r2:.4f})</span>'
-        f'<span class="badge-cyan mono-num">{html.escape(universe_txt)}</span>'
-        '<span class="badge-gold">0-1 ILP + TreeSHAP</span>'
+        '<div class="masthead-meta">'
+        '<span class="dot dot-pos"></span>'
+        f'<span>{html.escape(champ_name.replace("_", " "))}</span>'
+        '<span class="masthead-sep">·</span>'
+        f'<span>Test R² {champ_r2:.4f}</span>'
+        '<span class="masthead-sep">·</span>'
+        f'<span>{html.escape(universe_txt)}</span>'
+        '<span class="masthead-sep">·</span>'
+        "<span>2024–25</span>"
         "</div>"
         "</div>"
     )
-    st.markdown(hero_html, unsafe_allow_html=True)
+    st.markdown(masthead_html, unsafe_allow_html=True)
+
+    # Mobile-only active parameter strip (hidden on desktop, displayed at <=768px)
+    mobile_bar_html = (
+        '<div class="mobile-filter-bar">'
+        f'<span class="mobile-filter-val">{html.escape(_mobile_scenario_summary(req))}</span>'
+        '<span class="mobile-filter-hint">Parametreler için sol üst menüyü (&gt;) açın</span>'
+        "</div>"
+    )
+    st.markdown(mobile_bar_html, unsafe_allow_html=True)
 
     active_scored = scored_900 if cohort == "900min" else (scored_500 if scored_500 is not None else scored_900)
     active_shap = shap_900 if cohort == "900min" else (shap_500 if shap_500 is not None else shap_900)
@@ -421,7 +451,7 @@ def main() -> None:
             "Stage 2 makine öğrenmesi puanlama çıktısı (`data/processed/players_scored_900min.parquet`) "
             "henüz diskte bulunamadı. Stage 2 tamamlandığında sayfa otomatik olarak gerçek verilerle dolacaktır."
         )
-        tab_m = st.tabs(["📐 Metodoloji & Proje Hakkında"])[0]
+        tab_m = st.tabs(["Metodoloji"])[0]
         with tab_m:
             render_tab_methodology(ds_summary, er_telemetry)
         return
@@ -432,7 +462,7 @@ def main() -> None:
     # Cache last optimization result in session_state; re-solve when CTA clicked or request changed
     req_sig = (cohort, req.model_dump_json())
     if clicked or "last_opt_result" not in st.session_state or st.session_state.get("last_opt_sig") != req_sig:
-        with st.spinner("0-1 Tamsayılı Doğrusal Programlama çözücüsü en uygun kadroyu hesaplıyor..."):
+        with st.spinner("0-1 ILP çözücüsü kadroyu hesaplıyor..."):
             st.session_state["last_opt_result"] = optimizer.solve(req)
             st.session_state["last_opt_sig"] = req_sig
 
@@ -440,12 +470,12 @@ def main() -> None:
 
     tab1, tab_builder, tab2, tab3, tab4, tab5 = st.tabs(
         [
-            "⚽ Optimum Kadro & Saha (Slayt 17)",
-            "🧩 Kendi Kadronu Kur & Puanla",
-            "💎 Finansal Anomali & Vaka Analizi",
-            "🧠 Model, SHAP XAI & Backtest",
-            "📈 Duyarlılık, Pareto & TFF",
-            "📐 Metodoloji & Proje Hakkında",
+            "Optimum Kadro",
+            "Kadro Kurucu",
+            "Anomali & Vaka",
+            "Model & XAI",
+            "Duyarlılık",
+            "Metodoloji",
         ]
     )
 
