@@ -17,20 +17,70 @@ from app.charts import (
 )
 from app.data_loader import (
     LEAGUE_LABELS_TR,
+    POS_LABELS_TR,
+    build_player_shap_commentary,
     compute_player_radar_profile,
     extract_player_local_shap,
+    humanize_anomaly_class_tr,
+    humanize_club_name,
+    humanize_cohort_tr,
+    humanize_league_name,
+    humanize_sub_position_tr,
 )
 from app.styles import (
     ACCENT_CORAL,
     ACCENT_EMERALD,
     ACCENT_GOLD,
     fmt_eur_m,
-    fmt_pct,
+    fmt_pct_tr,
+    render_chart_guide,
+    render_mobile_scroll_hint,
     render_player_dossier_header,
     render_section_header,
 )
 
-_UI_REV = "2026-12-27-pro1"
+_UI_REV = "2026-12-27-human2"
+
+
+def _case_editorial_story(ckey: str, card: dict[str, Any]) -> str:
+    """Return authentic, fluent Turkish football-economics commentary grounded in live artifact numbers."""
+    if ckey == "jack_grealish":
+        mins = int(card.get("minutes_played", 715))
+        g = int(card.get("goals", 1))
+        a = int(card.get("assists", 1))
+        mv = fmt_eur_m(card.get("market_value_eur"), False, 1)
+        fv = fmt_eur_m(card.get("fair_value_eur"), False, 1)
+        fut = fmt_eur_m(card.get("future_market_value_eur"), False, 1)
+        ret = float(card.get("realized_12m_pct_return", -28.6))
+        return (
+            f"2024–25 sezonunda ligde {mins} dakikada {g} gol ve {a} asist üretmesine rağmen geçmiş €100M şöhreti ve "
+            f"İngiliz pasaport primiyle {mv} fiyat etiketini koruyordu; model {fv} adil değerle şişkin fiyatlamayı işaretledi. "
+            f"2026'da piyasa değerinin {fut} seviyesine ({fmt_pct_tr(ret, signed=True)}) gerilemesi öngörüyü birebir doğruladı."
+        )
+    if ckey == "cengiz_under":
+        hist = card.get("historical_causal_oof_scores", [])
+        last_h = hist[-1] if hist else {}
+        mv23 = fmt_eur_m(last_h.get("market_value_t", 14e6), False, 1)
+        fv23 = fmt_eur_m(last_h.get("fair_value_oof_causal_median", 9.4e6), False, 1)
+        return (
+            f"2024–25'te ligde yalnızca 30 dakika süre alabildiği için sezon ana havuzu dışında kaldı; bir önceki sezon "
+            f"(2023–24, 1.029 dk, 9G 3A) {mv23} fiyatlanırken model {fv23} adil değer uyarısı vermişti. "
+            "Süreklilik kaybı ve yabancı kuralı gevşemesiyle piyasa değeri €14.0M (2024) → €7.5M (2025) → €4.0M (2026) seviyesine indi."
+        )
+    if ckey == "youssef_en_nesyri":
+        mins_str = f"{int(card.get('minutes_played', 2002)):,}".replace(",", ".")
+        g = int(card.get("goals", 20))
+        a = int(card.get("assists", 6))
+        mv = fmt_eur_m(card.get("market_value_eur"), False, 1)
+        fv = fmt_eur_m(card.get("fair_value_eur"), False, 1)
+        fut = fmt_eur_m(card.get("future_market_value_eur"), False, 1)
+        return (
+            f"2024–25'te {mins_str} dakikada {g} gol, {a} asistlik bitiricilikle {mv} piyasa değerine karşılık "
+            f"model tarafından {fv} adil değer biçilerek Süper Lig iskontosu tespit edildi. "
+            f"2026'da 28 yaş eşiği ve ertesi sezonki form/süre dalgalanmasıyla değerinin {fut} seviyesine gerilemesi, "
+            "modelin yalnızca tamamlanan sezon verisine baktığını ve sonraki yılki form düşüşünü önceden bilemeyeceğini şeffaf biçimde gösterir."
+        )
+    return ""
 
 
 def render_tab_scouting(
@@ -41,20 +91,20 @@ def render_tab_scouting(
     case_studies_long: pd.DataFrame | None,
     case_studies_json: dict[str, Any] | None,
 ) -> None:
-    """Render reference case study audits, financial anomaly explorer, and player XAI search."""
+    """Render reference case study audits, financial anomaly explorer, and player dossier search."""
     render_section_header(
-        title="Referans Vaka Denetimleri",
-        eyebrow="OOF DEĞERLEME · 2023–2026 TARİHSEL SERİ",
+        title="Gerçek Hayat Testi: Üç Referans Oyuncu Vakası",
+        eyebrow="2023–2026 Piyasa Takibi",
         subtitle=(
-            "Üç referans vaka (Jack Grealish, Cengiz Ünder, Youssef En-Nesyri) sıfır-sızıntılı "
-            "10-katlı Out-of-Fold ML tahminleri, %90 Conformal güven aralıkları ve 2023–2026 "
-            "gerçek Transfermarkt değer serileriyle denetlenmektedir."
+            "Üç dikkat çekici oyuncuyu (Jack Grealish, Cengiz Ünder ve Youssef En-Nesyri) mercek altına aldık: "
+            "Modelin oyuncunun kendi verisini görmeden yaptığı adil değer tahminleri, 2023–2026 arasında gerçekleşen "
+            "piyasa değeri hareketleriyle ne kadar örtüştü?"
         ),
     )
 
     slide12 = (case_studies_json or {}).get("canva_slide12_cases", {})
     case_specs = [
-        ("jack_grealish", 203460, "Jack Grealish", "İngiliz primi ve itibar histerezisi"),
+        ("jack_grealish", 203460, "Jack Grealish", "Şöhret ve İngiliz pasaportu primi"),
         ("cengiz_under", 341647, "Cengiz Ünder", "Yerli kıtlık primi ve süreklilik kaybı"),
         ("youssef_en_nesyri", 433049, "Youssef En-Nesyri", "Gol verimliliği ve Süper Lig iskontosu"),
     ]
@@ -70,82 +120,80 @@ def render_tab_scouting(
                     mv = float(card["market_value_eur"])
                     fv = float(card["fair_value_eur"])
                     dv = float(card["delta_v_eur"])
-                    z = float(card.get("anomaly_z_score", 0.0))
                     cls = str(card.get("anomaly_class", ""))
                     tag_cls = "tag-pos" if dv >= 0 else "tag-neg"
                     dot_cls = "dot-pos" if dv >= 0 else "dot-neg"
-                    tag_txt = f"{cls} (z={z:+.2f})"
+                    tag_txt = humanize_anomaly_class_tr(cls, dv)
                 else:
                     tag_cls = "tag-warn"
                     dot_cls = "dot-warn"
-                    tag_txt = "2024–25: 30 dk · 2023–24 OOF"
+                    tag_txt = "2023–24 Kesiti · 30 dk Kısıtı"
 
                 head_html = (
-                    '<div style="padding-bottom:0.5rem;margin-bottom:0.55rem;border-bottom:1px solid #1E2128;">'
-                    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.4rem;flex-wrap:wrap;">'
-                    f'<div style="font-size:1.0rem;font-weight:600;color:#F4F4F5;">{html.escape(pname)}</div>'
-                    f'<span class="{tag_cls} mono-num"><span class="dot {dot_cls}"></span>{html.escape(tag_txt)}</span>'
+                    '<div class="case-head">'
+                    '<div class="case-top">'
+                    f'<div class="case-name">{html.escape(pname)}</div>'
+                    f'<span class="{tag_cls}"><span class="dot {dot_cls}"></span>{html.escape(tag_txt)}</span>'
                     "</div>"
-                    f'<div style="font-size:0.76rem;color:#71717A;margin-top:0.18rem;">{html.escape(subtitle)}</div>'
+                    f'<div class="case-sub">{html.escape(subtitle)}</div>'
                     "</div>"
                 )
                 st.markdown(head_html, unsafe_allow_html=True)
 
                 if has_live_score:
                     m1, m2 = st.columns(2, gap="small")
-                    m1.metric("2024–25 TM Değeri", fmt_eur_m(mv))
-                    m2.metric("ML Adil Değer (V̂)", fmt_eur_m(fv), fmt_eur_m(dv, signed=True))
+                    m1.metric("2024–25 Piyasa Değeri", fmt_eur_m(mv))
+                    m2.metric("Modelin Biçtiği Değer", fmt_eur_m(fv), fmt_eur_m(dv, signed=True))
 
-                    meta_line = (
-                        f"{card.get('club_name')} ({card.get('league_id')}) · "
-                        f"{card.get('minutes_played')} dk · {card.get('goals')}G {card.get('assists')}A · "
-                        f"Havuz: {card.get('cohort')}"
+                    club_tr = humanize_club_name(str(card.get("club_name", "")))
+                    lg_tr = humanize_league_name(str(card.get("league_id", "")), short=True)
+                    cohort_tr = humanize_cohort_tr(str(card.get("cohort", "")))
+                    mins_fmt = f"{int(card.get('minutes_played', 0)):,}".replace(",", ".")
+                    st.caption(
+                        f"{club_tr} ({lg_tr}) · {mins_fmt} dk · "
+                        f"{card.get('goals', 0)} gol, {card.get('assists', 0)} asist · {cohort_tr}"
                     )
-                    st.caption(meta_line)
 
                     if card.get("future_market_value_eur") is not None:
                         ret_val = float(card.get("realized_12m_pct_return", 0.0))
                         ret_col = ACCENT_EMERALD if ret_val >= 0 else ACCENT_CORAL
                         shift_html = (
                             '<div class="case-shift-box">'
-                            '<span style="color:#71717A;">2024–25 → 2026 Gerçekleşen</span>'
+                            '<span class="case-shift-lbl">2024–25 → 2026 Gerçekleşen</span>'
                             f'<span class="mono-num" style="font-weight:600;color:{ret_col};">'
-                            f'{fmt_eur_m(card["future_market_value_eur"])} ({fmt_pct(ret_val, signed=True)})'
+                            f'{fmt_eur_m(card["future_market_value_eur"])} ({fmt_pct_tr(ret_val, signed=True)})'
                             "</span>"
                             "</div>"
                         )
                         st.markdown(shift_html, unsafe_allow_html=True)
-                    else:
-                        st.markdown(
-                            '<div class="case-shift-box">'
-                            '<span style="color:#71717A;">2026 İzleme</span>'
-                            '<span class="mono-num" style="color:#A1A1AA;">Tarihsel seri aşağıda</span>'
-                            "</div>",
-                            unsafe_allow_html=True,
-                        )
                 else:
                     hist = card.get("historical_causal_oof_scores", [])
                     if hist:
                         last_h = hist[-1]
+                        mv_h = float(last_h["market_value_t"])
+                        fv_h = float(last_h["fair_value_oof_causal_median"])
                         m1, m2 = st.columns(2, gap="small")
                         m1.metric(
-                            f"{last_h['season_t']}–{str(last_h['season_t']+1)[-2:]} TM",
-                            fmt_eur_m(last_h["market_value_t"]),
+                            f"{last_h['season_t']}–{str(last_h['season_t']+1)[-2:]} Piyasa Değeri",
+                            fmt_eur_m(mv_h),
                         )
                         m2.metric(
-                            "Nedensel OOF (V̂)",
-                            fmt_eur_m(last_h["fair_value_oof_causal_median"]),
-                            f"Fark {last_h['fark_log_t']:+.2f}",
+                            "2023–24 Model Tahmini",
+                            fmt_eur_m(fv_h),
+                            fmt_eur_m(fv_h - mv_h, signed=True),
                         )
-                    if card.get("note"):
-                        st.caption(str(card["note"])[:145] + ("…" if len(str(card["note"])) > 145 else ""))
+                    st.caption("Fenerbahçe (Süper Lig) · 2024–25'te 30 dk oynadığı için 2023–24 verisiyle değerlendirildi")
                     st.markdown(
                         '<div class="case-shift-box">'
-                        '<span style="color:#71717A;">2024–25 → 2026 Dönüşüm</span>'
-                        f'<span class="mono-num" style="font-weight:600;color:{ACCENT_GOLD};">30 dk eşik altı · Düşüş teyitli</span>'
+                        '<span class="case-shift-lbl">2024 → 2026 Seyri</span>'
+                        f'<span class="mono-num" style="font-weight:600;color:{ACCENT_GOLD};">€14.0M → €7.5M → €4.0M</span>'
                         "</div>",
                         unsafe_allow_html=True,
                     )
+
+                story = _case_editorial_story(ckey, card)
+                if story:
+                    st.markdown(f'<div class="case-story">{html.escape(story)}</div>', unsafe_allow_html=True)
 
                 if case_studies_long is not None:
                     traj = case_studies_long[case_studies_long["player_id"] == pid]
@@ -158,8 +206,13 @@ def render_tab_scouting(
 
     # 2. Interactive Anomaly Scatter & Scout Explorer
     render_section_header(
-        title="Küresel Finansal Anomali Haritası (6 Lig)",
-        eyebrow="LOG-LOG DEĞERLEME TARAYICISI",
+        title="6 Ligde Piyasa Fiyatı — Adil Değer Haritası",
+        eyebrow="Transfer Fırsatı Tarayıcısı",
+        subtitle=(
+            "Lig, mevki, yaş ve piyasa değeri filtrelerini kullanarak 6 büyük ligde değerinin altında "
+            "veya üstünde fiyatlanan oyuncuları anlık tarayın."
+        ),
+        ruled=True,
     )
     with st.container(border=True):
         f1, f2 = st.columns([1.35, 1.0], gap="small")
@@ -176,14 +229,15 @@ def render_tab_scouting(
                 "Mevki Filtresi",
                 options=["GK", "DEF", "MID", "FWD"],
                 default=["GK", "DEF", "MID", "FWD"],
+                format_func=lambda p: POS_LABELS_TR.get(p, p),
                 key="scout_pos",
             )
 
         f3, f4 = st.columns(2, gap="small")
         with f3:
-            max_age_f = st.slider("Maksimum Yaş", 18, 38, 34, key="scout_age")
+            max_age_f = st.slider("En Yüksek Yaş", 18, 38, 34, key="scout_age")
         with f4:
-            max_mv_f = st.slider("Maksimum Piyasa Değeri (€M)", 1, 200, 120, key="scout_mv")
+            max_mv_f = st.slider("En Yüksek Piyasa Değeri (€M)", 1, 200, 120, key="scout_mv")
 
         filtered = scored_900[
             scored_900["league_id"].isin(sel_leagues)
@@ -193,18 +247,25 @@ def render_tab_scouting(
         ].copy()
 
         if filtered.empty:
-            st.warning("Seçilen filtrelerle eşleşen oyuncu bulunamadı.")
+            st.warning("Seçilen filtrelerle eşleşen oyuncu bulunamadı. Filtre sınırlarını biraz genişletebilirsiniz.")
             return
 
         n_under_f = int((filtered["delta_v_eur"] > 0).sum())
         n_over_f = int((filtered["delta_v_eur"] < 0).sum())
+        filt_n_str = f"{len(filtered):,}".replace(",", ".")
+        tot_n_str = f"{len(scored_900):,}".replace(",", ".")
         st.markdown(
             '<div class="meta-strip" style="margin-top:0.35rem;margin-bottom:0.45rem;">'
-            f'<span class="meta-item"><span class="meta-key">Kapsam</span><span class="meta-val mono-num">{len(filtered):,} / {len(scored_900):,}</span></span>'
-            f'<span class="meta-item"><span class="dot dot-pos"></span><span class="meta-val mono-num">ΔV &gt; 0: {n_under_f:,}</span></span>'
-            f'<span class="meta-item"><span class="dot dot-neg"></span><span class="meta-val mono-num">ΔV &lt; 0: {n_over_f:,}</span></span>'
-            "</div>",
+            f'<span class="meta-item"><span class="meta-key">Eşleşen Oyuncu</span><span class="meta-val mono-num">{filt_n_str} / {tot_n_str}</span></span>'
+            f'<span class="meta-item"><span class="dot dot-pos"></span><span class="meta-val mono-num">Fırsat (Ucuz): {n_under_f:,}</span></span>'.replace(",", ".")
+            + f'<span class="meta-item"><span class="dot dot-neg"></span><span class="meta-val mono-num">Pahalı (Şişkin): {n_over_f:,}</span></span>'.replace(",", ".")
+            + "</div>",
             unsafe_allow_html=True,
+        )
+        render_chart_guide(
+            "Kesikli altın çizgi tam adil fiyatlama sınırıdır. Çizginin <strong>üzerindeki yeşil noktalar</strong> "
+            "performansına kıyasla ucuz (fırsat), <strong>altındaki kırmızı noktalar</strong> ise şöhret veya beklenti primiyle "
+            "pahalı fiyatlanan oyuncuları gösterir. Detay görmek için herhangi bir noktanın üzerine gelin."
         )
         st.plotly_chart(
             build_anomaly_scatter_chart(filtered, highlight_ids=[433049, 203460]),
@@ -225,13 +286,17 @@ def render_tab_scouting(
         "market_value_eur",
         "fair_value_eur",
         "delta_v_eur",
-        "fark_log",
-        "anomaly_z_score",
     ]
     disp_cols = [c for c in disp_cols if c in filtered.columns]
 
     def _fmt_scout_table(sub: pd.DataFrame) -> pd.DataFrame:
         out = sub[disp_cols].copy()
+        if "club_name" in out.columns:
+            out["club_name"] = out["club_name"].map(lambda c: humanize_club_name(str(c)))
+        if "league_id" in out.columns:
+            out["league_id"] = out["league_id"].map(lambda l: humanize_league_name(str(l), short=True))
+        if "canonical_sub_pos" in out.columns:
+            out["canonical_sub_pos"] = out["canonical_sub_pos"].map(lambda p: humanize_sub_position_tr(str(p)))
         for mc in ("market_value_eur", "fair_value_eur", "delta_v_eur"):
             if mc in out.columns:
                 out[mc] = (out[mc] / 1e6).round(2)
@@ -239,10 +304,6 @@ def render_tab_scouting(
             out["age_at_snapshot"] = out["age_at_snapshot"].round(1)
         if "perf_score_0_100" in out.columns:
             out["perf_score_0_100"] = out["perf_score_0_100"].round(1)
-        if "fark_log" in out.columns:
-            out["fark_log"] = out["fark_log"].round(3)
-        if "anomaly_z_score" in out.columns:
-            out["anomaly_z_score"] = out["anomaly_z_score"].round(2)
         return out.rename(
             columns={
                 "player_name": "Oyuncu",
@@ -250,63 +311,65 @@ def render_tab_scouting(
                 "league_id": "Lig",
                 "canonical_sub_pos": "Mevki",
                 "age_at_snapshot": "Yaş",
-                "minutes_played": "Dk",
-                "perf_score_0_100": "Perf",
-                "market_value_eur": "V (€M)",
-                "fair_value_eur": "V̂ (€M)",
-                "delta_v_eur": "ΔV (€M)",
-                "fark_log": "Fark",
-                "anomaly_z_score": "Z",
+                "minutes_played": "Süre (dk)",
+                "perf_score_0_100": "Performans",
+                "market_value_eur": "Piyasa (€M)",
+                "fair_value_eur": "Adil Değer (€M)",
+                "delta_v_eur": "Fark (€M)",
             }
         )
 
     scout_col_cfg = {
         "Yaş": st.column_config.NumberColumn("Yaş", format="%.1f"),
-        "Dk": st.column_config.NumberColumn("Dk", format="%d"),
-        "Perf": st.column_config.ProgressColumn("Perf", min_value=0, max_value=100, format="%.1f"),
-        "V (€M)": st.column_config.NumberColumn("V (€M)", format="€%.2fM"),
-        "V̂ (€M)": st.column_config.NumberColumn("V̂ (€M)", format="€%.2fM"),
-        "ΔV (€M)": st.column_config.NumberColumn("ΔV (€M)", format="€%.2fM"),
-        "Fark": st.column_config.NumberColumn("Fark", format="%.3f"),
-        "Z": st.column_config.NumberColumn("Z", format="%.2f"),
+        "Süre (dk)": st.column_config.NumberColumn("Süre (dk)", format="%d"),
+        "Performans": st.column_config.ProgressColumn("Performans", min_value=0, max_value=100, format="%.1f"),
+        "Piyasa (€M)": st.column_config.NumberColumn("Piyasa (€M)", format="€%.2fM"),
+        "Adil Değer (€M)": st.column_config.NumberColumn("Adil Değer (€M)", format="€%.2fM"),
+        "Fark (€M)": st.column_config.NumberColumn(
+            "Fark (€M)", format="€%.2fM", help="Adil Değer − Piyasa Değeri"
+        ),
     }
 
     with t_left:
         with st.container(border=True):
             render_section_header(
-                title="En Yüksek Pozitif Fırsat — İlk 20",
-                eyebrow="UNDERVALUED LİSTESİ",
+                title="En Yüksek Değer Fırsatları — İlk 20",
+                eyebrow="Değerinin Altında Fiyatlananlar",
             )
+            render_mobile_scroll_hint()
             top_u = filtered.sort_values("delta_v_eur", ascending=False).head(20)
             st.dataframe(_fmt_scout_table(top_u), width="stretch", hide_index=True, column_config=scout_col_cfg)
 
     with t_right:
         with st.container(border=True):
             render_section_header(
-                title="En Yüksek Değerleme Primi — İlk 20",
-                eyebrow="OVERVALUED RİSK LİSTESİ",
+                title="En Yüksek Aşırı Fiyatlanma Riski — İlk 20",
+                eyebrow="Değerinin Üstünde Fiyatlananlar",
             )
+            render_mobile_scroll_hint()
             top_o = filtered.sort_values("delta_v_eur", ascending=True).head(20)
             st.dataframe(_fmt_scout_table(top_o), width="stretch", hide_index=True, column_config=scout_col_cfg)
 
-    # 3. Interactive Single-Player Search + Radar + LMDI SHAP Inspector
+    # 3. Interactive Single-Player Search + Radar + Valuation Drivers Dossier
+    render_section_header(
+        title="Bireysel Oyuncu Arama ve Değerleme Karnesi",
+        eyebrow="500+ Dakika Geniş Havuzu",
+        subtitle="6 ligde en az 500 dakika oynamış herhangi bir oyuncuyu arayıp değerini hangi etkenlerin belirlediğini görün.",
+        ruled=True,
+    )
     with st.container(border=True):
-        render_section_header(
-            title="Bireysel Oyuncu Arama ve Yerel SHAP Analizi",
-            eyebrow="500+ DK HAVUZU · XAI DOSYASI",
-        )
         search_pool = scored_500 if scored_500 is not None else scored_900
         shap_pool = shap_500 if (scored_500 is not None and shap_500 is not None) else shap_900
 
         names_map = {
-            f"{r.player_name} ({r.club_name} · {r.league_id} · {r.canonical_sub_pos} · V {fmt_eur_m(r.market_value_eur, False, 1)})": int(
-                r.player_id
-            )
+            f"{r.player_name} — {humanize_club_name(str(r.club_name))} "
+            f"({humanize_league_name(str(r.league_id), short=True)} · {humanize_sub_position_tr(str(r.canonical_sub_pos))} · "
+            f"Piyasa {fmt_eur_m(r.market_value_eur, False, 1)})": int(r.player_id)
             for r in search_pool.sort_values("market_value_eur", ascending=False).itertuples(index=False)
         }
         default_label = next((k for k in names_map if "En-Nesyri" in k), next(iter(names_map)))
         chosen_lbl = st.selectbox(
-            "Oyuncu ara (500+ dk havuzu, Grealish ve En-Nesyri dahil)",
+            "Oyuncu ara (Grealish ve En-Nesyri dâhil 2.229 oyuncu)",
             options=list(names_map.keys()),
             index=list(names_map.keys()).index(default_label),
             key="scout_player_search",
@@ -326,11 +389,13 @@ def render_tab_scouting(
             if "fair_value_ci90_high" in p_row.index and pd.notna(p_row["fair_value_ci90_high"])
             else None
         )
+        pos_tr = POS_LABELS_TR.get(str(p_row["position_group"]), str(p_row["position_group"]))
+        sub_tr = humanize_sub_position_tr(str(p_row.get("canonical_sub_pos", "")))
         render_player_dossier_header(
             player_name=str(p_row["player_name"]),
-            club_name=str(p_row["club_name"]),
-            league_id=str(p_row["league_id"]),
-            position_label=f"{p_row['position_group']} · {p_row.get('canonical_sub_pos', '')}",
+            club_name=humanize_club_name(str(p_row["club_name"])),
+            league_id=humanize_league_name(str(p_row["league_id"]), short=True),
+            position_label=f"{pos_tr} · {sub_tr}",
             age=float(p_row["age_at_snapshot"]),
             delta_v_eur=float(p_row["delta_v_eur"]),
             anomaly_class=str(p_row.get("anomaly_class", "")),
@@ -338,6 +403,16 @@ def render_tab_scouting(
             ci_high_eur=ci_hi,
             is_turkish=int(p_row.get("is_foreign_tr", 1)) == 0,
         )
+
+        loc_shap = extract_player_local_shap(shap_pool, chosen_pid, top_n=10)
+        if loc_shap is not None:
+            commentary = build_player_shap_commentary(
+                str(p_row["player_name"]),
+                float(p_row["market_value_eur"]),
+                loc_shap,
+            )
+            if commentary:
+                render_chart_guide(commentary, label="Değerleme Yorumu:")
 
         sc1, sc2 = st.columns([1.0, 1.35], gap="large")
         with sc1:
@@ -348,7 +423,6 @@ def render_tab_scouting(
                 config=PLOTLY_CONFIG,
             )
         with sc2:
-            loc_shap = extract_player_local_shap(shap_pool, chosen_pid, top_n=10)
             if loc_shap is not None:
                 st.plotly_chart(
                     build_local_shap_chart(
@@ -362,4 +436,4 @@ def render_tab_scouting(
                     config=PLOTLY_CONFIG,
                 )
             else:
-                st.info("Bu oyuncu için yerel SHAP matrisi mevcut değil.")
+                st.info("Bu oyuncu için yerel etken ayrıştırması mevcut değil.")

@@ -1,4 +1,4 @@
-"""Tab 2: İnteraktif Kadro Kurucu — Institutional Scoreboard, Tactical Slot Selector & ILP Comparison."""
+"""Tab 2: İnteraktif Kadro Kurucu — Editorial Scoreboard, Mobile-Ergonomic Slot Selector & AI Duel."""
 
 from __future__ import annotations
 
@@ -6,6 +6,8 @@ import hashlib
 import html
 import math
 from typing import Any
+
+from app.pitch_viz import render_custom_builder_pitch
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,19 +22,28 @@ from app.charts import (
 )
 from app.data_loader import (
     LEAGUE_LABELS_TR,
+    POS_LABELS_TR,
+    build_player_shap_commentary,
     compute_player_radar_profile,
     extract_player_local_shap,
+    humanize_club_name,
+    humanize_league_name,
+    humanize_sub_position_tr,
     load_optimizer,
 )
-from app.pitch_viz import render_custom_builder_pitch
 from app.styles import (
     ACCENT_CORAL,
     ACCENT_EMERALD,
     ACCENT_GOLD,
+    BORDER_SUBTLE,
     TEXT_MUTED,
     TEXT_PRIMARY,
     fmt_eur_m,
+    fmt_pct_tr,
+    render_chart_guide,
+    render_editorial_lead,
     render_kpi_cards,
+    render_mobile_scroll_hint,
     render_player_dossier_header,
     render_section_header,
 )
@@ -45,11 +56,11 @@ from src.optimization.tactical import (
     player_role_compatibility_score,
 )
 
-_UI_REV = "2026-12-27-pro1"
+_UI_REV = "2026-12-27-human2"
 
 BUILDER_FORMATIONS: tuple[str, ...] = ("4-2-3-1", "4-3-3", "3-5-2", "4-4-2", "3-4-3")
 
-# Balanced tactical rows (max 4 buttons per row; zero empty spacer columns on mobile)
+# Balanced tactical rows (4-slot rows auto-split into two clean 2-button rows so desktop & mobile never cramp)
 FORMATION_ROWS: dict[str, list[list[str]]] = {
     "4-2-3-1": [["ST"], ["LW", "AM", "RW"], ["LDM", "RDM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
     "4-3-3": [["LW", "ST", "RW"], ["LCM", "DM", "RCM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
@@ -74,7 +85,7 @@ _COMPAT_SCORE_MAP: dict[int, tuple[float, str]] = {
 }
 
 
-def _short_btn_name(full_name: str, max_len: int = 11) -> str:
+def _short_btn_name(full_name: str, max_len: int = 13) -> str:
     parts = str(full_name).strip().split()
     if not parts:
         return "Oyuncu"
@@ -90,20 +101,20 @@ def _anomaly_visual_meta(anomaly_class: str, fark_log: float) -> tuple[str, str,
     """Return (canonical_class, text_tag, short_tr_label, dot_cls, hex_color) with zero emojis."""
     cls = str(anomaly_class or "").strip()
     if cls == "Undervalued" or (not cls and fark_log >= 0.14):
-        return "Undervalued", "[Fırsat]", "Fırsat", "dot-pos", ACCENT_EMERALD
+        return "Undervalued", "Fırsat ·", "Değer Fırsatı", "dot-pos", ACCENT_EMERALD
     if cls == "Overvalued" or (not cls and fark_log <= -0.13):
-        return "Overvalued", "[Şişkin]", "Şişkin", "dot-neg", ACCENT_CORAL
-    return "Fairly Valued", "[Adil]", "Adil Değer", "dot-warn", ACCENT_GOLD
+        return "Overvalued", "Şişkin ·", "Şişkin Değerli", "dot-neg", ACCENT_CORAL
+    return "Fairly Valued", "Adil ·", "Adil Değer", "dot-warn", ACCENT_GOLD
 
 
 def _grade_from_score(score: float, filled_count: int) -> tuple[str, str, str]:
-    """Map Overall Squad Score (0-100) to letter grade, understated Turkish verdict, and accent hex."""
+    """Map Overall Squad Score (0-100) to letter grade, editorial Turkish verdict, and accent hex."""
     if filled_count == 0:
-        return "—", "Başlamak için aşağıdan bir mevki seçerek oyuncu ekleyin", TEXT_MUTED
+        return "—", "Başlamak için bir mevkiye dokunun veya hazır 11 yükleyin", TEXT_MUTED
     if score >= 86.0:
         return "S", "Üst düzey verimli ve sürdürülebilir kadro", ACCENT_EMERALD
     if score >= 80.0:
-        return "A+", "Yüksek performans ve güçlü değerleme dengesi", ACCENT_EMERALD
+        return "A+", "Yüksek saha kalitesi ve güçlü değerleme dengesi", ACCENT_EMERALD
     if score >= 74.0:
         return "A", "Sağlıklı maliyet yapısı ve dengeli kadro", ACCENT_EMERALD
     if score >= 67.0:
@@ -111,7 +122,7 @@ def _grade_from_score(score: float, filled_count: int) -> tuple[str, str, str]:
     if score >= 60.0:
         return "B", "Orta seviye — değerleme veya mevki iyileştirmesine açık", ACCENT_GOLD
     if score >= 52.0:
-        return "C", "Değerleme primi veya taktik uyum riski mevcut", ACCENT_GOLD
+        return "C", "Aşırı fiyatlanma veya mevki uyumu riski mevcut", ACCENT_GOLD
     return "D", "Yüksek değerleme riski ve maliyet dengesizliği", ACCENT_CORAL
 
 
@@ -171,16 +182,16 @@ def evaluate_custom_squad(
 
         risk_reasons: list[str] = []
         if anom_cls == "Overvalued":
+            pct_over = ((mv - fv) / max(fv, 1.0)) * 100.0
             risk_reasons.append(
-                f"Şişkin değerleme: piyasa fiyatı ML adil değerinin {fmt_eur_m(abs(dv))} üzerinde "
-                f"(Fark={fark_log:+.2f}, z={z_score:+.2f})"
+                f"Şişkin değerleme: piyasa etiketi adil değerin {fmt_eur_m(abs(dv))} (%{pct_over:.0f}) üzerinde"
             )
         if compat == 0:
-            risk_reasons.append(
-                f"Mevki dışı yerleştirme: {row.get('canonical_sub_pos', row.get('position_group', '?'))} → {slot.label}"
-            )
+            nat_pos = humanize_sub_position_tr(str(row.get("canonical_sub_pos", row.get("position_group", ""))))
+            tgt_pos = humanize_sub_position_tr(slot.label)
+            risk_reasons.append(f"Mevki dışı görev: {nat_pos} → {tgt_pos}")
         if age >= 31.0 and dv < 0:
-            risk_reasons.append(f"Yeniden satış eşiği üstü yaş ({age:.1f}y) ve negatif anomali")
+            risk_reasons.append(f"Satış değeri riski: {age:.1f} yaş ve pahalı fiyat etiketi")
 
         ev = {
             "slot_id": slot.slot_id,
@@ -271,19 +282,13 @@ def evaluate_custom_squad(
     tr_cnt = filled_cnt - foreign_cnt
     u23_cnt = sum(e["is_u23"] for e in evs)
 
-    # 1. On-Pitch Performance Pillar (35%)
     perf_pillar = float(np.clip(avg_perf, 0.0, 100.0))
-
-    # 2. Financial Health & Anomaly Efficiency Pillar (30%)
     fark_component = float(np.clip(58.0 + 55.0 * avg_fark, 0.0, 100.0))
     mix_component = (n_under * 100.0 + n_fair * 64.0 + n_over * 16.0) / filled_cnt
     severe_pen = min(20.0, n_severe_over * 4.5)
     financial_pillar = float(np.clip(0.50 * fark_component + 0.50 * mix_component - severe_pen, 0.0, 100.0))
-
-    # 3. Tactical & Positional Compatibility Pillar (15%)
     tactical_pillar = float(np.clip(np.mean([e["compat_points"] for e in evs]), 0.0, 100.0))
 
-    # 4. Age Sustainability & Resale Upside Pillar (10%)
     if 23.0 <= avg_age <= 26.5:
         age_base = 94.0
     elif avg_age < 23.0:
@@ -293,7 +298,6 @@ def evaluate_custom_squad(
     u23_bonus = min(6.0, (u23_cnt / filled_cnt) * 20.0)
     age_pillar = float(np.clip(age_base + u23_bonus, 0.0, 100.0))
 
-    # 5. Squad Balance, TFF Domestic Readiness & Value Efficiency Pillar (10%)
     val_ratio = total_fv / max(total_mv, 1.0)
     ratio_score = float(np.clip(50.0 + (val_ratio - 1.0) * 65.0, 15.0, 100.0))
     foreign_share = foreign_cnt / filled_cnt
@@ -302,9 +306,9 @@ def evaluate_custom_squad(
 
     pillars = [
         {"key": "perf", "label_tr": "Saha İçi Performans", "weight": 0.35, "score": round(perf_pillar, 1)},
-        {"key": "financial", "label_tr": "Finansal Sağlık (Anomali)", "weight": 0.30, "score": round(financial_pillar, 1)},
+        {"key": "financial", "label_tr": "Finansal Sağlık (Değerleme)", "weight": 0.30, "score": round(financial_pillar, 1)},
         {"key": "tactical", "label_tr": "Taktik & Mevki Uyumu", "weight": 0.15, "score": round(tactical_pillar, 1)},
-        {"key": "age", "label_tr": "Yaş & Sürdürülebilirlik", "weight": 0.10, "score": round(age_pillar, 1)},
+        {"key": "age", "label_tr": "Yaş & Satış Potansiyeli", "weight": 0.10, "score": round(age_pillar, 1)},
         {"key": "balance", "label_tr": "Maliyet Verimliliği & TFF", "weight": 0.10, "score": round(balance_pillar, 1)},
     ]
 
@@ -398,24 +402,68 @@ def _build_preset_squad(
     return assigned
 
 
+def _build_scouting_diagnosis(eval_rep: dict[str, Any]) -> str:
+    """Build a crisp 2-sentence Turkish scouting diagnosis from the custom squad's live pillars & players."""
+    pillars = eval_rep.get("pillars", [])
+    evs = list(eval_rep.get("slot_evaluations", {}).values())
+    counts = eval_rep["counts"]
+    if not pillars or not evs:
+        return ""
+
+    best_p = max(pillars, key=lambda p: p["score"])
+    worst_p = min(pillars, key=lambda p: p["score"])
+
+    s1 = (
+        f"Kadronuzun en güçlü yönü <strong>{html.escape(best_p['label_tr'])}</strong> ({best_p['score']:.1f}/100) iken, "
+        f"puanı en çok aşağı çeken alan <strong>{html.escape(worst_p['label_tr'])}</strong> ({worst_p['score']:.1f}/100)."
+    )
+
+    over_players = sorted([e for e in evs if e["anomaly_class"] == "Overvalued"], key=lambda x: x["delta_v_eur"])
+    under_players = sorted([e for e in evs if e["anomaly_class"] == "Undervalued"], key=lambda x: x["delta_v_eur"], reverse=True)
+
+    if over_players:
+        top_o = over_players[0]
+        s2 = (
+            f" Özellikle <strong>{html.escape(top_o['player_name'])}</strong> "
+            f"({html.escape(humanize_club_name(top_o['club_name']))}, {fmt_eur_m(top_o['delta_v_eur'], True, 1)}) "
+            f"gibi {counts['overvalued']} şişkin değerli oyuncu bütçeye ekstra prim yüklüyor"
+        )
+        if counts["out_of_position"] > 0:
+            s2 += f"; ayrıca {counts['out_of_position']} oyuncunun doğal mevkisi dışında kalması taktik uyumu düşürüyor."
+        else:
+            s2 += " — bu mevkilerde fırsat oyuncularına yönelerek skoru hızla yükseltebilirsiniz."
+    elif under_players:
+        top_u = under_players[0]
+        s2 = (
+            f" <strong>{html.escape(top_u['player_name'])}</strong> "
+            f"({html.escape(humanize_club_name(top_u['club_name']))}, {fmt_eur_m(top_u['delta_v_eur'], True, 1)}) "
+            f"liderliğinde {counts['undervalued']} fırsat oyuncusuyla sağlıklı bir maliyet dengesi kurulmuş."
+        )
+    else:
+        s2 = " Oyuncular büyük ölçüde adil piyasa bandında fiyatlanıyor; birkaç yüksek fırsatlı oyuncuyla değer avantajı artırılabilir."
+
+    return s1 + s2
+
+
 @st.dialog("Mevki İçin Oyuncu Seç", width="large")
 def _open_slot_picker_dialog(
     slot: TacticalSlot,
     pool_df: pd.DataFrame,
     current_assignments: dict[str, int],
 ) -> None:
-    """Modal searchable player picker with filter row and concise candidate dossier."""
+    """Modal searchable player picker with Turkish sub-position labels and concise candidate dossier."""
     current_pid = current_assignments.get(slot.slot_id)
     taken_other_pids = {
         int(pid) for sid, pid in current_assignments.items() if sid != slot.slot_id and pid is not None
     }
 
-    pref_str = ", ".join(sorted(slot.preferred_tm_sub_positions))
+    pref_tr = ", ".join(sorted({humanize_sub_position_tr(p) for p in slot.preferred_tm_sub_positions}))
+    slot_pos_tr = POS_LABELS_TR.get(slot.position_group, slot.position_group)
     st.markdown(
         f'<div class="meta-strip" style="margin-bottom:0.65rem;">'
-        f'<span class="tag mono-num">{html.escape(slot.label)} · {html.escape(slot.position_group)}</span>'
-        f'<span class="meta-item"><span class="meta-key">Önerilen roller</span>'
-        f'<span class="meta-val">{html.escape(pref_str)}</span></span>'
+        f'<span class="tag">{html.escape(humanize_sub_position_tr(slot.label))} ({html.escape(slot.label)}) · {html.escape(slot_pos_tr)}</span>'
+        f'<span class="meta-note"><span class="meta-key">Önerilen roller:</span>'
+        f'<span class="meta-val">{html.escape(pref_tr)}</span></span>'
         "</div>",
         unsafe_allow_html=True,
     )
@@ -434,9 +482,9 @@ def _open_slot_picker_dialog(
             "Sıralama",
             options=["market_value_eur", "perf_score_0_100", "delta_v_eur", "player_name"],
             format_func=lambda k: {
-                "market_value_eur": "Piyasa Değeri (Azalan)",
-                "perf_score_0_100": "Performans Skoru (0–100)",
-                "delta_v_eur": "Net Fırsat (ΔV)",
+                "market_value_eur": "Piyasa Değeri (Yüksekten Düşüğe)",
+                "perf_score_0_100": "Saha Performansı (0–100)",
+                "delta_v_eur": "En Yüksek Değer Fırsatı",
                 "player_name": "İsme Göre (A–Z)",
             }[k],
             key=f"dlg_sort_{slot.slot_id}",
@@ -477,7 +525,7 @@ def _open_slot_picker_dialog(
         cand = cand[cand["_compat"] > 0]
 
     if cand.empty:
-        st.warning("Seçilen filtrede uygun oyuncu bulunamadı. Mevki veya lig filtresini gevşetin.")
+        st.warning("Seçilen filtrede uygun oyuncu bulunamadı. Mevki veya lig filtresini gevşetebilirsiniz.")
         return
 
     ascending = sort_by == "player_name"
@@ -490,13 +538,16 @@ def _open_slot_picker_dialog(
     for idx, r in enumerate(cand.itertuples(index=False)):
         pid = int(r.player_id)
         _, tag_txt, _, _, _ = _anomaly_visual_meta(str(getattr(r, "anomaly_class", "")), float(r.fark_log))
+        club_tr = humanize_club_name(str(r.club_name))
+        lg_tr = humanize_league_name(str(r.league_id), short=True)
+        sub_tr = humanize_sub_position_tr(str(r.canonical_sub_pos))
         lbl = (
-            f"{tag_txt} {r.player_name} — {r.club_name} ({r.league_id} · {r.canonical_sub_pos}) · "
-            f"V {fmt_eur_m(r.market_value_eur, False, 1)} · ΔV {fmt_eur_m(r.delta_v_eur, True, 1)} · "
-            f"P {float(r.perf_score_0_100):.0f}"
+            f"{tag_txt} {r.player_name} — {club_tr} ({lg_tr} · {sub_tr}) · "
+            f"Piyasa {fmt_eur_m(r.market_value_eur, False, 1)} · "
+            f"Fırsat {fmt_eur_m(r.delta_v_eur, True, 1)} · Perf {float(r.perf_score_0_100):.0f}"
         )
         if lbl in label_to_pid:
-            lbl = f"{lbl} [#{pid}]"
+            lbl = f"{lbl} (#{pid})"
         label_to_pid[lbl] = pid
         labels_list.append(lbl)
         if current_pid is not None and pid == int(current_pid):
@@ -504,7 +555,7 @@ def _open_slot_picker_dialog(
 
     opt_sig = hashlib.md5(f"{slot.slot_id}|{pos_only}|{sel_league}|{sort_by}|{len(labels_list)}".encode()).hexdigest()[:10]
     chosen_lbl = st.selectbox(
-        f"Oyuncu ara ve seç ({len(labels_list):,} aday)",
+        f"Oyuncu ara ve seç ({len(labels_list):,} aday)".replace(",", "."),
         options=labels_list,
         index=default_idx,
         key=f"dlg_player_pick_{opt_sig}",
@@ -522,30 +573,31 @@ def _open_slot_picker_dialog(
 
     with st.container(border=True):
         preview_html = (
-            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">'
+            '<div class="dossier-top" style="margin-bottom:0.55rem;">'
             "<div>"
-            f'<div style="font-size:1.0rem;font-weight:600;color:#F4F4F5;">{html.escape(str(p_row["player_name"]))}</div>'
-            f'<div style="font-size:0.77rem;color:#71717A;">{html.escape(str(p_row["club_name"]))} · '
-            f'{html.escape(str(p_row["league_id"]))} · {html.escape(str(p_row.get("canonical_sub_pos", "")))}</div>'
+            f'<div class="dossier-name">{html.escape(str(p_row["player_name"]))}</div>'
+            f'<div class="dossier-meta">{html.escape(humanize_club_name(str(p_row["club_name"])))} · '
+            f'{html.escape(humanize_league_name(str(p_row["league_id"]), short=True))} · '
+            f'{html.escape(humanize_sub_position_tr(str(p_row.get("canonical_sub_pos", ""))))}</div>'
             "</div>"
             '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;">'
-            f'<span class="{tag_cls} mono-num"><span class="dot {p_dot}"></span>{p_anom_tr} (z={float(p_row.get("anomaly_z_score", 0.0)):+.2f})</span>'
-            f'<span class="{compat_cls}">Uyum: {compat_tr}</span>'
+            f'<span class="{tag_cls}"><span class="dot {p_dot}"></span>{html.escape(p_anom_tr)}</span>'
+            f'<span class="{compat_cls}">Mevki Uyumu: {html.escape(compat_tr)}</span>'
             "</div>"
             "</div>"
         )
         st.markdown(preview_html, unsafe_allow_html=True)
 
         m1, m2, m3, m4 = st.columns(4, gap="small")
-        m1.metric("Güncel Piyasa (V)", fmt_eur_m(float(p_row["market_value_eur"])))
+        m1.metric("Piyasa Değeri", fmt_eur_m(float(p_row["market_value_eur"])))
         m2.metric(
-            "ML Adil Değer (V̂)",
+            "Adil Değer",
             fmt_eur_m(float(p_row["fair_value_eur"])),
             fmt_eur_m(float(p_row["delta_v_eur"]), signed=True),
         )
         m3.metric("Performans (0–100)", f"{float(p_row['perf_score_0_100']):.1f}")
         ovr_val = float(p_row["ovr"]) if pd.notna(p_row.get("ovr")) else None
-        m4.metric("Yaş / OVR", f"{float(p_row['age_at_snapshot']):.1f} y", f"OVR {ovr_val:.0f}" if ovr_val else "—")
+        m4.metric("Yaş / FC 25", f"{float(p_row['age_at_snapshot']):.1f} yaş", f"FC 25: {ovr_val:.0f}" if ovr_val else "—")
 
     b1, b2 = st.columns([1.45, 1.0], gap="small")
     with b1:
@@ -575,14 +627,13 @@ def render_tab_squad_builder(
     optimizer: SquadOptimizer | None,
     base_req: SquadOptimizationRequest | None,
 ) -> None:
-    """Render interactive Custom Squad Builder with institutional scoreboard, mobile-clean slot grid, and ILP comparison."""
+    """Render interactive Custom Squad Builder with editorial scoreboard, mobile-clean slot grid, and AI duel."""
     render_section_header(
-        title="Kadro Kurucu ve Değerleme Denetimi",
-        eyebrow="İNTERAKTİF KADRO LABORATUVARI",
+        title="Kendi İlk 11'inizi Kurun ve Test Edin",
+        eyebrow="Kadro Kurucu ve Değerleme Denetimi",
         subtitle=(
-            "Aşağıdaki mevki butonlarına tıklayarak 6 ligdeki (Big-5 ve Trendyol Süper Lig) oyunculardan "
-            "kendi ilk 11'inizi oluşturun. Her oyuncu Stage 2 değerleme modeliyle sınıflandırılır ve "
-            "5 boyutlu kadro skoru anlık hesaplanır."
+            "6 ligdeki (Avrupa 5 büyük lig ve Trendyol Süper Lig) oyunculardan hayalinizdeki ilk 11'i oluşturun. "
+            "Her oyuncunun piyasa fiyatının adil mi yoksa şişkin mi olduğu makine öğrenmesi değerleme modeliyle anında ölçülür."
         ),
     )
 
@@ -623,9 +674,9 @@ def render_tab_squad_builder(
                 "Oyuncu Havuzu",
                 options=["500min", "900min"] if scored_500 is not None else ["900min"],
                 format_func=lambda c: (
-                    f"Geniş Havuz (≥500 dk · {len(scored_500):,} oyuncu)"
+                    f"Geniş Havuz (≥500 dk · {len(scored_500):,} oyuncu)".replace(",", ".")
                     if c == "500min" and scored_500 is not None
-                    else f"Birincil Havuz (≥900 dk · {len(scored_900):,} oyuncu)"
+                    else f"Ana Havuz (≥900 dk · {len(scored_900):,} oyuncu)".replace(",", ".")
                 ),
                 key="builder_pool_mode",
             )
@@ -635,7 +686,12 @@ def render_tab_squad_builder(
 
         act1, act2, act3 = st.columns(3, gap="small")
         with act1:
-            if st.button("ILP 11 Yükle", width="stretch", key="btn_load_ilp_preset"):
+            if st.button(
+                "Optimum 11'i Sahaya Al",
+                width="stretch",
+                key="btn_load_ilp_preset",
+                help="İlk sekmedeki modelin önerdiği ilk 11'i yükleyip üzerinde değişiklik yapın.",
+            ):
                 if opt_result is not None and opt_result.selected_players:
                     starters = [p for p in opt_result.selected_players if p.is_starter]
                     target_form = (
@@ -652,7 +708,12 @@ def render_tab_squad_builder(
                     st.rerun()
 
         with act2:
-            if st.button("Süper Lig 11", width="stretch", key="btn_load_tr1_preset"):
+            if st.button(
+                "Süper Lig 11'ini Test Et",
+                width="stretch",
+                key="btn_load_tr1_preset",
+                help="Süper Lig'in en yüksek piyasa değerli ilk 11'ini tek tıkla sahaya yerleştirir.",
+            ):
                 st.session_state["custom_squad_slots"] = _build_preset_squad(
                     formation=formation,
                     pool_df=active_pool,
@@ -663,7 +724,7 @@ def render_tab_squad_builder(
                 st.rerun()
 
         with act3:
-            if st.button("Kadro Temizle", width="stretch", key="btn_clear_custom_squad"):
+            if st.button("Kadroyu Temizle", width="stretch", key="btn_clear_custom_squad"):
                 st.session_state["custom_squad_slots"] = {}
                 st.session_state.pop("custom_squad_ai_duel", None)
                 st.rerun()
@@ -673,7 +734,6 @@ def render_tab_squad_builder(
     assignments: dict[str, int] = dict(st.session_state.get("custom_squad_slots", {}))
     eval_rep = evaluate_custom_squad(formation, assignments, active_pool)
 
-    # 1. Understated Institutional Overall Scoreboard
     score_val = float(eval_rep["overall_score"])
     grade = str(eval_rep["grade"])
     g_col = str(eval_rep["grade_color"])
@@ -682,6 +742,21 @@ def render_tab_squad_builder(
     target_cnt = max(1, int(eval_rep["target_count"]))
     filled_cnt = int(eval_rep["filled_count"])
 
+    # Empty-state welcoming editorial guide (0/11)
+    if filled_cnt == 0:
+        render_editorial_lead(
+            title="3 Adımda Kendi Kadronuzu Denetleyin",
+            kicker="Nasıl Kullanılır?",
+            body_html=(
+                "<strong>1.</strong> Aşağıdaki sağ panelden herhangi bir <strong>+ mevkiye</strong> dokunup "
+                "oyuncu arayın ya da yukarıdan tek tıkla <strong>Süper Lig 11'ini</strong> yükleyin. "
+                "<strong>2.</strong> Hangi oyuncuların piyasa fiyatının adil, hangilerinin şişkin olduğunu sahada renk kodlarıyla anında görün. "
+                "<strong>3.</strong> 11/11 tamamlandığında <strong>aynı bütçeyle modelin kuracağı en iyi 11'e meydan okuyun</strong>."
+            ),
+            tone="gold",
+        )
+
+    # 1. Editorial Overall Scoreboard
     circumference = 2.0 * math.pi * 29.0
     dash_offset = circumference * (1.0 - max(0.0, min(100.0, score_val)) / 100.0)
 
@@ -700,12 +775,12 @@ def render_tab_squad_builder(
     precision_ring = (
         '<div class="ring-wrap">'
         '<svg width="100%" height="100%" viewBox="0 0 68 68">'
-        '<circle cx="34" cy="34" r="29" fill="none" stroke="#22252D" stroke-width="3.2"/>'
-        f'<circle cx="34" cy="34" r="29" fill="none" stroke="{g_col}" stroke-width="3.2" stroke-linecap="butt" '
+        f'<circle cx="34" cy="34" r="29" fill="none" stroke="{BORDER_SUBTLE}" stroke-width="3.4"/>'
+        f'<circle cx="34" cy="34" r="29" fill="none" stroke="{g_col}" stroke-width="3.4" stroke-linecap="butt" '
         f'stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{dash_offset:.2f}" transform="rotate(-90 34 34)"/>'
         "</svg>"
         '<div class="ring-center">'
-        f'<span class="mono-num" style="font-size:0.96rem;font-weight:600;color:{TEXT_PRIMARY};">{html.escape(grade)}</span>'
+        f'<span class="mono-num" style="font-size:0.98rem;font-weight:600;color:{TEXT_PRIMARY};">{html.escape(grade)}</span>'
         "</div>"
         "</div>"
     )
@@ -723,15 +798,15 @@ def render_tab_squad_builder(
         '<div class="overall-left">'
         f"{precision_ring}"
         '<div style="flex:1;min-width:0;">'
-        f'<div class="sec-eyebrow" style="margin-bottom:0.18rem;">KADRO DEĞERLENDİRME SKORU · {filled_cnt}/{target_cnt} MEVKİ</div>'
+        f'<div class="sec-eyebrow" style="margin-bottom:0.18rem;">Kadro Değerlendirme Puanı · {filled_cnt}/{target_cnt} Mevki</div>'
         '<div style="display:flex;align-items:baseline;gap:0.45rem;flex-wrap:wrap;">'
         f'<span class="overall-score-num">{score_val:.1f}</span>'
         '<span class="overall-score-den">/ 100</span>'
         f'<span class="{grade_tag_cls} mono-num">Not {html.escape(grade)}</span>'
         "</div>"
-        f'<div style="font-size:0.82rem;color:#A1A1AA;margin-top:0.16rem;">{html.escape(str(eval_rep["verdict_tr"]))}</div>'
+        f'<div class="overall-verdict">{html.escape(str(eval_rep["verdict_tr"]))}</div>'
         f"{health_bar_html}"
-        '<div style="display:flex;flex-wrap:wrap;gap:0.65rem;font-size:0.74rem;color:#A1A1AA;">'
+        '<div class="overall-legend">'
         f'<span class="meta-item"><span class="dot dot-pos"></span><span>{counts["undervalued"]} Fırsat</span></span>'
         f'<span class="meta-item"><span class="dot dot-warn"></span><span>{counts["fair"]} Adil</span></span>'
         f'<span class="meta-item"><span class="dot dot-neg"></span><span>{counts["overvalued"]} Şişkin</span></span>'
@@ -740,40 +815,51 @@ def render_tab_squad_builder(
         "</div>"
         "</div>"
         '<div class="overall-right">'
-        '<div class="sec-eyebrow" style="margin-bottom:0.16rem;">NET FİNANSAL FARK (∑ΔV)</div>'
-        f'<div class="mono-num" style="font-size:1.45rem;font-weight:600;color:{dv_color};line-height:1.15;">{fmt_eur_m(totals["delta_v_eur"], signed=True)}</div>'
-        f'<div class="mono-num" style="font-size:0.75rem;color:#A1A1AA;margin-top:0.2rem;">Piyasa {fmt_eur_m(totals["market_value_eur"])} · Adil {fmt_eur_m(totals["fair_value_eur"])}</div>'
+        '<div class="sec-eyebrow" style="margin-bottom:0.16rem;">Toplam Değer Farkı</div>'
+        f'<div class="overall-dv" style="color:{dv_color};">{fmt_eur_m(totals["delta_v_eur"], signed=True)}</div>'
+        f'<div class="overall-dv-sub">Piyasa {fmt_eur_m(totals["market_value_eur"])} · Adil {fmt_eur_m(totals["fair_value_eur"])}</div>'
         "</div>"
         "</div>"
     )
     st.markdown(board_html, unsafe_allow_html=True)
 
-    # 2. Unified 4-Cell Hairline KPI Strip (2x2 on mobile)
+    # 2. Dynamic Scouting Diagnosis + 4-Cell KPI Strip
     if filled_cnt > 0:
+        diag_html = _build_scouting_diagnosis(eval_rep)
+        if diag_html:
+            render_editorial_lead(
+                title="Kadro Teşhisi",
+                kicker="Gözlemci Özeti",
+                body_html=diag_html,
+                tone="pos" if counts["overvalued"] <= 2 and counts["out_of_position"] == 0 else "gold",
+            )
+
+        mv_tot = max(totals["market_value_eur"], 1.0)
+        bal_pct = ((totals["fair_value_eur"] - totals["market_value_eur"]) / mv_tot) * 100.0
         render_kpi_cards(
             [
                 {
-                    "label": "Toplam Maliyet (V + Maaş*)",
+                    "label": "Toplam Maliyet (Bonservis + Maaş*)",
                     "value": fmt_eur_m(totals["total_cost_eur"]),
-                    "sub": f"Bonservis {fmt_eur_m(totals['market_value_eur'])} · Maaş* {fmt_eur_m(totals['annual_wage_eur'])}",
+                    "sub": f"Bonservis {fmt_eur_m(totals['market_value_eur'])} · Tahmini maaş {fmt_eur_m(totals['annual_wage_eur'])}",
                     "tone": "muted",
                 },
                 {
-                    "label": "Ort. Performans & OVR",
+                    "label": "Saha Performansı & FC 25",
                     "value": f"{totals['avg_perf']:.1f} / 100",
-                    "sub": f"EA FC25 OVR: {totals['avg_ovr']:.1f}" if totals["avg_ovr"] > 0 else "FC25 OVR —",
+                    "sub": f"EA FC 25 ortalaması: {totals['avg_ovr']:.1f}" if totals["avg_ovr"] > 0 else "EA FC 25 kaydı yok",
                     "tone": "pos" if totals["avg_perf"] >= 68.0 else "muted",
                 },
                 {
-                    "label": "Ort. Yaş & U23",
-                    "value": f"{totals['avg_age']:.2f} yaş",
-                    "sub": f"U23: {totals['u23_count']} · Ort. Fark: {totals['avg_fark_log']:+.3f}",
+                    "label": "Yaş & Değerleme Dengesi",
+                    "value": f"{totals['avg_age']:.1f} yaş",
+                    "sub": f"{totals['u23_count']} genç (U23) · Değer farkı {fmt_pct_tr(bal_pct, signed=True)}",
                     "tone": "muted" if 22.5 <= totals["avg_age"] <= 27.0 else "neg",
                 },
                 {
-                    "label": "Kontenjan (TFF)",
-                    "value": f"{totals['foreign_count']} Yabancı / {totals['turkish_count']} TR",
-                    "sub": "Sürdürülebilir XI referansı ≤ 9 yabancı",
+                    "label": "Yabancı / Yerli Dengesi",
+                    "value": f"{totals['foreign_count']} Yabancı / {totals['turkish_count']} Yerli",
+                    "sub": "Sürdürülebilir ilk 11 referansı ≤ 9 yabancı",
                     "tone": "muted" if totals["foreign_count"] <= 9 else "neg",
                 },
             ]
@@ -783,20 +869,20 @@ def render_tab_squad_builder(
     flagged = eval_rep["flagged_players"]
     if flagged:
         bullets = "".join(
-            f'<li><span class="dot {e["status_dot"]}" style="margin-right:0.35rem;"></span>'
-            f'<strong style="color:#F4F4F5;">{html.escape(e["slot_label"])} · {html.escape(e["player_name"])} '
-            f'({html.escape(e["club_name"])})</strong> — {html.escape(" · ".join(e["risk_reasons"]))}</li>'
+            f'<li><span class="dot {e["status_dot"]}" style="margin-right:0.38rem;"></span>'
+            f'<span class="notice-strong">{html.escape(e["slot_label"])} · {html.escape(e["player_name"])} '
+            f'({html.escape(humanize_club_name(e["club_name"]))})</span> — {html.escape(" · ".join(e["risk_reasons"]))}</li>'
             for e in flagged
         )
         risk_html = (
             '<div class="notice-neg">'
-            f'<div class="notice-title">Anomali ve Uyum Denetimi — {len(flagged)} Oyuncu Risk Bayrağı Aldı</div>'
-            f'<ul style="margin:0.35rem 0 0 0;padding-left:1.1rem;list-style:none;">{bullets}</ul>'
+            f'<div class="notice-title">Dikkat Edilmesi Gerekenler — {len(flagged)} Oyuncu Risk Uyarısı Aldı</div>'
+            f'<ul style="margin:0.35rem 0 0 0;padding-left:0.9rem;list-style:none;">{bullets}</ul>'
             "</div>"
         )
         st.markdown(risk_html, unsafe_allow_html=True)
 
-    # 4. Main Split: Pitch (Left / Top on mobile) | Slot Selector + Score Breakdown + ILP Comparison (Right)
+    # 4. Main Split: Pitch (Left) | Slot Selector + Score Breakdown + Equal-Budget Comparison (Right)
     col_pitch, col_pad = st.columns([1.14, 1.06], gap="large")
 
     filled_slots = [s.slot_id for s in blueprint.slots if s.slot_id in eval_rep["slot_evaluations"]]
@@ -808,8 +894,8 @@ def render_tab_squad_builder(
         with st.container(border=True):
             render_section_header(
                 title="Taktik Mevki Seçici",
-                eyebrow=f"DİZİLİŞ KONTROLÜ · {formation}",
-                subtitle="Boş (+) veya dolu herhangi bir mevkiye tıklayarak oyuncu ekleyin ya da değiştirin.",
+                eyebrow=f"Diziliş Kontrolü · {formation}",
+                subtitle="Boş (+) veya dolu herhangi bir mevkiye dokunarak oyuncu ekleyin ya da değiştirin.",
             )
 
             rows_layout = FORMATION_ROWS.get(formation, [[s.slot_id for s in blueprint.slots]])
@@ -824,51 +910,45 @@ def render_tab_squad_builder(
                         unsafe_allow_html=True,
                     )
 
-                n_cols = len(row_sids)
-                # Zero empty spacer columns: clean full-width single button or equal-width balanced rows
-                if n_cols == 1:
-                    btn_targets = [(None, row_sids[0])]
-                else:
-                    cols_row = st.columns(n_cols, gap="small")
-                    btn_targets = list(zip(cols_row, row_sids))
+                # Split 4-slot lines (LB/LCB/RCB/RB) into two crisp 2-button rows so desktop & mobile never cramp!
+                sub_rows = [row_sids[:2], row_sids[2:]] if len(row_sids) == 4 else [row_sids]
 
-                name_cap = 9 if n_cols >= 4 else 13
-                for col_obj, sid in btn_targets:
-                    slot_obj = slot_by_id.get(sid)
-                    if slot_obj is None:
-                        continue
-                    ev = eval_rep["slot_evaluations"].get(sid)
-                    if ev is None:
-                        btn_label = f"+ {slot_obj.label}"
-                        btn_help = f"{slot_obj.label} ({slot_obj.position_group}) pozisyonuna oyuncu ekle"
+                for sr_idx, sr_sids in enumerate(sub_rows):
+                    n_cols = len(sr_sids)
+                    if n_cols == 1:
+                        btn_targets = [(None, sr_sids[0])]
                     else:
-                        oop_mark = " [MD]" if ev["compat_score"] == 0 else ""
-                        btn_label = f"{slot_obj.label} · {_short_btn_name(ev['player_name'], max_len=name_cap)}{oop_mark}"
-                        btn_help = (
-                            f"{ev['player_name']} ({ev['club_name']}) · {ev['anomaly_label_tr']} · "
-                            f"V {fmt_eur_m(ev['market_value_eur'])} · ΔV {fmt_eur_m(ev['delta_v_eur'], True)} · "
-                            f"Perf {ev['perf_score']:.1f}"
-                        )
+                        cols_row = st.columns(n_cols, gap="small")
+                        btn_targets = list(zip(cols_row, sr_sids))
 
-                    if col_obj is None:
-                        if st.button(
-                            btn_label,
-                            key=f"slot_btn_{formation}_{r_idx}_{sid}",
-                            help=btn_help,
-                            width="stretch",
-                        ):
-                            _open_slot_picker_dialog(slot_obj, active_pool, assignments)
-                    else:
-                        with col_obj:
-                            if st.button(
-                                btn_label,
-                                key=f"slot_btn_{formation}_{r_idx}_{sid}",
-                                help=btn_help,
-                                width="stretch",
-                            ):
+                    name_cap = 11 if n_cols >= 3 else 14
+                    for col_obj, sid in btn_targets:
+                        slot_obj = slot_by_id.get(sid)
+                        if slot_obj is None:
+                            continue
+                        ev = eval_rep["slot_evaluations"].get(sid)
+                        if ev is None:
+                            btn_label = f"+ {slot_obj.label}"
+                            btn_help = f"{humanize_sub_position_tr(slot_obj.label)} pozisyonuna oyuncu ekle"
+                        else:
+                            oop_mark = " · Dışı" if ev["compat_score"] == 0 else ""
+                            btn_label = f"{slot_obj.label} · {_short_btn_name(ev['player_name'], max_len=name_cap)}{oop_mark}"
+                            btn_help = (
+                                f"{ev['player_name']} ({humanize_club_name(ev['club_name'])}) · {ev['anomaly_label_tr']} · "
+                                f"Piyasa {fmt_eur_m(ev['market_value_eur'])} · Fırsat {fmt_eur_m(ev['delta_v_eur'], True)} · "
+                                f"Perf {ev['perf_score']:.1f}"
+                            )
+
+                        btn_key = f"slot_btn_{formation}_{r_idx}_{sr_idx}_{sid}"
+                        if col_obj is None:
+                            if st.button(btn_label, key=btn_key, help=btn_help, width="stretch"):
                                 _open_slot_picker_dialog(slot_obj, active_pool, assignments)
+                        else:
+                            with col_obj:
+                                if st.button(btn_label, key=btn_key, help=btn_help, width="stretch"):
+                                    _open_slot_picker_dialog(slot_obj, active_pool, assignments)
 
-        # Pillar Breakdown Chart + 0-1 ILP Budget Benchmark Comparison
+        # Pillar Breakdown Chart + Equal-Budget Model Comparison
         if filled_cnt > 0:
             with st.container(border=True):
                 st.plotly_chart(
@@ -876,15 +956,19 @@ def render_tab_squad_builder(
                     width="stretch",
                     config=PLOTLY_CONFIG,
                 )
+                render_chart_guide(
+                    "Genel puan 5 boyutun ağırlıklı toplamıdır: Saha Performansı (%35), Finansal Sağlık (%30), "
+                    "Mevki Uyumu (%15), Yaş & Satış Potansiyeli (%10) ve Maliyet/TFF Dengesi (%10)."
+                )
 
                 if eval_rep["is_complete"] and optimizer is not None:
                     if st.button(
-                        f"Aynı Bütçeyle ({fmt_eur_m(totals['total_cost_eur'])}) 0-1 ILP ile Karşılaştır",
+                        f"Aynı Bütçeyle ({fmt_eur_m(totals['total_cost_eur'])}) Modelin 11'iyle Kıyasla",
                         type="primary",
                         width="stretch",
                         key="btn_ai_duel_custom",
                     ):
-                        with st.spinner("0-1 ILP aynı bütçe ve dizilişle kıyas kadrosunu hesaplıyor..."):
+                        with st.spinner("Aynı bütçe ve dizilişle modelin en verimli 11'i hesaplanıyor..."):
                             duel_req = SquadOptimizationRequest(
                                 budget_eur=max(totals["total_cost_eur"], 10_000_000.0),
                                 cost_mode="transfer_plus_wage",
@@ -918,32 +1002,47 @@ def render_tab_squad_builder(
                     if duel_data is not None:
                         ai_ev = duel_data["ai_eval"]
                         diff_score = eval_rep["overall_score"] - ai_ev["overall_score"]
+                        dv_gap = ai_ev["totals"]["delta_v_eur"] - totals["delta_v_eur"]
                         diff_cls = "tag-pos" if diff_score >= 0 else "tag-neg"
                         u_dv_col = ACCENT_EMERALD if totals["delta_v_eur"] >= 0 else ACCENT_CORAL
                         ai_dv_col = ACCENT_EMERALD if ai_ev["totals"]["delta_v_eur"] >= 0 else ACCENT_CORAL
 
+                        if diff_score >= 0:
+                            duel_summary = (
+                                f"Tebrikler: Kurduğunuz kadro, aynı {fmt_eur_m(duel_data['budget_eur'])} bütçede "
+                                f"modelin çözümüne karşı <strong>{diff_score:+.1f} puan</strong> avantaj sağladı."
+                            )
+                        else:
+                            duel_summary = (
+                                f"Aynı <strong>{fmt_eur_m(duel_data['budget_eur'])}</strong> bütçeyle model, "
+                                f"şişkin değerli oyuncu sayısını {counts['overvalued']} oyuncudan {ai_ev['counts']['overvalued']} oyuncuya indirerek "
+                                f"<strong>{abs(diff_score):.1f} puan daha dengeli</strong> ve "
+                                f"<strong>{fmt_eur_m(max(0.0, dv_gap), False, 1)} daha avantajlı</strong> bir 11 kurabiliyor."
+                            )
+
                         duel_html = (
                             '<div class="duel-wrap">'
                             '<div class="duel-head">'
-                            f'<div style="font-size:0.84rem;font-weight:600;color:#F4F4F5;">Eşit Bütçe Karşılaştırması · {fmt_eur_m(duel_data["budget_eur"])} ({html.escape(formation)})</div>'
+                            f'<div class="duel-title">Eşit Bütçe Karşılaştırması · {fmt_eur_m(duel_data["budget_eur"])} ({html.escape(formation)})</div>'
                             f'<span class="{diff_cls} mono-num">Fark: {diff_score:+.1f} puan</span>'
                             "</div>"
                             '<div class="duel-grid">'
                             '<div class="duel-card">'
-                            '<div class="sec-eyebrow" style="margin-bottom:0.25rem;">KULLANICI KADROSU</div>'
-                            f'<div class="mono-num" style="font-size:1.25rem;font-weight:600;color:#F4F4F5;margin-bottom:0.42rem;">{eval_rep["overall_score"]:.1f} <span style="font-size:0.75rem;color:#71717A;">/ 100 ({html.escape(eval_rep["grade"])})</span></div>'
-                            f'<div class="duel-row"><span style="color:#71717A;">Net ∑ΔV</span><span class="mono-num" style="color:{u_dv_col};font-weight:500;">{fmt_eur_m(totals["delta_v_eur"], True)}</span></div>'
-                            f'<div class="duel-row"><span style="color:#71717A;">Ort. Perf</span><span class="mono-num" style="color:#F4F4F5;">{totals["avg_perf"]:.1f} / 100</span></div>'
-                            f'<div class="duel-row"><span style="color:#71717A;">Şişkin</span><span class="mono-num" style="color:{"#E11D48" if counts["overvalued"] > 0 else "#22C55E"};">{counts["overvalued"]} oyuncu</span></div>'
+                            '<div class="sec-eyebrow" style="margin-bottom:0.25rem;">Sizin Kadronuz</div>'
+                            f'<div class="duel-score">{eval_rep["overall_score"]:.1f} <span class="duel-den">/ 100 ({html.escape(eval_rep["grade"])})</span></div>'
+                            f'<div class="duel-row"><span class="duel-lbl">Değer Farkı</span><span class="mono-num" style="color:{u_dv_col};font-weight:500;">{fmt_eur_m(totals["delta_v_eur"], True)}</span></div>'
+                            f'<div class="duel-row"><span class="duel-lbl">Ort. Performans</span><span class="mono-num">{totals["avg_perf"]:.1f} / 100</span></div>'
+                            f'<div class="duel-row"><span class="duel-lbl">Şişkin Oyuncu</span><span class="mono-num" style="color:{ACCENT_CORAL if counts["overvalued"] > 0 else ACCENT_EMERALD};">{counts["overvalued"]} oyuncu</span></div>'
                             "</div>"
                             '<div class="duel-card">'
-                            '<div class="sec-eyebrow" style="color:#22C55E;margin-bottom:0.25rem;">0-1 ILP OPTİMUM</div>'
-                            f'<div class="mono-num" style="font-size:1.25rem;font-weight:600;color:#22C55E;margin-bottom:0.42rem;">{ai_ev["overall_score"]:.1f} <span style="font-size:0.75rem;color:#71717A;">/ 100 ({html.escape(ai_ev["grade"])})</span></div>'
-                            f'<div class="duel-row"><span style="color:#71717A;">Net ∑ΔV</span><span class="mono-num" style="color:{ai_dv_col};font-weight:500;">{fmt_eur_m(ai_ev["totals"]["delta_v_eur"], True)}</span></div>'
-                            f'<div class="duel-row"><span style="color:#71717A;">Ort. Perf</span><span class="mono-num" style="color:#F4F4F5;">{ai_ev["totals"]["avg_perf"]:.1f} / 100</span></div>'
-                            f'<div class="duel-row"><span style="color:#71717A;">Şişkin</span><span class="mono-num" style="color:{"#E11D48" if ai_ev["counts"]["overvalued"] > 0 else "#22C55E"};">{ai_ev["counts"]["overvalued"]} oyuncu</span></div>'
+                            '<div class="duel-ai-kicker">Modelin Önerdiği 11</div>'
+                            f'<div class="duel-score duel-score-ai">{ai_ev["overall_score"]:.1f} <span class="duel-den">/ 100 ({html.escape(ai_ev["grade"])})</span></div>'
+                            f'<div class="duel-row"><span class="duel-lbl">Değer Farkı</span><span class="mono-num" style="color:{ai_dv_col};font-weight:500;">{fmt_eur_m(ai_ev["totals"]["delta_v_eur"], True)}</span></div>'
+                            f'<div class="duel-row"><span class="duel-lbl">Ort. Performans</span><span class="mono-num">{ai_ev["totals"]["avg_perf"]:.1f} / 100</span></div>'
+                            f'<div class="duel-row"><span class="duel-lbl">Şişkin Oyuncu</span><span class="mono-num" style="color:{ACCENT_CORAL if ai_ev["counts"]["overvalued"] > 0 else ACCENT_EMERALD};">{ai_ev["counts"]["overvalued"]} oyuncu</span></div>'
                             "</div>"
                             "</div>"
+                            f'<div class="duel-verdict">{duel_summary}</div>'
                             "</div>"
                         )
                         st.markdown(duel_html, unsafe_allow_html=True)
@@ -960,18 +1059,19 @@ def render_tab_squad_builder(
             st.pyplot(fig_pitch, width="stretch")
             plt.close(fig_pitch)
 
-    # 5. Selected Player Deep-Dive (Radar + Local LMDI SHAP)
+    # 5. Selected Player Deep-Dive (Radar + Local SHAP)
     if filled_slots:
+        render_section_header(
+            title="Kadronuzdaki Bir Oyuncuyu Yakından İnceleyin",
+            eyebrow="Bireysel Değerleme Karnesi",
+            ruled=True,
+        )
         with st.container(border=True):
-            render_section_header(
-                title="Seçili Oyuncu Derin Analizi",
-                eyebrow="6 EKSENLİ RADAR · YEREL LMDI SHAP",
-            )
             insp_labels = [
                 f"{eval_rep['slot_evaluations'][sid]['status_tag']} {sid} — "
                 f"{eval_rep['slot_evaluations'][sid]['player_name']} "
-                f"({eval_rep['slot_evaluations'][sid]['club_name']}) · "
-                f"ΔV {fmt_eur_m(eval_rep['slot_evaluations'][sid]['delta_v_eur'], True, 1)}"
+                f"({humanize_club_name(eval_rep['slot_evaluations'][sid]['club_name'])}) · "
+                f"Fırsat {fmt_eur_m(eval_rep['slot_evaluations'][sid]['delta_v_eur'], True, 1)}"
                 for sid in filled_slots
             ]
             insp_sig = hashlib.md5("\n".join(insp_labels).encode("utf-8")).hexdigest()[:12]
@@ -1000,19 +1100,31 @@ def render_tab_squad_builder(
                     if "fair_value_ci90_high" in p_row.index and pd.notna(p_row["fair_value_ci90_high"])
                     else None
                 )
+                pos_tr = POS_LABELS_TR.get(chosen_ev["position_group"], chosen_ev["position_group"])
+                sub_tr = humanize_sub_position_tr(chosen_ev["canonical_sub_pos"])
                 render_player_dossier_header(
                     player_name=chosen_ev["player_name"],
-                    club_name=chosen_ev["club_name"],
-                    league_id=chosen_ev["league_id"],
-                    position_label=f"{chosen_ev['position_group']} · {chosen_ev['canonical_sub_pos']}",
+                    club_name=humanize_club_name(chosen_ev["club_name"]),
+                    league_id=humanize_league_name(chosen_ev["league_id"], short=True),
+                    position_label=f"{pos_tr} · {sub_tr}",
                     age=chosen_ev["age"],
                     delta_v_eur=chosen_ev["delta_v_eur"],
                     anomaly_class=chosen_ev["anomaly_class"],
                     ci_low_eur=ci_lo,
                     ci_high_eur=ci_hi,
-                    slot_badge=f"Mevki: {chosen_ev['slot_label']} ({chosen_ev['compat_label_tr']})",
+                    slot_badge=f"Mevki: {humanize_sub_position_tr(chosen_ev['slot_label'])} ({chosen_ev['compat_label_tr']})",
                     is_turkish=chosen_ev["is_foreign_tr"] == 0,
                 )
+
+                loc_shap = extract_player_local_shap(active_shap, chosen_ev["player_id"], top_n=8)
+                if loc_shap is not None:
+                    commentary = build_player_shap_commentary(
+                        chosen_ev["player_name"],
+                        chosen_ev["market_value_eur"],
+                        loc_shap,
+                    )
+                    if commentary:
+                        render_chart_guide(commentary, label="Değerleme Yorumu:")
 
                 r_col, s_col = st.columns([1.0, 1.35], gap="large")
                 with r_col:
@@ -1025,7 +1137,6 @@ def render_tab_squad_builder(
                         config=PLOTLY_CONFIG,
                     )
                 with s_col:
-                    loc_shap = extract_player_local_shap(active_shap, chosen_ev["player_id"], top_n=8)
                     if loc_shap is not None:
                         st.plotly_chart(
                             build_local_shap_chart(
@@ -1039,74 +1150,72 @@ def render_tab_squad_builder(
                             config=PLOTLY_CONFIG,
                         )
                     else:
-                        st.info("Bu oyuncu için yerel SHAP matrisi mevcut değil.")
+                        st.info("Bu oyuncu için yerel etken ayrıştırması mevcut değil.")
 
         # 6. Full Custom Squad Audit Table + CSV Export
-        with st.container(border=True):
-            render_section_header(
-                title="Kadro Anomali ve Puanlama Dökümü",
-                eyebrow="11 MEVKİ DENETİM RAPORU",
-            )
-            table_rows = []
-            for slot in blueprint.slots:
-                ev = eval_rep["slot_evaluations"].get(slot.slot_id)
-                if ev is None:
-                    table_rows.append(
-                        {
-                            "Mevki": slot.label,
-                            "Durum": "Boş",
-                            "Oyuncu": "—",
-                            "Kulüp": "—",
-                            "Lig": "—",
-                            "Mevki Uyumu": "—",
-                            "Yaş": None,
-                            "Piyasa V (€M)": None,
-                            "Adil Değer V̂ (€M)": None,
-                            "Fark ΔV (€M)": None,
-                            "Fark (Log)": None,
-                            "Perf (0–100)": None,
-                            "OVR": None,
-                        }
-                    )
-                else:
-                    table_rows.append(
-                        {
-                            "Mevki": slot.label,
-                            "Durum": ev["anomaly_label_tr"],
-                            "Oyuncu": ev["player_name"],
-                            "Kulüp": ev["club_name"],
-                            "Lig": ev["league_id"],
-                            "Mevki Uyumu": ev["compat_label_tr"],
-                            "Yaş": round(ev["age"], 1),
-                            "Piyasa V (€M)": round(ev["market_value_eur"] / 1e6, 2),
-                            "Adil Değer V̂ (€M)": round(ev["fair_value_eur"] / 1e6, 2),
-                            "Fark ΔV (€M)": round(ev["delta_v_eur"] / 1e6, 2),
-                            "Fark (Log)": round(ev["fark_log"], 3),
-                            "Perf (0–100)": round(ev["perf_score"], 1),
-                            "OVR": round(ev["ovr"], 0) if ev["ovr"] is not None else None,
-                        }
-                    )
-            audit_df = pd.DataFrame(table_rows)
-            st.dataframe(
-                audit_df,
-                width="stretch",
-                hide_index=True,
-                column_config={
-                    "Yaş": st.column_config.NumberColumn("Yaş", format="%.1f"),
-                    "Piyasa V (€M)": st.column_config.NumberColumn("Piyasa V (€M)", format="€%.2fM"),
-                    "Adil Değer V̂ (€M)": st.column_config.NumberColumn("Adil Değer V̂ (€M)", format="€%.2fM"),
-                    "Fark ΔV (€M)": st.column_config.NumberColumn("Fark ΔV (€M)", format="€%.2fM"),
-                    "Fark (Log)": st.column_config.NumberColumn("Fark (Log)", format="%.3f"),
-                    "Perf (0–100)": st.column_config.ProgressColumn(
-                        "Perf (0–100)", min_value=0, max_value=100, format="%.1f"
-                    ),
-                    "OVR": st.column_config.NumberColumn("OVR", format="%.0f"),
-                },
-            )
-            st.download_button(
-                "Kendi Kadromu CSV İndir",
-                data=audit_df.to_csv(index=False).encode("utf-8-sig"),
-                file_name=f"kendi_kadrom_{formation}_skor_{int(round(score_val))}.csv",
-                mime="text/csv",
-                key="dl_custom_squad_csv",
-            )
+        render_section_header(
+            title="11 Mevki Değerleme ve Uyum Dökümü",
+            eyebrow="Kadro Raporu",
+            ruled=True,
+        )
+        render_mobile_scroll_hint()
+        table_rows = []
+        for slot in blueprint.slots:
+            ev = eval_rep["slot_evaluations"].get(slot.slot_id)
+            if ev is None:
+                table_rows.append(
+                    {
+                        "Mevki": slot.label,
+                        "Durum": "Boş",
+                        "Oyuncu": "—",
+                        "Kulüp": "—",
+                        "Lig": "—",
+                        "Mevki Uyumu": "—",
+                        "Yaş": None,
+                        "Piyasa Değeri (€M)": None,
+                        "Adil Değer (€M)": None,
+                        "Değer Farkı (€M)": None,
+                        "Performans (0–100)": None,
+                        "EA FC 25": None,
+                    }
+                )
+            else:
+                table_rows.append(
+                    {
+                        "Mevki": slot.label,
+                        "Durum": ev["anomaly_label_tr"],
+                        "Oyuncu": ev["player_name"],
+                        "Kulüp": humanize_club_name(ev["club_name"]),
+                        "Lig": humanize_league_name(ev["league_id"], short=True),
+                        "Mevki Uyumu": ev["compat_label_tr"],
+                        "Yaş": round(ev["age"], 1),
+                        "Piyasa Değeri (€M)": round(ev["market_value_eur"] / 1e6, 2),
+                        "Adil Değer (€M)": round(ev["fair_value_eur"] / 1e6, 2),
+                        "Değer Farkı (€M)": round(ev["delta_v_eur"] / 1e6, 2),
+                        "Performans (0–100)": round(ev["perf_score"], 1),
+                        "EA FC 25": round(ev["ovr"], 0) if ev["ovr"] is not None else None,
+                    }
+                )
+        audit_df = pd.DataFrame(table_rows)
+        st.dataframe(
+            audit_df,
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "Yaş": st.column_config.NumberColumn("Yaş", format="%.1f"),
+                "Piyasa Değeri (€M)": st.column_config.NumberColumn("Piyasa Değeri (€M)", format="€%.2fM"),
+                "Adil Değer (€M)": st.column_config.NumberColumn("Adil Değer (€M)", format="€%.2fM"),
+                "Değer Farkı (€M)": st.column_config.NumberColumn("Değer Farkı (€M)", format="€%.2fM"),
+                "Performans (0–100)": st.column_config.ProgressColumn(
+                    "Performans (0–100)", min_value=0, max_value=100, format="%.1f"
+                ),
+                "EA FC 25": st.column_config.NumberColumn("EA FC 25", format="%.0f"),
+            },
+        )
+        st.download_button(
+            "Kendi Kadromu CSV İndir",
+            data=audit_df.to_csv(index=False).encode("utf-8-sig"),
+            file_name=f"kendi_kadrom_{formation}_skor_{int(round(score_val))}.csv",
+            mime="text/csv",
+            key="dl_custom_squad_csv",
+        )
